@@ -1,6 +1,6 @@
 # The prime subsequence of A372368 in Lean 4
 
-The certificate proves positivity at all positive indices, no repeated values, and that every prime occurs exactly once in increasing order. It also gives a first-occurrence bound. For every prime s ≥ 3 its index is at most the product of the primes immediately below and above s. The index of 2 is 2. For example, the index of 11 is at most 7 × 13 = 91. The coverage of all semiprimes and the density bound in the paper have separate written proofs.
+The certificate proves positivity at all positive indices, no repeated values, and that every prime occurs exactly once in increasing order. It also gives a first-occurrence bound. For every prime s ≥ 3 its index is at most the product of the primes immediately below and above s. The index of 2 is 2. For example, the index of 11 is at most 7 × 13 = 91. The coverage of all semiprimes and the lower density bound of log 2 are now also certified. [Range theorem and replay](DENSITY.md).
 
 The statement is the actual sequence of Sycamore and De Vlieger, including its two branches and one-based indices. The work was directed by Olivier Roland. Codex (OpenAI) developed the Lean proofs. All cited theorems were checked with standard axioms only. Independent kernel verification was run on both the official definitions and on a checkout with the original downstream placeholder retained. No conjecture was assumed by the certificate.
 
