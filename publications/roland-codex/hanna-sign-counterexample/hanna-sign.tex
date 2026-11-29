@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hmargin=.95in,vmargin=.85in]{geometry}
+\usepackage[hidelinks,pdftitle={The first failure of Hanna's sign conjecture for A354124},pdfauthor={Olivier Roland and Codex (OpenAI)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The first failure of Hanna's sign conjecture for A354124}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Paul D.\ Hanna conjectured that the coefficients of an implicitly defined power series alternate in blocks of seven, starting at index 15. The predicted signs hold through index 525. The next coefficient is a positive integer of 238 decimal digits, although the conjecture predicts a negative sign. We certify the first failure by exact integer arithmetic in the defining identity.
+\end{abstract}
+
+In 2022 Hanna defined $A(x)=\sum_{r\ge0}a_rx^r$ by the identity
+\begin{equation}
+ 1= \sum_{m\ge0}x^m\frac{(1+x^mA(x))^m}{(1+x^{m+1}A(x))^{m+1}}. \label{eq:hanna}
+\end{equation}
+He conjectured $(-1)^n a_{7n+k}>0$ for $n\ge2$ and $1\le k\le7$. His OEIS entry A354124 links to a table through index 310. The Open Math Agents statement, contributed by Sudharsan Rajendiran, quantifies over all rational formal power series satisfying \eqref{eq:hanna} \cite{oeis,statement}.
+
+\begin{theorem}
+Equation \eqref{eq:hanna} has a unique solution in $\mathbb Q[[x]]$, and its coefficients are integers. The first conjectured sign that fails is at $526=7\cdot75+1$. Its coefficient $a_{526}$ is positive and has the following decimal expansion, continued across line breaks.
+\begin{center}\ttfamily\small
+782347251458584417403690116844879660533485758496\\
+013668049293049924100588051206414197598427909536\\
+858648633420956463292708519115167757858850248433\\
+508482653246901724693526013806622731563524876602\\
+9150547299350109060906402540154828974696934928
+\end{center}
+\end{theorem}
+
+\section*{A recurrence determining the entire series}
+Temporarily replace $A(x)$ by an indeterminate $y$ on the right of \eqref{eq:hanna} and denote the result by $H(x,y)=\sum_{d\ge0}P_d(y)x^d$. All $P_d$ are in $\mathbb Z[y]$. Indeed the binomial series give
+\begin{equation}
+ P_d(y)=\!\sum_{\substack{m,i,j\ge0,\ i\le m\\m+mi+(m+1)j=d}}
+      \binom mi(-1)^j\binom{m+j}{j}y^{i+j}.                         \label{eq:rows}
+\end{equation}
+Every row is finite. The $m=0$ summand contributes $1/(1+xy)$, and the $m=1$ summand begins with $x$, giving $P_0=1$ and $P_1=1-y$. Consequently \eqref{eq:hanna} determines $a_0=1$. For $r\ge1$ it prescribes
+\begin{equation}
+ a_r=\sum_{d=2}^{r+1}[x^{r+1-d}]P_d\bigl(A(x)\bigr).               \label{eq:triangular}
+\end{equation}
+Only $a_0,\ldots,a_{r-1}$ occur on the right. Thus the recurrence defines a unique integral sequence at every index. Conversely, at degree $r+1$ the summand $x(1-A)$ cancels exactly the right side of \eqref{eq:triangular}. The constant and linear terms also agree. This proves existence in $\mathbb Z[[x]]$ and uniqueness in $\mathbb Q[[x]]$.
+
+\section*{Certifying the coefficient and its sign}
+The accompanying \texttt{triangular.py} computes rows \eqref{eq:rows} through $d=527$ and applies \eqref{eq:triangular} from $a_0=1$. It regenerates the entire vector $(a_0,\ldots,a_{526})$ and compares its bytes with \texttt{coefficients.txt}. The vector agrees with all 311 entries of Hanna's table. The program checks $(-1)^{\lfloor(r-1)/7\rfloor}a_r$ for each $15\le r\le526$. It is strictly positive for $15\le r\le525$. At $r=526$ the exponent is $75$ and the displayed integer has the opposite sign to the prediction.
+
+An independent verifier, \texttt{check\_original.py}, reads the vector as a polynomial $C(x)$ of degree 526. For each $0\le m\le527$ it forms the two positive powers $(1+x^mC)^m$ and $(1+x^{m+1}C)^{m+1}$ through degree $527-m$. The second polynomial has constant coefficient one. Ordinary series division therefore determines the quotient coefficients by integer subtraction and multiplication. The verifier adds the resulting terms, shifted by $x^m$, and checks that the residual of \eqref{eq:hanna} is zero through degree 527. Higher terms of $A$ cannot affect these coefficients, by \eqref{eq:triangular}. The two Python programs use only the standard library and integers of arbitrary precision.
+
+The SHA-256 digest of the full vector, written as one decimal integer followed by LF per line starting at $a_0$, is
+\begin{center}\ttfamily\footnotesize
+14d0fc607b64908ba9e9a3dcbc0402bb8b189ef0c6e5dddcc15e50282491a3d9
+\end{center}
+The separate digest for the decimal digits of $a_{526}$, with no line ending, is recorded in \texttt{certificate.json}. The recurrence supplies the infinite series required by the official quantifiers. The finite certificate in this note was replayed in Python. The cited Lean file formalizes the conjecture and contains a proof placeholder. Eventual periodicity from a later starting index is a separate question.
+
+\begin{thebibliography}{9}\small
+\bibitem{oeis} P. D. Hanna, OEIS A354124, 17 May 2022. \url{https://oeis.org/A354124}. Table of terms $0$ through $310$, \url{https://oeis.org/A354124/b354124.txt}.
+\bibitem{statement} S. Rajendiran, \emph{OEIS A354124}, Open Math Agents, formal statement, pull request 89789 (2026). \url{https://github.com/lefttosolve2/open-math-agents/pull/89789}.
+\end{thebibliography}
+\end{document}
