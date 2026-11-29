@@ -1,0 +1,90 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\nrm}{\operatorname N}
+\newcommand{\real}{\operatorname{Re}}
+\title{Connecting four-square representations of primes by a shared coordinate}
+\author{Olivier Roland \and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every prime $p\equiv7\pmod8$, the ordered representations of $p$ by four positive squares form a connected graph under the rule that two representations are adjacent when they share a coordinate value. This answers the connectedness question of Roland Bacher. We lift a projective-line action to integral quaternions of norm $p$. The lift of a norm-three generator can be chosen to be conjugation after multiplication by a signed unit. Its real part therefore reproduces a signed coordinate of the original quaternion.
+\end{abstract}
+
+\section{The graph and its projective coordinate}
+Bacher \cite{bacher} asked whether one can reach every representation by keeping one entry and changing the other three. The position of the common entry is immaterial.
+\begin{theorem}\label{main}
+Let $p$ be a prime congruent to $7$ modulo $8$. On the ordered quadruples
+$(a,b,c,d)\in\mathbb Z_{>0}^4$ with $a^2+b^2+c^2+d^2=p$, join distinct quadruples when one entry of either quadruple is an entry of the other. The graph is connected.
+\end{theorem}
+The theorem also yields connectivity after one identifies permutations. The question of the typical diameter, also raised by Bacher, is distinct from connectivity.
+
+Write $L=\mathbb Z[1,i,j,k]$ for the Lipschitz quaternions, with $i^2=j^2=k^2=ijk=-1$. For $x=a+bi+cj+dk$ put $\nrm(x)=x\bar x=a^2+b^2+c^2+d^2$, and let $|x|_*=(|a|,|b|,|c|,|d|)$. Multiplication on either side by an element of $U=\{\pm1,\pm i,\pm j,\pm k\}$ is a signed permutation of the four coefficients. Lagrange's four-square theorem supplies an $x$ of norm $p$. None of its coefficients can be zero, since three squares with residues in $\{0,1,4\}$ cannot sum to $7$ modulo $8$. This applies to every quaternion of norm $p$.
+
+We use the elementary splitting $L/\ell L\simeq M_2(\mathbb F_\ell)$ for every odd prime $\ell$, under which quaternion conjugation is adjugation and norm is determinant. Explicitly, choose $r,s$ with $r^2+s^2=-1$ in $\mathbb F_\ell$; the two sets of values $r^2$ and $-1-s^2$ each have $(\ell+1)/2$ elements and must intersect. Send
+\[
+ i\longmapsto \begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ j\longmapsto \begin{pmatrix}r&s\\s&-r\end{pmatrix}.
+\]
+These matrices square to $-I$ and anticommute. Together with their product and the identity they form a basis: the span of $1,i$ commutes with $i$, the span of $j,ij$ anticommutes with it, and both pairs are independent since $j$ is invertible and $i$ is nonscalar. Their traces give $\operatorname{tr}(x)=2\real(x)$, whence the assertions about adjugation and determinant.
+
+For $x$ of norm $p$, its matrix modulo $p$ has rank one: it has zero determinant and $x\notin pL$ by its norm. Set $\lambda(x)=\im(x\bmod p)\in\PP^1(\Fp)$. If $\lambda(x)=\lambda(y)$ for two norm-$p$ quaternions, then $\bar x y=0\bmod p$, since $\ker(\operatorname{adj}x)=\im x$ there. Hence $u=\bar x y/p$ is integral of norm one and $y=xu$. In particular $|x|_*,|y|_*$ are equal or adjacent.
+
+\section{A projective step that keeps an entry}
+Put $\alpha=1+i+j$; thus $\nrm(\alpha)=3$. Its action on the projective line is well defined since $p\ne3$. Refactoring quaternion primes of different norms (metacommutation) and its interpretation on the projective line are classical \cite{ck,fgs}. Here the representative of the refactorization must keep an entry in the graph.
+
+\begin{lemma}\label{lift}
+For every $x\in L$ of norm $p$ there is $y\in L$ of norm $p$ with $\lambda(y)=\alpha\lambda(x)$ such that $\real(y)$ is a signed coefficient of $x$.
+\end{lemma}
+\begin{proof}
+Work first modulo $3$. The image of $U/\{\pm1\}$ acts regularly on the four lines in $\mathbb F_3^2$. Indeed the three nonidentity elements $i,j,k$ have characteristic polynomial $T^2+1$, with no root in $\mathbb F_3$. The matrices $\alpha$ and $\alpha x$ have rank one, since $x$ is invertible here. Choose $v\in U$ with $v^{-1}\ker\alpha=\ker(\alpha x)$ and put $\beta=\alpha v$. Then $\ker\beta=\ker(\alpha x)$, so $\alpha x\bar\beta=0\bmod3$. It follows that
+\[
+                  y=\frac{\alpha x\bar\beta}{3}\in L,
+             \qquad \nrm(y)=p .
+\]
+Modulo $p$, the right-hand factor $\bar\beta/3$ is invertible, proving $\lambda(y)=\alpha\lambda(x)$. Over the rational quaternions the same element satisfies
+\[
+                  y=\beta(v^{-1}x)\beta^{-1}.
+\]
+Conjugation preserves the real part, as follows for instance from $\real(st)=\real(ts)$. Thus $\real(y)=\real(v^{-1}x)$ is one of the coefficients of $x$ up to sign. In particular $|x|_*$ and $|y|_*$ are equal or adjacent.
+\end{proof}
+
+\section{Transitivity}
+\begin{lemma}\label{trans}
+The subgroup $H\leq\operatorname{PGL}_2(\Fp)$ generated by $U$ and $\alpha$ contains $\operatorname{PSL}_2(\Fp)$.
+\end{lemma}
+\begin{proof}
+By Dickson's classification over the prime field (see Lombardo \cite[Theorem 3.13]{lombardo}, applied to the inverse image in $\operatorname{GL}_2$), a subgroup that does not contain $\operatorname{PSL}_2(\Fp)$ fixes a rational line, is contained in a projective Cartan normalizer, or has projective image of exceptional type $A_4,S_4,A_5$. Here $i$ fixes no rational line, as $p\equiv3\pmod4$.
+
+For $g=\alpha$, the projective invariant $t=\operatorname{tr}(g)^2/\det(g)$ is $4/3$. Since $p\ge7$, a nontrivial unipotent has order $p>5$. In the semisimple case $t=2+z+z^{-1}$ for the eigenvalue ratio $z$. If its order is $1,2,3,4$, respectively, then $t=4,0,1,2$; if its order is $5$, then $t^2-3t+1=0$. The four listed values are impossible for $4/3$ in these characteristics. The last expression is $-11/9$, and $p=11$ is excluded by the congruence. Thus $g$ has projective order greater than five, ruling out the exceptional groups.
+
+In a projective Cartan normalizer all elements outside the cyclic Cartan subgroup have order two. Consequently elements of order greater than two must commute there. But $g$ and its conjugate $h=igi^{-1}=1+i-j$ fail to commute projectively: $gh=1+2i-2k$ and $hg=1+2i+2k$ cannot be scalar multiples modulo $p$. This excludes the remaining case.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Take positive quadruples and read them as quaternions $x,y$. The group $\operatorname{PSL}_2(\Fp)$ is transitive on lines, so some word in the generators of $H$ sends $\lambda(x)$ to $\lambda(y)$. Because the group is finite, inverses can be expressed by nonnegative powers. Lift the word from $x$: for a unit use left multiplication, and for $\alpha$ use Lemma~\ref{lift}. Taking absolute coordinate values at each step gives equal or adjacent vertices. The final quaternion lies over $\lambda(y)$, and hence differs from $y$ by a right unit. Its absolute tuple is again equal or adjacent to the desired endpoint. Removing stationary steps gives a walk.
+\end{proof}
+
+\paragraph{Relation to earlier work.}
+Knuth's type~1 graphs in \texttt{GB\_RAMAN} use projective lines and quaternion generators \cite{knuth}. The projective-line Schreier graph is also treated by Davidoff, Sarnak and Valette \cite[\S4.2, Exercise~2]{dsv}. For the norm-three generators, the signed variants $(1\pm i\pm j)k$ belong to $U\alpha U$. Forsyth, Gurev and Shrima identify metacommutation classes with projective-line actions in the Hurwitz order \cite[Theorem 4.1]{fgs}. Lemma~\ref{lift} uses the Lipschitz units at $3$ to realize a projective step by two actual integer tuples sharing a coordinate. No enumeration of the four-square representations is needed.
+
+\paragraph{Contributions.}
+Roland Bacher posed the question. Olivier Roland initiated and directed the research. Codex (OpenAI), an AI system, contributed the mathematical co-discovery, proofs and computational verification.
+
+\begin{thebibliography}{9}
+\bibitem{bacher} R. Bacher, \emph{A property of primes congruent to $7\pmod8$ expressed as sums of four squares}, MathOverflow 26916 (2010), \href{https://mathoverflow.net/q/26916}{original question and discussion}.
+\bibitem{ck} H. Cohn and A. Kumar, \emph{Metacommutation of Hurwitz primes}, \href{https://arxiv.org/abs/1307.0443}{arXiv:1307.0443}.
+\bibitem{dsv} G. Davidoff, P. Sarnak and A. Valette, \emph{Elementary Number Theory, Group Theory, and Ramanujan Graphs}, London Math. Soc. Student Texts 55, Cambridge University Press (2003), \href{https://math.bme.hu/~gabor/oktatas/SztoM/DavidoffSarnakValette.pdf}{Theorem 4.2.2 and Exercise 2 of \S4.2}.
+\bibitem{fgs} A. Forsyth, J. Gurev and S. Shrima, \emph{Metacommutation as a group action on the projective line over $\mathbb F_p$}, \href{https://arxiv.org/abs/1503.06259}{arXiv:1503.06259}.
+\bibitem{knuth} D. E. Knuth, \emph{The Stanford GraphBase}, Addison--Wesley (1993), \href{https://www-cs-faculty.stanford.edu/~knuth/sgb.html}{module \texttt{GB\_RAMAN}}.
+\bibitem{lombardo} D. Lombardo, \emph{Bounds for Serre's open image theorem for elliptic curves over number fields}, Algebra Number Theory 9 (2015), 2347--2395, \href{https://msp.org/ant/2015/9-10/ant-v9-n10-p.pdf}{Theorem 3.13}.
+\end{thebibliography}
+\end{document}
