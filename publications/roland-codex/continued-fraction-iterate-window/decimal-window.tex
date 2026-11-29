@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=0.9in,vmargin=0.80in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A certified decimal correction for Kimberling's continued-fraction transform},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem*{theorem}{Theorem}
+\title{A certified decimal correction for Kimberling's\\ continued-fraction transform}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+OEIS A229597 gives 116 significant digits for the proposed common
+limit of a continued-fraction iteration. We enclose all orbits
+starting in $(2,3)$ under the convention of the registered
+conjecture. From the seventh iterate onward the 69th significant digit
+is 9, where the entry prints 8. An invariant interval of width
+$3\cdot10^{-140}$ contains every eighth and later iterate. Existence
+of a common limit remains open.
+\end{abstract}
+
+In 2013 Clark Kimberling defined the transform
+$f(x)=[h_0;h_1,h_2,\ldots]$, where $h_j$ is the $j$th ordinary
+continued-fraction convergent of $x$ and $h_0=\lfloor x\rfloor$
+\cite{transform,entry}. The brackets on the right use the convergents
+themselves as positive real partial quotients. Let $x_0=x$ and
+$x_{n+1}=f(x_n)$. Kimberling conjectured that the orbits of all
+irrational $x\in(2,3)$ converge to the same limit as the orbit of $e$.
+
+For rational input we use the canonical finite simple continued
+fraction and repeat its final convergent at every subsequent index,
+as in the registered statement \cite{formal}. The 2013 entry leaves
+the rational extension unspecified. This matters even for irrational
+starting points unless their later iterates are known to stay
+irrational. Our conclusions about $e$ use the registered extension
+at every step. Rajendiran had already corrected the separately
+printed first iterate $f(e)$ to $2.2999145\ldots$ \cite{first,formal}.
+The registered convergence conjecture leaves the value of its proposed
+common limit unspecified.
+
+\begin{theorem}
+For every real $2<x<3$ and every $n\ge7$, the first 68 significant
+digits of $x_n$ agree with the printed entry and the 69th is 9.
+Every $x_n$ with $n\ge8$ lies in one open interval $J$ of width
+$3\cdot10^{-140}$ satisfying $f(J)\subset J$. Every accumulation
+point belongs to $\overline{J}$. In particular, if the orbit of $e$
+converges, its limit has this corrected digit.
+\end{theorem}
+
+The leading 2 is entry $a(1)$, so $a(69)$ is the 68th digit after
+the decimal point. The table gives sufficient context to locate the
+first disagreement. It applies also to the closed final window.
+\begin{center}\small
+\begin{tabular}{l@{\quad}r@{\enspace}c@{\enspace}l}
+\toprule
+& $a(61)$--$a(68)$ & $a(69)$ & $a(70)$--$a(80)$\\
+\midrule
+Printed in A229597 & \texttt{09393381} & \textbf{8} & \texttt{68652782117}\\
+Certified window   & \texttt{09393381} & \textbf{9} & \texttt{43089160494}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section*{How to certify one image interval}
+Write $I=(a,b)$. For a proposed common prefix $A=(a_0,\ldots,a_k)$
+of ordinary partial quotients, define
+$M(t)=[a_0;a_1,\ldots,a_k,t]$ and $M(\infty)=[a_0;a_1,\ldots,a_k]$.
+The certificate supplies integers $1\le u\le v$ with $v=\infty$
+permitted. Sort $M(u),M(v+1)$ as $c,d$ and check
+$2\le c\le a<b\le d\le3$, interpreting $\infty+1=\infty$.
+The strict monotonicity of $M$ gives each $x\in I$ a complete
+quotient strictly between $u$ and $v+1$ and greater than 1. Thus
+$A$ is an ordinary prefix for $x$. Each later convergent lies in
+$[c,d]$, since truncating the complete quotient keeps it between
+its first digit and that digit plus one. A repeated terminal
+convergent also lies in $[c,d]$.
+
+It remains to enclose an infinite continued fraction all of whose
+coefficients are in $[c,d]$. Its finite tails lie in $[c,d+1/c]$.
+Removing a common head of length $m$ compares truncations via $m$
+maps $t\mapsto h+1/t$, each $1/4$-Lipschitz for $t\ge2$.
+The truncations are therefore Cauchy. If $[s,t]$ contains every
+such infinite tail, then so does $[c+1/t,d+1/s]$. Iterating this
+pair from $[c,d+1/c]$ converges, by the same contraction bound,
+to endpoints $s_*,t_*$ satisfying
+\[
+  s_*^2-cs_*-c/d=0,\qquad t_*^2-dt_*-d/c=0,
+  \qquad s_*,t_*>0 .
+\]
+Prefixing the known convergents of $A$ gives two enclosing endpoints
+for $f(I)$ in either order.
+
+\section*{The nine inclusions}
+The accompanying \texttt{certificate.json} gives the common prefixes
+and the endpoints of $C_0,\ldots,C_9$ as integers scaled by
+$10^{140}$, starting with $C_0=(2,3)$. Each row verifies
+$f(C_{j-1})\subset C_j\subseteq C_{j-1}$. The nine head lengths are
+$1,1,3,5,14,26,46,84,143$. The endpoints of $\overline{C_7}$ agree
+through 82 significant digits. The final intervals satisfy
+$C_8=C_9=J=(K,K+3)/10^{140}$, where $K$ is the concatenation of
+the following three lines.
+\begin{center}\ttfamily\small
+23484074702792301775394210619756844659945913419\\
+44363792406860939338194308916049466692928434876\\
+74757377570372997228001347071612210907692732516
+\end{center}
+The published 116-digit interval lies strictly below $C_7$.
+Induction gives the theorem. The Codex agent that derived the enclosure checked the
+construction by iterating the endpoint bounds in rational arithmetic.
+A separate Codex reviewer checked all 36 strict endpoint comparisons
+by evaluating quadratic signs at rational thresholds. Both checks
+and the frozen data accompany this note.
+
+\smallskip\noindent\small
+Olivier Roland initiated and directed the research. Codex (OpenAI)
+developed and verified the enclosure. Kimberling introduced the
+transform and proposed the convergence conjecture.
+
+\begin{thebibliography}{4}\small
+\bibitem{transform} C. Kimberling, OEIS A229350, \url{https://oeis.org/A229350}.
+\bibitem{entry} C. Kimberling, OEIS A229597, September 2013,
+\url{https://oeis.org/A229597}.
+\bibitem{first} C. Kimberling, OEIS A229594, \url{https://oeis.org/A229594}.
+\bibitem{formal} S. Rajendiran, Formal statement of A229597, November 2026,
+\url{https://github.com/lefttosolve2/open-math-agents/pull/88244}.
+\end{thebibliography}
+\end{document}
