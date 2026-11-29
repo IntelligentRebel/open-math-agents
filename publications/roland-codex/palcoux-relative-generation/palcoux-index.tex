@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Arithmetic criteria for relative cyclicity in finite subgroup intervals},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\size}[1]{\lvert #1\rvert}
+\title{Arithmetic criteria for relative cyclicity\\in finite subgroup intervals}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(H\) be a subgroup of a finite group \(G\), and suppose that the subgroups between \(H\) and \(G\) have pairwise distinct orders. Palcoux asked whether some \(g\in G\) must satisfy \(\langle H,g\rangle=G\). Writing \(N=[G:H]\), we prove the assertion for every even \(N\) with \(2\sigma(N)\le5N\), under distinctness of orders among the maximal proper overgroups alone. A second criterion lifts a positive answer for all divisors of \(m\) to every index \(mp^e\) with \(p>m\) prime and \(e\ge1\). We also prove the assertion for \(N\le720\). A counterexample would give a cover of the coset space by maximal overgroups. Their sizes relative to \(H\), and the possible sizes of their intersections, give a finite test on the divisors of \([G:H]\). An exhaustive integer calculation rules out all \(41\,426\,558\) candidate lists through index 719. At index 720, a bound using two fixed members excludes all 18 lists surviving the first test. The unrestricted question remains open in this argument.
+\end{abstract}
+
+\section{The question}
+For subgroups \(H\le G\) write \([H,G]=\{K:H\le K\le G\}\). An interval is called \(H\)-cyclic if \(G=\langle H,g\rangle\) for some \(g\in G\). In April 2015 Palcoux asked whether distinct orders in \([H,G]\) imply \(H\)-cyclicity and reported a GAP check for \([G:H]\le31\) \cite{question}. The hypothesis means that
+\[
+ K,L\in[H,G],\quad \size K=\size L \quad\Longrightarrow\quad K=L.
+\]
+Since all overgroups contain \(H\), it is equivalent to injectivity of \(K\mapsto[K:H]\) on the interval. There is no normality hypothesis on \(H\). The question, and the results below, concern the index \([G:H]\); the order of \(G\) is unrestricted.
+\begin{theorem}\label{main}
+Let \(H\le G\) be finite groups with \([G:H]\le720\). If distinct subgroups in \([H,G]\) have different orders, then \(G=\langle H,g\rangle\) for some \(g\in G\).
+\end{theorem}
+
+Ore proved this cyclicity conclusion for distributive intervals, as stated in \cite[Theorem~2.5]{ore}. Palcoux's Proposition~5.2 in the same paper gives a sufficient condition for weak cyclicity in the subfactor setting: the sum of the reciprocals of the coatom indices is at most one. In the elementary subgroup setting the corresponding counting test is \(\sum_K [G:K]^{-1}\le1\), over maximal proper overgroups of \(H\). When there are at least two, all contain \(H\), so even equality precludes a cover. The calculations below retain information about intersections when the sum exceeds one. In another direction, Palcoux and Spiga \cite{spiga} bound the number of subgroups in an interval in terms of its index. Our test uses the particular orders of its maximal proper members.
+
+\section{Two criteria for unbounded index}
+Write \(\sigma(n)=\sum_{d\mid n}d\) and \(\tau(n)=\sum_{d\mid n}1\).
+The first criterion uses only the maximal proper members of the interval; it imposes no condition on orders among the remaining members.
+\begin{theorem}\label{evencrit}
+Let \(H\le G\) be finite groups of even index \(N=[G:H]\). Assume that the maximal proper members of \([H,G]\) have pairwise distinct orders. If \(2\sigma(N)\le5N\), there exists \(g\in G\) with \(G=\langle H,g\rangle\).
+\end{theorem}
+\begin{proof}
+When \(H\) is maximal, any element outside \(H\) works; this includes \(N=2\). Otherwise the relative sizes \([K:H]\) of the maximal proper members are distinct divisors strictly between 1 and \(N\). The sum of all divisors other than \(1,N/2,N\) is
+\[
+ B=\sigma(N)-1-\frac N2-N\le N-1.
+\]
+If no maximal member has relative size \(N/2\), their union therefore contains at most \(B<N\) cosets of \(H\). If \([M:H]=N/2\), then \(M\) is normal in \(G\). Any other maximal member \(K\) maps onto \(G/M\), so exactly half of its \([K:H]\) cosets of \(H\) are outside \(M\). Together these members cover at most \(B/2<N/2\) outside cosets. In either case some \(g\) belongs to no maximal proper member and hence generates \(G\) with \(H\).
+\end{proof}
+\begin{corollary}\label{perfect}
+Theorem~\ref{evencrit} applies to every \(N=mp^e\), where \(m\) is an even perfect number, \(p\ge5\) is prime, \(p\nmid m\), and \(e\ge1\).
+\end{corollary}
+\begin{proof}
+Here \(\sigma(m)=2m\). Multiplicativity gives
+\[
+ \frac{\sigma(mp^e)}{mp^e}
+ =2\sum_{j=0}^{e} p^{-j}<\frac{2p}{p-1}\le\frac52.
+\]
+\end{proof}
+
+For the next result, write \(\mathcal P(n)\) for the assertion that every interval \([H,G]\) in a finite group with \([G:H]=n\) and pairwise distinct orders throughout the interval is \(H\)-cyclic. In particular \(\mathcal P(1)\) follows by taking \(g=1\).
+\begin{theorem}\label{lift}
+Suppose \(m\ge1\) and \(\mathcal P(d)\) holds for every positive divisor \(d\) of \(m\). For every prime \(p>m\) and every \(e\ge1\), \(\mathcal P(mp^e)\) holds.
+\end{theorem}
+\begin{proof}
+Fix \([H,G]\) of index \(mp^e\) satisfying the order hypothesis. Intersect all maximal proper members \(K\) for which \(p^e\mid [K:H]\), and call their intersection \(T\); use \(T=G\) for the empty intersection. Each such \(K\) has index \(s=[G:K]\) dividing \(m\). The kernel of the action on the \(s\) cosets of \(K\) is its core in \(G\), whose index divides \(s!\). Since \(s\le m<p\), this index is prime to \(p\). The intersection of these kernels likewise has index prime to \(p\), by the product of the coset actions. It is contained in \(T\). Thus \([G:T]\) is prime to \(p\), and since it divides \([G:H]=mp^e\), it divides \(m\).
+
+All subgroups in \([T,G]\) still have pairwise distinct orders. Applying \(\mathcal P([G:T])\), choose \(g\) with \(\langle T,g\rangle=G\). Every maximal proper \(K\) used to define \(T\) contains \(T\) and excludes \(g\). It therefore misses the entire coset \(gT\).
+
+Any remaining maximal member \(K\) has \([K:H]=ap^j\) with \(a\mid m\) and \(0\le j<e\). If \(gT\cap K\) contains \(x\), it equals \(x(T\cap K)\). Its fraction of \(gT\) is then \(1/[T:T\cap K]\). The integer \([T:H]\) has \(p\)-adic valuation \(e\), whereas \([T\cap K:H]\) divides \([K:H]\), so \(p^{e-j}\mid [T:T\cap K]\). It follows that \(K\) covers at most the fraction \(p^{j-e}\) of \(gT\), also when its intersection is empty. For each \(j\) there are at most \(\tau(m)\) such \(K\) by distinctness of their relative sizes. Consequently the fraction of \(gT\) in their union is at most
+\[
+ \tau(m)\sum_{j=0}^{e-1}p^{j-e}
+ =\frac{\tau(m)}{p-1}(1-p^{-e})<1,
+\]
+since \(\tau(m)\le m\le p-1\). Some element of \(gT\) therefore lies in no maximal proper member. This proves \(\mathcal P(mp^e)\), including the case \(m=1\).
+\end{proof}
+
+\section{A necessary condition for a cover}
+If \(H=G\), take \(g=1\). If \(H\) is maximal in \(G\), choose any \(g\notin H\). Otherwise let \(K_1,\ldots,K_r\) be the maximal proper overgroups of \(H\), and set
+\[
+ N=[G:H],\qquad d_i=[K_i:H],\qquad X_i=\{kH:k\in K_i\}\subseteq G/H.
+\]
+Here \(G/H\) denotes the set of left cosets. The interval fails to be \(H\)-cyclic exactly when \(G/H=\bigcup_i X_i\): any proper \(\langle H,g\rangle\) lies in a maximal proper overgroup, and any \(g\) in such an overgroup fails to generate \(G\) with \(H\). A cover requires \(r\ge2\). Under the distinct-orders hypothesis \(D=\{d_1,\ldots,d_r\}\) consists of distinct divisors of \(N\) strictly between \(1\) and \(N\).
+
+For distinct \(a,b\in D\), form the finite set
+\begin{equation}\label{intersection}
+ P_N(a,b;D)=\{e\ge1:e\mid\gcd(a,b),\ Ne\ge ab,\ e\notin D\}.
+\end{equation}
+When this set is nonempty let \(\ell(a,b)\) be its minimum.
+\begin{proposition}\label{sieve}
+If \(D\) arises from a covering interval as above, all the sets in \eqref{intersection} are nonempty, and the following conditions hold:
+\begin{align}
+ N&\le 1+\sum_{d\in D}(d-1),\label{simple}\\
+ N&\le \sum_{d\in D}d-\sum_{\{a,b\}\in T}\ell(a,b)
+      \quad\text{for every tree \(T\) on \(D\)}.\label{tree}
+\end{align}
+If \(N\) is even and \(N/2\in D\), then every \(d\in D\setminus\{N/2\}\) is even, and
+\begin{equation}\label{even}
+ N\le N/2+\sum_{d\in D\setminus\{N/2\}}d/2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+All \(X_i\) contain the coset \(H\), proving \eqref{simple}. For \(i\ne j\) their intersection has size \(e=[K_i\cap K_j:H]\). Lagrange's theorem gives \(e\mid\gcd(d_i,d_j)\). The product-set identity
+\(\size{K_iK_j}=\size{K_i}\size{K_j}/\size{K_i\cap K_j}\le\size G\) gives \(Ne\ge d_i d_j\); the product need not be a subgroup. Finally, if \(e=d_s\), uniqueness of subgroup orders in the interval would give \(K_i\cap K_j=K_s\). This is impossible because \(K_i\cap K_j\) is properly contained in each of the distinct maximal proper overgroups \(K_i,K_j\). Thus \(e\in P_N(d_i,d_j;D)\).
+
+Root any tree on \(D\) and add its sets in an order placing each parent before its children. For each nonroot set at least \(\ell(a,b)\) of its cosets are already present, where \(b\) is its parent. This proves \eqref{tree}. It is the counting-measure form of the spanning-tree union bound of Hunter \cite{hunter}.
+
+If a maximal overgroup \(K_0\) has relative size \(N/2\), then \([G:K_0]=2\). Each other maximal overgroup \(K_i\) maps onto the quotient group \(G/K_0\), as \(K_i\not\subseteq K_0\). Hence \(K_i\cap K_0\) has index 2 in \(K_i\) and contains \(H\). Exactly \(d_i/2\) cosets of \(H\) in \(K_i\) lie outside \(K_0\). The outside cosets number \(N/2\) and must be covered, proving \eqref{even}.
+\end{proof}
+
+\section{The integer certificate}
+For each \(2\le N\le720\), let \(S_N\) be the divisors of \(N\) strictly between 1 and \(N\). The accompanying C++20 verifier performs the following test.
+\begin{enumerate}
+\item Visit each subset \(D\subseteq S_N\), including the empty set and all singletons. Discard \(\size D<2\) and failures of \eqref{simple}, or of the parity condition and \eqref{even} when applicable.
+\item For each pair \(a,b\in D\), construct \(P_N(a,b;D)\) using integer division tests and products. Discard \(D\) if any pair has no permissible intersection size.
+\item Give edge \(\{a,b\}\) the weight \(\ell(a,b)\) and compute a maximum-weight spanning tree by Prim's algorithm. Discard \(D\) if the right side of \eqref{tree} falls below \(N\).
+\end{enumerate}
+To check the visit count independently, if \(\tau(N)\) is the number of positive divisors, then \(\size{S_N}=\tau(N)-2\). The exhaustive run gives
+\[
+ \sum_{N=2}^{719}2^{\tau(N)-2}=41\,426\,558,\qquad
+ \#\{(N,D)\text{ surviving}\}=0.
+\]
+Every counterexample in the stated range would supply a surviving \(D\) by Proposition~\ref{sieve}. This proves the assertion through index 719, with \(N=1\) handled separately. A separate Python implementation traverses divisors in decreasing order, prunes by upper bounds on the remaining cosets, and forms the tree by Kruskal's algorithm. It gives the same first index at which these conditions admit a list.
+
+At \(N=720\), there are \(2^{28}=268\,435\,456\) subsets, of which 18 pass these tests. One such list is
+\[
+ D=\{360,240,180,144,80,30,24,18,10\}.
+\]
+The largest tree weight leaves the upper bound 723 for this list. A further bound eliminates all 18 without assuming any list is realizable.
+
+In fact each of the 18 lists contains the same two sizes \(a=144\), \(b=240\). Write \(X_d\) for the putative coset set of size \(d\). For \(k\in D\setminus\{a,b\}\) put
+\[
+ L_k=\max\left\{\ell(a,k),\,\ell(b,k),\,
+       \ell(a,k)+\ell(b,k)-\gcd(a,b,k)\right\}.
+\]
+The triple intersection has size \([K_a\cap K_b\cap K_k:H]\), which divides \(a,b,k\) by Lagrange's theorem. Thus \(X_k\) overlaps \(X_a\cup X_b\) in at least \(L_k\) points, by inclusion--exclusion inside \(X_k\). Counting \(X_a\cup X_b\) first and adding the other sets therefore gives
+\[
+ \size{\bigcup_{d\in D} X_d}
+ \le\sum_{d\in D}d-\ell(a,b)-\sum_{k\in D\setminus\{a,b\}}L_k .
+\]
+For the 18 lists the right side ranges from 678 to 714. The verifier prints every list and its bound. None can cover 720 points, completing the proof of Theorem~\ref{main}. Theorem~\ref{lift} now applies in particular to every \(m\le720\), every prime \(p>m\), and every \(e\ge1\).
+
+\section*{Reproducibility and contributions}
+Compile and run the accompanying verifier with
+\begin{verbatim}
+c++ -O2 -std=c++20 verify.cpp -o verify
+./verify
+\end{verbatim}
+It uses exact integer and bit-mask operations. In the range tested, masks fit in 32 bits and intermediate divisor products are at most \(720^2\). Gray-code ordering updates the sum and size of each subset; it visits every subset once. The final check calculates the additional union bound on every list surviving at 720. The expected output is supplied with the source.
+
+Olivier Roland initiated and directed the research. Codex (OpenAI) contributed as AI co-discoverer, developed the proof and computational certificate, and carried out an independent implementation to check the finite enumeration.
+
+\begin{thebibliography}{9}
+\bibitem{question} S.~Palcoux, \emph{Generalization of the fundamental theorem of cyclic groups 2}, MathOverflow, April 2015, \url{https://mathoverflow.net/q/206188}. See also J.~Shareshian's examples for the companion question, \url{https://mathoverflow.net/a/205979}.
+\bibitem{ore} S.~Palcoux, \emph{Ore's theorem on cyclic subfactor planar algebras and beyond}, Pacific Journal of Mathematics \textbf{292} (2018), 203--221, \url{https://arxiv.org/abs/1702.02124}.
+\bibitem{spiga} S.~Palcoux and P.~Spiga, \emph{Sharp bounds for intervals in finite subgroup lattices}, 2026, \url{https://arxiv.org/abs/2609.10343}.
+\bibitem{hunter} D.~Hunter, \emph{An upper bound for the probability of a union}, Journal of Applied Probability \textbf{13} (1976), 597--603, \url{https://doi.org/10.2307/3212481}.
+\end{thebibliography}
+\end{document}
