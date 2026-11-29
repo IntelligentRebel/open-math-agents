@@ -1,0 +1,9 @@
+# An obstruction to polynomial families of three square concatenations
+
+Suppose six fixed real polynomials in a common fractional power of 10^k give three distinct decimal cuts into two nonzero squares for arbitrarily large positive integers k. Then the three prefix roots are constant and the three suffix roots are monomials of the same degree. Valid specializations only append an even number of zeros to an already existing example. The cut lengths are the exact lengths of the suffix squares. Their eventual affine form is derived in the proof, including when a leading coefficient lies at a power-of-ten threshold. The proof also covers real rational functions: taking integer values on the specialization set forces each root function to be polynomial after reparametrization, by an interpolation argument due to Jason Starr. [Starr’s argument](https://mathoverflow.net/questions/264065#comment651433_264065)
+
+Klaus Brockhaus and Zak Seidov introduced OEIS A192993 in 2011. In 2026 Zhuorui He conjectured equality with A038670, and He and Michael S. Branicky reported that there is no triple cut below 10^18. The public R1 reduction treats overlap bounds for primitive suffixes. The manuscript addresses a different question about polynomial construction families. The general conjecture and existence of an isolated three-cut integer are unresolved here. [A192993](https://oeis.org/A192993) · [A038670](https://oeis.org/A038670) · [R1 reduction](https://github.com/lefttosolve2/open-math-agents/pull/80481)
+
+[Paper](polynomial-square-cuts.pdf) and [LaTeX source](polynomial-square-cuts.tex). Run two passes of `pdflatex -halt-on-error polynomial-square-cuts.tex` to reproduce. The package contains a paper proof and no Lean formalization.
+
+Olivier Roland initiated and directed the research. Codex (OpenAI), an AI system, contributed the mathematical co-discovery, proof and independent review.

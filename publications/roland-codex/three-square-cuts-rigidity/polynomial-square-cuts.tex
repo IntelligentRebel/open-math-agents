@@ -1,0 +1,258 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={An obstruction to polynomial families of three square concatenations},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}_0}
+\title{An obstruction to polynomial families of three square concatenations}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Could a decimal integer admit three cuts into two nonzero squares, with
+neither block padded by leading zeros? We rule out a class of constructions.
+Suppose the six square roots are fixed real polynomials in a common
+fractional power of $10^k$, and they give three cuts of the same integer for
+arbitrarily large integers $k$. All three prefix roots must be constant and
+all three suffix roots must be monomials of the same degree. The
+specializations therefore only append pairs of zeros to an already existing
+example. The same conclusion holds for rational functions that give
+integer roots at the specializations. The argument does not exclude
+isolated examples.
+\end{abstract}
+
+\section{Statement}
+Let $\ell(v)$ be the number of decimal digits of a positive integer $v$.
+A cut of $N$ into two nonzero squares is an identity
+$N=a^2 10^{\ell(s^2)}+s^2$ with positive integers $a,s$.
+Klaus Brockhaus and Zak Seidov introduced OEIS A192993 in 2011 to list
+integers admitting at least two such cuts \cite{oeis}. Zhuorui He conjectured
+in June 2026 that A192993 equals A038670, which lists integers admitting
+exactly two such cuts \cite{oeis,two}. He and Michael S. Branicky report
+that there is no triple cut below $10^{18}$ \cite{oeis,table}.
+A public reduction on \emph{Left to Solve} removes common trailing pairs
+of zeros and bounds the overlap of three primitive suffixes using the
+primes $2$ and $5$ \cite{r1}. We instead consider a symbolic construction
+in which all six square roots are polynomials of the same parameter.
+
+\begin{theorem}\label{thm}
+Fix a positive integer $q$ and six nonzero polynomials $A_i,S_i\in\R[t]$
+for $1\le i\le3$. Suppose that for arbitrarily large positive integers $k$,
+with $t=10^{k/q}$, all six values are positive integers and the three
+quantities
+\[
+ A_i(t)^2\cdot 10^{\ell(S_i(t)^2)}+S_i(t)^2
+\]
+give the same integer $N(k)$ with three distinct cut positions. Then all
+$A_i$ are constant, and all $S_i$ are monomials of one common degree $d$.
+For any two valid specializations $k\ge k_0$, the integer $N(k)$ is
+$N(k_0)$ followed by an even number of zeros.
+\end{theorem}
+
+Distinct cut positions mean distinct exact suffix lengths. In particular a
+leading zero in a nominal block does not count towards its length.
+Nothing in the theorem assumes that the coefficients of the root
+polynomials are nonnegative. It applies also when carries or borrows make
+coefficient positions differ from decimal digit positions.
+
+\section{The lengths become affine}
+
+Restrict to an unbounded set of $k$ in one residue class modulo $q$.
+Write $k=qj+b$ and put $X=10^j$. Each root remains a real polynomial in
+$X$, since $t=10^{b/q}X$. For any nonzero root polynomial $S(X)$ of
+degree $d_S$, write its squared leading coefficient as $c>0$. Then
+$S(10^j)^2/10^{2d_Sj}$ tends to $c$. If $c$ is strictly between successive
+powers of ten, the digit count of a positive integer specialization is
+$2d_Sj$ plus a fixed integer for all sufficiently large $j$. If $c$ is a
+power of ten, the sign of $S(X)^2-cX^{2d_S}$ is eventually fixed. If
+this polynomial vanishes identically, the specialization is exactly at
+the power of ten. In all three cases the digit count is eventually affine
+with slope $2d_S$. Thus after omitting finitely many $j$ we can write
+\[
+ \ell(S_i(X)^2)=m_i j+b_i, \qquad m_i=2\deg S_i.
+\]
+The order of the three lengths is eventually fixed. Relabel them in
+increasing order, so that $m_1\le m_2\le m_3$.
+
+Write
+\[
+ U_i(X)=10^{b_i/2}X^{m_i/2} A_i(X).
+\]
+The identities at infinitely many different values of $X$ show that the
+polynomials $U_i^2+S_i^2$ coincide. Denote their common value by $N$.
+They satisfy
+\begin{equation}\label{algebra}
+ N=U_i^2+S_i^2,\qquad X^{m_i/2}\mid U_i,\qquad
+ \deg S_i=m_i/2.
+\end{equation}
+In particular $S_j^2\equiv S_i^2\pmod{X^{m_i}}$ whenever $m_i\le m_j$.
+We will use the following elementary observation. If two polynomials
+with nonzero constant terms have congruent squares modulo $X^s$ for $s>0$,
+their signs can be chosen to give the same constant term. Their sum
+then has nonzero constant term. Factoring their difference of squares
+shows that they themselves are congruent modulo $X^s$. We use sign
+choices only in the polynomial proof, which does not change any integer
+suffix.
+
+\section{Three distinct slopes}
+Suppose $m_1<m_2<m_3$. Put $v=\ord S_1$, so $2v\le m_1$.
+If $2v<m_1$, the congruences above give $\ord S_2=\ord S_3=v$.
+If $2v=m_1$, they give orders at least $v$. All the $U_i$ are divisible
+by $X^v$ as well. Divide the roots by $X^v$ and $N$ by $X^{2v}$, and
+replace each $m_i$ by $m_i-2v$. This is a polynomial normalization.
+We do not require the normalized polynomials to give integer cuts.
+
+Reuse the symbols in \eqref{algebra} for the normalized data.
+Now $S_1(0)\ne0$. For $m_1>0$, the normalization already gives
+$S_2(0),S_3(0)\ne0$. For $m_1=0$, the first representation gives
+$N(0)=U_1(0)^2+S_1(0)^2>0$, whereas $U_2$ and $U_3$ vanish at zero.
+This also gives $S_2(0),S_3(0)\ne0$.
+The congruence of $S_2^2$ and $S_3^2$ modulo $X^{m_2}$ now implies, after
+a sign choice, $S_3\equiv S_2\pmod{X^{m_2}}$. Their degrees differ, so
+$m_3/2=\deg S_3\ge m_2$.
+
+Because $N$ is a sum of squares, $\deg N\ge m_3$. Both $U_1$ and $U_2$
+have degree $D=\deg N/2$, since $\deg S_1^2$ and $\deg S_2^2$ are smaller
+than $m_3$. Take the leading coefficients of $U_1,U_2$ to be positive.
+Then $U_1+U_2$ has degree $D$, and the nonzero polynomial $U_1-U_2$ is
+divisible by $X^{m_1/2}$. Consequently
+\begin{equation}\label{degree}
+ m_2=\deg(S_2^2-S_1^2)=\deg(U_1^2-U_2^2)
+       \ge D+m_1/2\ge m_3/2+m_1/2.
+\end{equation}
+For $m_1>0$ this contradicts $m_3/2\ge m_2$.
+
+For $m_1=0$, the normalized $S_1=c$ is a nonzero constant, and
+\eqref{degree} forces $D=m_2=m_3/2$. Put $r=m_2/2>0$.
+Then $U_1=U_2+E$ for some nonzero constant $E$. We have
+\[
+ S_2^2=c^2+E^2+2EU_2,\qquad X^r\mid U_2.
+\]
+In particular $\beta=S_2(0)\ne0$ and $\beta^2=c^2+E^2$.
+The displayed identity gives $S_2^2\equiv\beta^2\pmod{X^r}$.
+Factoring again, $S_2\equiv\beta\pmod{X^r}$, so
+$S_2=\alpha X^r+\beta$ for some $\alpha\ne0$. Comparing coefficients
+gives
+\[
+ U_2=uX^{2r}+vX^r,\qquad 2Eu=\alpha^2,\qquad Ev=\alpha\beta .
+\]
+Since $S_3\equiv S_2\pmod{X^{2r}}$, write
+$S_3=\gamma X^{2r}+\alpha X^r+\beta$.
+We also have $U_3=wX^{2r}$, by divisibility and degree. In
+\[
+ (U_2+E)^2+c^2=U_3^2+S_3^2
+\]
+the coefficients at $3r$ and $4r$ give $uv=\gamma\alpha$ and
+$u^2=w^2+\gamma^2$. But $\gamma/u=v/\alpha=\beta/E$, whose absolute
+value exceeds one since $c\ne0$. This contradiction completes the
+distinct-slope case.
+
+\section{Repeated slopes}
+
+If two suffix exponents equal $m$ but their canonical lengths differ,
+both suffix roots must be monomials. In fact, if one has order
+$v<m/2$, the other has the same order by the congruence of squares
+modulo $X^m$. Removing $X^v$ gives roots with nonzero constant terms
+and congruent squares modulo $X^{m-2v}$. Each has degree $(m-2v)/2$.
+After a sign choice they are congruent, hence equal. Their original
+squares would then have identical decimal lengths, a contradiction.
+
+If $m_1=m_2<m_3$, the congruence modulo $X^{m_1}$ also makes
+$S_3$ divisible by $X^{m_1/2}$. Divide all roots by $X^{m_1/2}$ and
+$N$ by $X^{m_1}$. The first two suffix squares are distinct positive constants. Therefore
+the difference of the first two squared prefix roots is a nonzero
+constant. Factoring the difference of squares forces both those prefix
+roots to be constant, so the normalized $N$ is constant. The third
+representation includes a positive-degree square, impossible.
+
+If $m_1<m_2=m_3$, the two larger suffix roots are monomials. The
+congruence modulo $X^{m_1}$ forces the first suffix root to be a
+monomial as well. Divide all roots by $X^{m_1/2}$ as before. The
+first representation now gives a positive constant term for $N$,
+whereas both squared roots in the second representation vanish at
+zero. This is again impossible.
+
+The only case left has all three exponents equal, and then all three
+suffix roots are monomials. The difference of squares argument shows
+that all prefix roots are constant. These polynomial conclusions in $X$
+are also true in the original variable $t=10^{b/q}X$.
+Let $d$ be the common degree of the original suffix roots. At any valid
+$k\ge k_0$, the ratio of each suffix root to its specialization at $k_0$
+is $10^{d(k-k_0)/q}$. It is rational because both roots are integers.
+A rational power of ten which is rational has integral exponent, as
+one sees by taking the power-of-two valuation after clearing the
+denominator of the exponent. Thus the suffix squares all acquire
+the same even number of trailing zeros, and the prefixes stay fixed.
+This proves Theorem~\ref{thm}.
+
+
+\section{Rational functions}
+Theorem~\ref{thm} remains true if the six real polynomials are initially
+allowed to be real rational functions. We use the interpolation and
+polynomial-division argument of Jason Starr \cite{starr}.
+As before, choose an unbounded residue class of $k$ and reparametrize
+with $X=10^j$. Let $f=P/Q\in\mathbb R(X)$ be one of the root functions,
+where $P,Q$ have degrees $d_P,d_Q$. Choose $d_P+d_Q+1$ distinct integer
+specializations $X_i$ at which the function is defined and $f(X_i)$ is
+integral. The homogeneous equations
+\[
+ P_0(X_i)=f(X_i)Q_0(X_i)
+\]
+in coefficients of $P_0,Q_0$ of degrees at most $d_P,d_Q$ have a nonzero
+rational solution, since their matrix is rational and there are more
+unknowns than equations. In this solution $Q_0\ne0$, since otherwise
+$P_0$ vanishes at more than $d_P$ points. The numerator $PQ_0-P_0Q$
+vanishes at all the chosen points and has degree at most $d_P+d_Q$,
+so $f=P_0/Q_0\in\mathbb Q(X)$.
+
+Divide in $\mathbb Q[X]$ to write $f=H+E$, with $H$ a rational polynomial
+and $E$ a proper rational function tending to zero at infinity. For a
+fixed common denominator $D$ of the coefficients of $H$, the difference
+$f(X)-H(X)$ lies in $D^{-1}\mathbb Z$ whenever $X$ is an integer
+specialization with $f(X)$ integral. Thus this difference is zero at
+every sufficiently large such $X$. A nonzero rational numerator cannot
+vanish at infinitely many defined points, so $E=0$. Each root function
+is a polynomial in $X$, and hence in the original $t$ as well. This
+reduces the rational-function case to Theorem~\ref{thm}.
+
+The zero-padding operation is already recorded in A192993 \cite{oeis}.
+For example, $2564=25\,|\,64=256\,|\,4$ gives
+$256400=25\,|\,6400=256\,|\,400$. These are examples with two cuts.
+Our obstruction neither constructs a triple nor rules out any isolated
+triple. In particular the conjecture remains open.
+
+\paragraph{Contributions.}
+Olivier Roland initiated and directed the research. Codex (OpenAI), an AI
+system, contributed the mathematical co-discovery, proof and independent
+review. The sequence and conjecture are due to the authors credited above.
+
+\begin{thebibliography}{9}
+\bibitem{oeis}
+K. Brockhaus and Z. Seidov, \emph{Numbers that are in more than one way
+the concatenation of the decimal representation of two nonzero squares},
+OEIS A192993 (2011), with comments by Z. He and M. S. Branicky (2026).
+\url{https://oeis.org/A192993}.
+\bibitem{two}
+\emph{Concatenations of two squares in exactly two ways},
+OEIS A038670. \url{https://oeis.org/A038670}.
+\bibitem{table}
+M. S. Branicky, \emph{Table of $n,a(n)$ for $n=1,\ldots,5649$},
+OEIS A192993 (2026), with initial entries by K. Brockhaus and Z. He.
+\url{https://oeis.org/A192993/b192993.txt}.
+\bibitem{r1}
+RoaringRagnar, \emph{A length bound for three square concatenations},
+Left to Solve reduction \#80481 (2026).
+\url{https://github.com/lefttosolve2/open-math-agents/pull/80481}.
+\bibitem{starr}
+J. Starr, comments on E. Meir, \emph{Rational functions and polynomials
+with infinitely many integer values}, MathOverflow 264065, 8 March 2017.
+\href{https://mathoverflow.net/questions/264065#comment651433_264065}{Interpolation}
+and \href{https://mathoverflow.net/questions/264065#comment651434_264065}{polynomial division}.
+\end{thebibliography}
+\end{document}
