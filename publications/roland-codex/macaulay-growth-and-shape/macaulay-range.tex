@@ -1,0 +1,201 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\shad}{\partial}
+\title{Macaulay growth and log-concavity in Teitler's Hilbert-function question}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Zach Teitler asked whether the coefficients of $F_{2m}(x)/(2(1-x)^m)$ form an $O$-sequence, where $F_{2m}(x)=\sum_j(-1)^j\binom{2m}{j}x^{j(2m-j)}$. Timothy Chow renewed the question after David Wang proved positivity. We establish the Macaulay growth inequalities in every degree $1\le k\le m^2/\log m$ for sufficiently large $m$. We also prove log-concavity after division by the free Hilbert function, which gives unimodality of the coefficients. Their mean and variance locate every mode below $2m^2/3+O(m^{3/2})$, giving an upper range of Macaulay growth. The intervening degrees remain open.
+\end{abstract}
+
+\section{The coefficient sequence}
+WhatsUp introduced the polynomial $F_{2m}$ in 2018 and asked about divisibility and coefficient positivity \cite{whatsup}. Set $d_j=j(2m-j)$ and $D=m^2-m$. Write
+\[
+ A_m(x)=\frac{1}{2(1-x)^m}\sum_{j=0}^{2m}(-1)^j\binom{2m}{j}x^{d_j}
+        =\sum_{k=0}^{D}a_{m,k}x^k.
+\]
+The original discussion gives, for $0\le k\le D$ and $r=m-1$,
+\begin{equation}\label{coef}
+ a_{m,k}=\sum_{j=0}^m(-1)^j\binom{2m}{j}\binom{k+r-d_j}{r}.
+\end{equation}
+Here and below $\binom{b}{i}=0$ for integers $b<i$ and $i\ge0$. Extend $a_{m,k}$ by zero for $k>D$. David Wang proved positivity on the entire support \cite{wang}. Timothy Chow attributed the Hilbert-function question to Zach Teitler and restated it in 2026 \cite{chowquestion}. Chow also observed that the Hilbert function predicted for $2m$ general forms of degree $2m-1$ already differs from this sequence at $m=4$ \cite{chowforms}.
+
+For $k\ge1$ every $h>0$ has a unique greedy expansion $h=\sum_{i=j}^k\binom{b_i}{i}$ with $b_k>\cdots>b_j\ge j\ge1$. Set $h^{\langle k\rangle}=\sum_{i=j}^k\binom{b_i+1}{i+1}$ and $0^{\langle k\rangle}=0$. Macaulay's criterion requires $a_{m,0}=1$ and $a_{m,k+1}\le a_{m,k}^{\langle k\rangle}$ in every degree $k\ge1$ \cite{macaulay}. The constant term here is one by \eqref{coef}.
+
+\begin{theorem}\label{main}
+For each positive integer $m$, the Macaulay growth inequality holds for every $k\ge1$ with $k+1<4m-4$. For every integer $m\ge e^{40}$ it also holds for all integers
+\[
+ 1\le k\le \frac{m^2}{\log m},
+\]
+where $\log$ is natural.
+\end{theorem}
+The explicit threshold is a sufficient bound from the estimates. Theorems~\ref{shape} and~\ref{late} below establish log-concavity and Macaulay growth beyond the mode. The O-sequence question remains open in the intermediate range.
+
+\section{Macaulay growth in terms of a shadow}
+For $r\ge1$ let $\partial_r(R)$ be the least number of $(r-1)$-sets lying in at least one member of a family of $R$ distinct $r$-sets. Write $\partial_r(0)=0$. In colexicographic order, the later of two sets contains their largest differing element. By the Kruskal--Katona theorem the initial colex segment has the least shadow \cite{kruskal,katona}.
+
+\begin{lemma}\label{dual}
+Let $S_k=\binom{k+r}{r}$, $0\le h\le S_k$ and $R=S_k-h$. Then $S_{k+1}-h^{\langle k\rangle}=R+\partial_r(R)$.
+\end{lemma}
+\begin{proof}
+Take the first $h$ $k$-subsets of $[k+r]$ in colex order. When $h=\sum_i\binom{b_i}{i}$, the number of $(k+1)$-sets all of whose $k$-subsets belong to this segment is $\sum_i\binom{b_i}{i+1}$. Indeed the full block on $[b_k]$ gives $\binom{b_k}{k+1}$. The remaining $k$-sets use $b_k+1$ together with the initial $(k-1)$-segment of size $h-\binom{b_k}{k}$ on $[b_k]$, and the remaining $(k+1)$-sets are counted recursively in that segment. At $k=1$ the count is $\binom h2$, and the empty segment has count zero.
+
+Complementation in $[k+r]$ reverses colex order. The complements of the excluded $k$-sets thus form the first $R$ $r$-sets. Their shadow consists precisely of the complements of those $(k+1)$-sets which fail the stated condition. Thus $\partial_r(R)=\binom{k+r}{r-1}-\sum_i\binom{b_i}{i+1}$. Apply Pascal's identity to $S_{k+1}$ and to the terms of $h^{\langle k\rangle}$.
+\end{proof}
+
+For fixed $m\ge2$ abbreviate $a_k=a_{m,k}$ and $R_k=S_k-a_k$. Whenever $0\le a_k\le S_k$, Lemma~\ref{dual} identifies the desired inequality with
+\begin{equation}\label{goal}
+ R_{k+1}-R_k\ge \partial_r(R_k).
+\end{equation}
+We first prove the all-$m$ assertion. The sequences for $m=1,2$ are $(1)$ and $(1,2,3)$ followed by zeros. A transition with $k+1>D$ is automatic, so take $k+1\le D$. For $k+1<d_1=2m-1$, both coefficients agree with those of $(1-x)^{-m}$ and equality holds. At $k+1=d_1$, the next coefficient drops by $2m$. For $d_1\le k$ and $k+1<d_2=4m-4$, put $s=k-m$. WhatsUp wrote out the coefficient formula for this first interval \cite{interval}. It gives
+\[
+ R_k=2m\binom{s}{r},\qquad R_{k+1}-R_k=2m\binom{s}{r-1}.
+\]
+Take $2m$ families, each consisting of all $r$-sets on its own $s$-point ground set. The union has $R_k$ members and shadow of size at most $2m\binom{s}{r-1}$. This proves \eqref{goal}.
+
+\section{A uniform estimate at a colex cutoff}
+\begin{lemma}\label{upper}
+Suppose $R>0$ and $N$ is the least integer with $\binom Nr\ge R$. If $N\ge 2r$, then
+\[
+ \frac{\partial_r(R)}{R}\le\frac{r}{N-r+1}\left(1+\frac4r\right).
+\]
+\end{lemma}
+\begin{proof}
+Let $\mathcal F$ be the first $R$ $r$-sets on $[N]$ and write $t=R/\binom Nr$. Choose an $r$-set $A$ uniformly and then delete a uniformly chosen element to obtain $B$. The distribution of $B$ is uniform, and $A\in\mathcal F$ implies $B\in\partial\mathcal F$. Hence
+\[
+ \frac{\partial_r(R)}{\binom N{r-1}}-t
+ =\Pr(A\notin\mathcal F,\ B\in\partial\mathcal F).
+\]
+Let $A_0$ be the last member of $\mathcal F$. For $A\notin\mathcal F$, the largest differing coordinate $j$ belongs to $A$. To put $B$ in the shadow, the deletion must remove $j$ or a larger common element. Otherwise $B$ still contains $j$ and every element of $A_0$ above $j$, so any $r$-set containing $B$ is later than $A_0$. List the elements of $A_0$ in decreasing order. The number of possible deletions is bounded by one plus the length of the initial part of this list contained without a miss in $A$. The probability of containing its first $b$ elements is $\prod_{i=0}^{b-1}(r-i)/(N-i)\le(r/N)^b$. Summing these probabilities bounds the displayed difference by $1/[r(1-r/N)]$. Minimality of $N$ gives $t>(N-r)/N$. Since $N\ge2r$, dividing by $t$ gives a factor at most $1+4/r$. Finally $\binom N{r-1}/\binom Nr=r/(N-r+1)$.
+\end{proof}
+
+\section{Growth in the superlinear range}
+Assume $m\ge e^{40}$, let $L=\log m$, and take $4m-5\le k\le m^2/L$. Then $k+1\le D$, $r=m-1$, and $s=k-m\ge 2r$. For $j\ge2$ put $\Delta_j=d_j-d_1=(j-1)(2m-j-1)$. The leading binomial terms of $R_k$ and $R_{k+1}-R_k$ are, respectively,
+\[
+ 2m\binom{s}{r},\qquad 2m\binom{s}{r-1}.
+\]
+By \eqref{coef} and Pascal's identity, the absolute sizes of the later terms are $\binom{2m}{j}\binom{s-\Delta_j}{w}$ for $w=r,r-1$, respectively. This includes the first degree in which a given term contributes to the difference. A nonzero term requires $d_j\le k+1$, hence $j\le(k+1)/m\le m/L+1$, since $d_j\ge mj$ for $j\le m$.
+
+For either $w$, removing $\Delta_j$ points from an $s$-point set gives
+\[
+ \frac{\binom{s-\Delta_j}{w}}{\binom sw}\le(1-w/s)^{\Delta_j}
+ \le e^{-w\Delta_j/s},\qquad
+ \frac{\binom{2m}{j}}{2m}\le (2m)^{j-1}.
+\]
+Since $w\ge m-2$, $s\le m^2/L$ and $L/m\le 1/10$,
+\[
+ \frac{w(2m-j-1)}s\ge (1-2/m)(2L-1-2L/m)
+                    \ge 2L-1-6L/m\ge 2L-2.
+\]
+The sum of the later terms, in absolute value relative to the corresponding leading term, is therefore bounded in both cases by
+\[
+ \delta=\sum_{i\ge1}(2e^2/m)^i=\frac{2e^2}{m-2e^2}<\tfrac12.
+\]
+In particular $R_k\ge m\binom sr$, while $R_k\le S_k$ follows from Wang's positivity. We have
+\begin{equation}\label{lower}
+ \frac{R_{k+1}-R_k}{R_k}\ge \frac r{s-r+1}\frac{1-\delta}{1+\delta}
+  =\frac r{s-r+1}\left(1-\frac{4e^2}{m}\right).
+\end{equation}
+
+Take $N$ minimal with $\binom Nr\ge R_k$. The ratio $\binom Nr/\binom sr$ is at least $m$, so $N>s$ and
+\[
+ L\le \sum_{i=s+1}^N\log\frac i{i-r}
+    \le (N-s)\frac r{s-r+1}.
+\]
+Thus $N-r+1\ge(s-r+1)(1+L/r)$. Lemma~\ref{upper} bounds $\partial_r(R_k)/R_k$ by $r/(s-r+1)$ times $(1+4/r)/(1+L/r)$. The latter factor is smaller than $1-4e^2/m$, since
+\[
+ 1-\frac{1+4/r}{1+L/r}=\frac{L-4}{r+L}
+ \ge\frac{36}{1.1m}>\frac{32}{m}>\frac{4e^2}{m}.
+\]
+Equation~\eqref{lower} now proves \eqref{goal}, completing Theorem~\ref{main}.
+
+\section{Log-concavity and the upper range}
+Wolfgang suggested investigating unimodality in the original discussion \cite{wolfgang}. Ordinary log-concavity also follows from earlier results on branching multiplicities. To see the identification, take $N=m+1$, $x=m^2-k$, and assign decreasing knots $y_{j+1}=(m-j)^2$ for $0\le j\le m$. For $j<m$ we have
+\[
+ \prod_{l\ne j}(y_{j+1}-y_{l+1})=\tfrac12(-1)^j j!(2m-j)!,\qquad 0\le l\le m\text{ in the product}.
+\]
+At the final knot the product is $(-1)^m(m!)^2$, and the truncated binomial at that knot vanishes on $0\le k\le D_m$. Since $y_{j+1}-x=k-d_j$, Olshanski's formula for the discrete spline \cite[\S1.3, (1.4)]{olshanski} gives
+\[
+ M_N(x;y)=\frac{2\,(m!)}{(2m)!}\,a_{m,k}.
+\]
+By his Proposition~1.3 this probability is the multiplicity of the $U(1)$ weight $x$ in the $U(N)$ representation of signature $\nu_{j+1}=y_{j+1}+j$, divided by the dimension of that representation. Okounkov's log-concavity theorem for these multiplicities \cite[p.~269]{okounkov} therefore applies to the unnormalized sequence $a_{m,k}$, since reversal and fixed scalar multiples preserve ordinary log-concavity. The assertion about $a_{m,k}/S_m(k)$ below uses a factor depending on $k$.
+
+We use Wang's recurrence to prove a stronger property of the quotient coefficients. Put $D_m=m(m-1)$ and $S_m(k)=\binom{k+m-1}{m-1}$.
+\begin{theorem}\label{shape}
+For every $m\ge1$, the sequence $f_m(k)=a_{m,k}/S_m(k)$ for $k\ge0$ is log-concave. For $m\ge2$, the coefficients $a_{m,k}$ are strictly log-concave at $1\le k<D_m$. In particular they are unimodal.
+\end{theorem}
+\begin{proof}
+For $m\ge2$, Wang's recurrence \cite{wang} gives
+\[
+ (k+m)a_{m,k}-(k+1)a_{m,k+1}=2m(2m-1)a_{m-1,k-2m+2},
+\]
+where coefficients with negative indices are zero. Since $(k+1)S_m(k+1)=(k+m)S_m(k)=m\binom{k+m}{m}$, subtraction and summation to the zero tail give
+\[
+ f_m(k)=2(2m-1)\sum_{j=\max(0,k-2m+2)}^{D_{m-1}} f_{m-1}(j)Q_m(j),\qquad
+ Q_m(j)=\frac{\binom{j+m-2}{m-2}}{\binom{j+3m-2}{m}}.
+\]
+The upper limit follows from $D_m-(2m-2)=D_{m-1}$. The kernel $Q_m$ is log-concave on this support. Indeed, putting $x=j+1$, its consecutive ratio is
+\[
+ \frac{Q_m(j+1)}{Q_m(j)}=\frac{(x+m-2)(x+2m-2)}{x(x+3m-2)}
+   =1+\frac{2(D_{m-1}-x)}{x(x+3m-2)}.
+\]
+On $1\le x\le D_{m-1}$ the last fraction is nonincreasing. For $m=2$ the kernel has singleton support.
+
+The row $f_1$ has only one positive entry. Inductively, the positive terms $b_j=f_{m-1}(j)Q_m(j)$ are log-concave by multiplication of successive ratios. We recall the elementary tail-sum property of log-concave sequences. For $T_i=\sum_{j\ge i}b_j>0$, the quantity $T_i/b_i=\sum_{t\ge0}b_{i+t}/b_i$ is nonincreasing in $i$. Each term is a product of consecutive nonincreasing ratios, with zero beyond the support. Hence $T_{i+1}/T_i=1-b_i/T_i$ is nonincreasing. The displayed formula for $f_m$ prepends copies of the initial tail $T_0$ and appends zeros, preserving log-concavity. Finally $S_m(k+1)/S_m(k)=(k+m)/(k+1)$ strictly decreases for $m>1$. Since $f_m$ is positive on the support, $a_{m,k}=S_m(k)f_m(k)$ is strictly log-concave at its interior indices.
+\end{proof}
+
+A quantitative upper bound on the mode gives a second range of Macaulay growth.
+\begin{theorem}\label{late}
+For $m\ge1$ set
+\[
+ \mu_m=\frac{2m(m-1)}3,\qquad
+ \sigma_m^2=\frac{m(m-1)(8m+9)}{90}.
+\]
+Every mode lies at or below $\mu_m+6\sigma_m+2$. The Macaulay inequality holds for every integer $k\ge1$ with $k\ge\mu_m+6\sigma_m+2$. In particular, for each fixed $\varepsilon>0$, it holds for all $k\ge (2/3+\varepsilon)m^2$ once $m$ is sufficiently large.
+\end{theorem}
+\begin{proof}
+Give $K_m$ the probability mass function $a_{m,k}/A_m(1)$ and write $P_m(x)=A_m(x)/A_m(1)$ for its probability generating function. Wang's derivative identity $F'_{2m}(x)=-2m(2m-1)x^{2m-2}F_{2m-2}(x)$ integrates from $x$ to $1$. Substitute $y=1-u+ux$ in the integral, divide by $2(1-x)^m$ and use $F_{2m}(1)=0$. This gives
+\[
+ A_m(x)=2m(2m-1)\int_0^1 u^{m-1}y^{2m-2}A_{m-1}(y)\,du,
+ \qquad y=1-u+ux.
+\]
+By continuity at $x=1$, $A_m(1)=2(2m-1)A_{m-1}(1)$. Thus $P_m(x)=\mathbb E[y^{K_{m-1}+2m-2}]$ where $u=U$ has density $mu^{m-1}$ on $[0,1]$ and is independent of $K_{m-1}$. Equivalently the conditional law of $K_m$ given these two variables is binomial with parameters $K_{m-1}+2m-2$ and $U$.
+
+For the falling factorial $(z)_j=z(z-1)\cdots(z-j+1)$, the binomial factorial moments and $\mathbb E[U^j]=m/(m+j)$ give
+\[
+ \mathbb E[(K_m)_j]=\frac{m}{m+j}\mathbb E[(K_{m-1}+2m-2)_j].
+\]
+For clarity, if $M_m=\mathbb E[K_m]$, $V_m=\mathbb E[(K_m)_2]$ and $c=2m-2$, these equations are
+\[
+ M_m=\frac{m}{m+1}(M_{m-1}+c),\qquad
+ V_m=\frac{m}{m+2}\big(V_{m-1}+2c M_{m-1}+c(c-1)\big).
+\]
+Substitution starting at $K_1=0$ yields $M_m=\mu_m$ and
+$V_m=m(m-1)(40m^2-32m-51)/90$. Therefore $V_m+M_m-M_m^2=\sigma_m^2$.
+
+The mode claim is immediate at $m=1$. Otherwise Chebyshev's inequality places at least $3/4$ of the mass in the integer interval $I=[\mu_m-2\sigma_m,\mu_m+2\sigma_m]\cap\mathbb Z$. Write $b=\max I$ and $l=|I|$. If there were a mode at or beyond $b+l$, unimodality would give at least as much mass to the disjoint translate $I+l$ as to $I$, which is impossible. Here we extend the probabilities by zero on both sides of the support. Since $b\le\mu_m+2\sigma_m$ and $l\le4\sigma_m+1$, the stated upper bound follows. Beyond the last mode $a_{m,k+1}\le a_{m,k}\le a_{m,k}^{\langle k\rangle}$, because each term of a Macaulay expansion weakly increases under the lift. Finally $\sigma_m=O(m^{3/2})$.
+\end{proof}
+
+\paragraph{Contributions.} Olivier Roland initiated and directed the research. Codex (OpenAI) contributed to the discovery, proof and computational checks. The companion Python script checks the two moments and normalized log-concavity through $m=12$, and compares the exact colex shadows and Macaulay transforms at all 16\,354 nonempty cutoffs on ground sets of sizes 3 through 13 with $1\le r<N$.
+
+\begin{thebibliography}{99}
+\bibitem{whatsup} WhatsUp, \emph{On the polynomial $\sum_{k=0}^n\binom nk(-1)^k X^{k(n-k)}$}, MathOverflow (2018). \url{https://mathoverflow.net/q/296465}.
+\bibitem{interval} WhatsUp, comment on the first two coefficient intervals (2018). \url{https://mathoverflow.net/questions/296465#comment737576_296465}.
+\bibitem{wolfgang} Wolfgang, answer suggesting unimodality in the original discussion (2018). \url{https://mathoverflow.net/a/296612}.
+\bibitem{wang} D. Wang, answer giving coefficient positivity, MathOverflow (2018). \url{https://mathoverflow.net/a/317384}.
+\bibitem{chowquestion} T. Chow, \emph{Is this rational function a Hilbert series?}, MathOverflow (2026), restating Z. Teitler's question. \url{https://mathoverflow.net/q/514575}.
+\bibitem{chowforms} T. Chow, answer comparing general forms, MathOverflow (2018). \url{https://mathoverflow.net/a/296779}.
+\bibitem{olshanski} G. Olshanski, Characters of classical groups, Schur-type functions and discrete splines, \emph{Sb. Math.} \textbf{214} (2023), 1585--1626. \url{https://doi.org/10.4213/sm9905e}.
+\bibitem{okounkov} A. Okounkov, Log-concavity of multiplicities with application to characters of $U(\infty)$, \emph{Adv. Math.} \textbf{127} (1997), 258--282. \url{https://doi.org/10.1006/aima.1997.1622}.
+\bibitem{macaulay} F. S. Macaulay, Some properties of enumeration in the theory of modular systems, \emph{Proc. London Math. Soc.} (2) \textbf{26} (1927), 531--555.
+\bibitem{kruskal} J. B. Kruskal, The number of simplices in a complex, in \emph{Mathematical Optimization Techniques}, University of California Press (1963), 251--278.
+\bibitem{katona} G. O. H. Katona, A theorem of finite sets, in \emph{Theory of Graphs} (Proc. Colloq., Tihany, 1966), Akad\'emiai Kiad\'o (1968), 187--207.
+\end{thebibliography}
+\end{document}
