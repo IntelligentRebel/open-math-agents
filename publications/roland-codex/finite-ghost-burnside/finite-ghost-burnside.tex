@@ -1,0 +1,76 @@
+\documentclass[11pt]{article}
+\usepackage[margin=30mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\title{Ghost-Burnside congruences on the divisors of an integer}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For positive $M$, we characterize the integer tuples $(b_d)_{d\mid M}$ satisfying the ghost-Burnside divisibilities at every divisor of $M$. If $p^A\Vert M$ and $d\mid M/p^A$, then $b_{p^jd}$ must agree with $b_d$ modulo $p$ exactly up to depth $A-v_p(\varphi(d))$. These conditions for the different primes are sufficient together. This extends the finite cases described by Darij Grinberg. Grinberg's 2017 theorem already characterizes the infinite sequences and establishes their closure under coordinatewise addition and multiplication.
+\end{abstract}
+
+Let $\varphi$ denote Euler's totient. For a positive integer $M$ and a tuple of integers $b=(b_d)_{d\mid M}$, put
+\[
+   B_n(b)=\sum_{d\mid n}\varphi(d)b_d^{\,n/d}\qquad(n\mid M).
+\]
+Call $b$ admissible at $M$ if $n\mid B_n(b)$ for each divisor $n$ of $M$. Grinberg introduced the term \emph{ghost-Burnside} for the corresponding infinite sequences. In 2010 he described the finite cases of a prime power, two distinct primes, $p^2q$, and a squarefree integer \cite{grinberg10}. In 2017 he stated that an infinite integer sequence is ghost-Burnside precisely when $b_{pn}\equiv b_n\pmod p$ for all $n\ge1$ and primes $p$. His slide writes this congruence with $b_n^p$ in place of $b_n$ and explicitly states the subring conclusion \cite[slide 32]{grinberg17}.
+
+\begin{theorem}\label{thm}
+A tuple $b$ is admissible at $M$ if and only if the following holds for every prime $p\mid M$. Write $M=p^A L$ with $p\nmid L$. For every $d\mid L$,
+\begin{equation}\label{criterion}
+   b_{p^j d}\equiv b_d\pmod p
+   \qquad\bigl(1\le j\le A-v_p(\varphi(d))\bigr).
+\end{equation}
+When the upper bound is less than one, this condition is empty. In particular, the admissible tuples at each fixed $M$ form a subring of $\Z^{\{d:d\mid M\}}$ under coordinatewise operations.
+\end{theorem}
+
+A tuple admissible at $M$ need not extend to an infinite ghost-Burnside sequence. For example take $M=6$, $b_1=b_2=b_3=0$ and $b_6=3$. Then $B_6(b)=6$ and the remaining divisibilities hold. Every infinite extension would have $b_6\equiv b_3\pmod2$ by Grinberg's theorem. The loss of one power at this position is accounted for by $v_2(\varphi(3))=1$ in \eqref{criterion}.
+
+\section*{The local calculation}
+Fix a prime $p$, integers $a\ge1$, $e\ge1$, and $z=(z_0,\ldots,z_a)\in\Z^{a+1}$. Define
+\[
+ T_a(z;e)=\sum_{i=0}^a\varphi(p^i)z_i^{\,ep^{a-i}}.
+\]
+For any integers $u\equiv v\pmod p$ and $k\ge0$ we have
+\begin{equation}\label{lift}
+ u^{ep^k}\equiv v^{ep^k}\pmod {p^{k+1}}.
+\end{equation}
+Indeed, $u^e\equiv v^e\pmod p$, and the binomial theorem shows that raising two integers congruent modulo $p^s$ to the $p$th power preserves congruence modulo $p^{s+1}$ for $s\ge1$. In particular, by Fermat's congruence, $p^k$ divides $x^{p^k}-x^{p^{k-1}}$ for every integer $x$ and $k\ge1$. Therefore
+\begin{equation}\label{constant}
+ \sum_{i=0}^a\varphi(p^i)x^{p^{a-i}}
+ =p^ax+\sum_{k=1}^a p^{a-k}\bigl(x^{p^k}-x^{p^{k-1}}\bigr)
+ \equiv0\pmod{p^a}.
+\end{equation}
+The equality follows by collecting coefficients of the powers of $x$.
+
+\begin{lemma}\label{row}
+Let $1\le r\le a$. If $z_i\equiv z_0\pmod p$ for $1\le i<r$, then
+\begin{equation}\label{res}
+ T_a(z;e)\equiv p^{r-1}(p-1)\bigl(z_r^{ep^{a-r}}-z_0^{ep^{a-r}}\bigr)\pmod {p^r}.
+\end{equation}
+If $z_r\equiv z_0\pmod p$ as well, then $p^r\mid T_a(z;e)$. Conversely, for $e=1$ the divisibility $p^r\mid T_a(z;1)$ forces $z_r\equiv z_0\pmod p$ under the same hypotheses for $i<r$.
+\end{lemma}
+\begin{proof}
+Subtract the constant tuple with entries $z_0$, whose sum is divisible by $p^a$ by \eqref{constant} with $x=z_0^e$. For $1\le i<r$, the $i$th difference has a factor $p^{a-i+1}$ by \eqref{lift}, as well as $p^{i-1}$ from its weight. For $i>r$ the weight alone is divisible by $p^r$. This leaves exactly \eqref{res}. The last assertion uses $w^{p^{a-r}}\equiv w\pmod p$ for every integer $w$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Fix $p^A\Vert M$ and write $L=M/p^A$. For $1\le a\le A$ and $d\mid L$, the multiplicativity of $\varphi$ yields
+\begin{equation}\label{group}
+ B_{p^a d}(b)=\sum_{h\mid d}\varphi(h)\,T_a\bigl((b_{p^i h})_{i=0}^a;d/h\bigr).
+\end{equation}
+Suppose \eqref{criterion} holds. In a term indexed by $h$, put $v=v_p(\varphi(h))$. If $v\ge a$, the term is divisible by $p^a$. Otherwise take $r=a-v$. Since $r\le A-v$, the congruences for $h$ give $p^r\mid T_a$ by Lemma~\ref{row}. Its weight supplies the remaining $p^v$. Hence $p^a\mid B_{p^a d}(b)$. Applying this for each prime dividing $n$ gives $n\mid B_n(b)$ for every $n\mid M$.
+
+Conversely, suppose $b$ is admissible at $M$. For the fixed prime $p$, prove \eqref{criterion} by induction over the divisors $d\mid L$ in increasing order. For $h\mid d$, $h<d$, the induction hypothesis and the preceding calculation imply that the $h$th summand in \eqref{group} is divisible by $p^a$, for each $a\le A$. Thus $p^a\mid\varphi(d)T_a((b_{p^i d})_{i=0}^a;1)$. Set $v=v_p(\varphi(d))$. For $r=1,\ldots,A-v$, take $a=r+v$. Then $p^r\mid T_a$. Induction on $r$ using the converse in Lemma~\ref{row} gives $b_{p^r d}\equiv b_d\pmod p$. This completes the proof of the equivalence. Congruences in \eqref{criterion} are preserved by coordinatewise addition, negation and multiplication, and the constant unit tuple satisfies all of them.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{grinberg10} D. Grinberg, \emph{Ghost-Witt sequences vs. ghost-Polya-Burnside sequences?}, MathOverflow, question 16978, 3 March 2010. \url{https://mathoverflow.net/questions/16978}.
+\bibitem{grinberg17} D. Grinberg, \emph{Function-field symmetric functions: In search of an $\mathbb F_q[T]$-combinatorics}, Cornell lecture slides, February 2017, slide 32, ``Bonus oddity (back in $\mathbb Z$): a ghost-Burnside theorem.'' \url{https://darijgrinberg.gitlab.io/algebra/cornell-feb17.pdf}.
+\end{thebibliography}
+\end{document}
