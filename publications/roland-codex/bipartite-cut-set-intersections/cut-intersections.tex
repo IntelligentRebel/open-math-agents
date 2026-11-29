@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\cuts}{\mathcal C}
+\title{Intersections of cut sets in unmixed bipartite graphs}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two cut sets in a connected graph with unmixed binomial edge ideal, we express
+the combined deficit of their intersection and union in terms of component counts of four spanning subgraphs.
+In particular, both are cut sets when no edge joins the two set differences.
+For bipartite graphs we use the cut-set formulas of Bolognini, Macchia and Strazzanti
+to reduce the unrestricted intersection question to a single bipartite block
+with two marked vertices. Their Cohen--Macaulay classification also gives an
+affirmative answer throughout that subclass. The question for arbitrary
+unmixed bipartite graphs remains open.
+\end{abstract}
+
+\section{A deficit identity}
+
+For a finite simple graph $G=(V,E)$, write $c(S)$ for the number of
+components of $G-S$, with $c(V)=0$. A \emph{cut set} is a subset $S$ for
+which $c(S\setminus\{v\})<c(S)$ for each $v\in S$.
+Write $\cuts(G)$ for the family of cut sets; it contains $\varnothing$.
+MathOverflow user \texttt{icfsm17} asked whether this family is closed under
+intersection when $G$ is bipartite and
+\begin{equation}\label{unmix}
+ c(S)=|S|+1\qquad(S\in\cuts(G)).
+\end{equation}
+The question also appears in Remark~5.6 of Bolognini, Macchia and
+Strazzanti (BMS) \cite{mo,bms}. Condition~\eqref{unmix} implies that $G$ is
+connected. For a connected graph it is the standard unmixedness criterion
+for the binomial edge ideal $J_G$ \cite[formula (1)]{bms}.
+
+For the rest of this section assume \eqref{unmix}. Put
+$\delta(S)=|S|+1-c(S)$. Bolognini, Macchia, Rinaldo and Strazzanti
+showed that $\delta(S)\ge0$ for every subset and that its zeros are
+precisely the cut sets \cite[Lemma~3.1]{small}\cite[Lemma~3.7]{bmrs}.
+Indeed, from any set that is not a cut set we can restore a vertex
+without decreasing the number of components. Repeat until a cut set
+$T$ remains. Then $c(S)\le c(T)=|T|+1\le |S|$.
+
+For $A\subseteq E$, let $\kappa(A)$ count the components of the spanning
+graph $(V,A)$, including isolated vertices, and set
+$E_X=\{uv\in E:u,v\notin X\}$.
+For cut sets $S,T$ put $I=S\cap T$, $U=S\cup T$, $A=E_S$, $B=E_T$, and define
+\begin{align*}
+ R&=\kappa(A\cup B)-\kappa(E_I),\\
+ H&=\kappa(A\cap B)+\kappa(A\cup B)-\kappa(A)-\kappa(B).
+\end{align*}
+
+\begin{theorem}\label{rank}
+For every such pair, $0\le H\le R$ and
+\[
+                 \delta(I)+\delta(U)=R-H.
+\]
+In particular, if no edge joins $S\setminus T$ to $T\setminus S$, both
+$I$ and $U$ are cut sets.
+\end{theorem}
+\begin{proof}
+We have $A\cap B=E_U$. Adding to $A\cup B$ the edges joining the two
+differences gives $E_I$; hence $R$ counts the component mergers they
+effect. For edge sets the rank $r(A)=|V|-\kappa(A)$ is submodular,
+so $H\ge0$ \cite[Lemma~4.3]{rankref}. Substituting
+$\kappa(E_X)=c(X)+|X|$ and $|S|+|T|=|I|+|U|$ gives
+\[
+ R-H=c(S)+c(T)-c(I)-c(U)=\delta(I)+\delta(U).
+\]
+Both deficits are nonnegative. In the absence of crossing edges $R=0$,
+so both deficits vanish.
+\end{proof}
+
+The proof also applies to nonbipartite graphs. In a bipartite
+graph the criterion applies whenever the union of the two differences
+lies in one color class. Crossing edges are also harmless when their
+endpoints already belong to the same components of $(V,A\cup B)$.
+More generally, if $R-H\le1$ and $U$ is not a cut set, then $I$ is a cut
+set. A related union statement for sets supported in separate branches
+at a cut vertex appears in Lerda, Mascia, Rinaldo and Romeo
+\cite[Remark~2.5]{lerda}.
+
+\section{Reduction to a marked block}
+
+\begin{lemma}\label{compose}
+Suppose $G$ is a bipartite graph satisfying \eqref{unmix} and is expressed
+by one of the BMS gluings $G_1*G_2$ or $G_1\circ G_2$.
+If both factor cut-set families are closed under intersection, then so
+is $\cuts(G)$.
+\end{lemma}
+\begin{proof}
+In the star operation two leaves are identified to a vertex $v$.
+A leaf does not belong to a cut set of its own graph, since restoring
+it cannot merge two components. BMS Theorem~4.2(a) describes each cut
+set of $G$ as the union of two factor cut sets, optionally with $v$
+adjoined; one may adjoin $v$ exactly when both old neighbors of the
+leaves are absent. Take the two factorwise intersections and keep $v$
+if both input sets contained it. Whenever $v$ is kept, its two neighbors
+are absent as required.
+
+In the circle operation, leaves are removed from both factors and their
+neighbors, each of degree at least three in its factor, are identified
+to $v$. BMS Theorem~4.5 gives precisely the unions of two factor
+cut sets that agree on membership of $v$. Its converse guarantees the
+required degree-two neighbor in each factor from bipartiteness and
+unmixedness of the resulting graph. Agreement of the two factors on
+$v$ is preserved under intersection. Both gluing formulas are from
+\cite{bms}.
+\end{proof}
+
+Let $B$ be a connected bipartite graph on at least two vertices having no
+articulation vertex; we include the single edge. Mark distinct $x,y\in V(B)$.
+For $S\subseteq V(B)$ and $v\in S$, write $d(v,S)$ for the number of
+components of $B-S$ containing a neighbor of $v$. Call $S$ admissible when
+\[
+ d(v,S)\ge2\quad(v\in S\setminus\{x,y\}),\qquad
+ d(v,S)\ge1\quad(v\in S\cap\{x,y\}).
+\]
+
+\begin{theorem}\label{block}
+The affirmative assertion in \cite{mo} is equivalent to the following
+statement for all such marked blocks $(B,x,y)$. If every admissible set $S$
+satisfies
+\[
+              c_B(S)=|S\setminus\{x,y\}|+1,
+\]
+then the intersection of every two admissible sets is admissible.
+\end{theorem}
+\begin{proof}
+First restrict the original assertion to graphs with exactly two
+articulation vertices. For a graph with at least three, BMS
+Theorem~5.8(a) gives a star or circle decomposition into connected
+bipartite factors. Their Theorems~4.2(b) and 4.5 respectively give
+unmixedness of both factors. In a star decomposition the orders satisfy
+$n=n_1+n_2-1$ with $n_i\ge2$. In a circle decomposition
+$n=n_1+n_2-3$ with $n_i\ge4$ by the degree requirement. Both factors
+are strictly smaller in either case. Lemma~\ref{compose} permits induction
+on $n$. By BMS Proposition~2.3 and Remark~2.4(ii), every bipartite graph
+satisfying \eqref{unmix} on at least four vertices has two leaves attached
+to distinct articulation vertices. The remaining connected cases are
+$K_1,K_2,P_3$. The first two have only the empty cut set, and for $P_3$
+the only other cut set is its middle singleton.
+
+Now take a graph $G$ with exactly two articulation vertices $x,y$.
+The two leaves just described are attached there. Removing them gives a
+connected graph $B$. Removing $x$ from $G$ gives exactly two components
+by \eqref{unmix}, one of which is its pendant leaf. Thus $B-x$ is
+connected; the same holds for $y$. For any other $z\in V(B)$, the
+graph $G-z$ is connected, and removing its pendant leaves leaves
+$B-z$ connected. This proves the stated condition on $B$.
+
+Conversely attach a new leaf to each root of a marked block. The
+resulting graph has just the two articulation vertices $x,y$, and a cut
+set lies entirely in $B$. For any $S\subseteq V(B)$,
+$c_G(S)=c_B(S)+|S\cap\{x,y\}|$. Restoring $v\in S$ changes the
+core component count by $1-d(v,S)$. In $G$ the change is also
+$1-d(v,S)$ for an ordinary vertex and is $-d(v,S)$ for a root,
+because its pendant leaf rejoins it. Consequently the cut sets of $G$
+are exactly the admissible subsets of $B$, and \eqref{unmix} is exactly
+the displayed hypothesis.
+\end{proof}
+
+\section{The Cohen--Macaulay subclass}
+
+\begin{corollary}
+If $G$ is connected and bipartite and $J_G$ is Cohen--Macaulay, then
+$\cuts(G)$ is closed under intersection.
+\end{corollary}
+\begin{proof}
+Use the BMS classification, Theorem~6.1(c) of \cite{bms}. Apart from
+$K_1$, these graphs are star products of basic graphs $F_m$ and circle
+chains of $F_{m_i}$ with $m_i\ge3$.
+The vertices of $F_m$ are $1,\dots,2m$ and its edges are
+$\{2a,2b-1\}$ for $1\le a\le b\le m$. By induction in BMS formula~(4),
+its cut sets have the form
+\[
+ \{2,4,\ldots,2i\}\;\cup\;
+ \{2m-1,2m-3,\ldots,2m-2j+1\},\qquad
+ i,j\ge0,\quad i+j\le m-1.
+\]
+The two lists have lengths $i$ and $j$ respectively. For $j>0$,
+discarding $2m-1$ gives the pair $(i,j-1)$ in $F_{m-1}$; the sets
+with $j=0$ are exactly the even prefixes in (4).
+Intersection takes the minimum in each coordinate. Each circle chain
+satisfies the hypotheses of the gluing formula by BMS Corollary~4.6.
+Lemma~\ref{compose} therefore gives the result.
+\end{proof}
+
+Theorem~\ref{block} leaves a question about admissible sets on general
+marked blocks. The corollary uses the existing classification and does
+not decide that remaining question.
+
+\paragraph{Contributions.}
+Olivier Roland initiated and directed the research. Codex (OpenAI)
+contributed to the mathematical co-discovery, proofs and verification.
+
+\begin{thebibliography}{9}
+\bibitem{mo} \texttt{icfsm17}, \emph{Vertex cutsets of a graph},
+MathOverflow question 260319 (2017). \url{https://mathoverflow.net/questions/260319}
+\bibitem{bms} D. Bolognini, A. Macchia and F. Strazzanti,
+\emph{Binomial edge ideals of bipartite graphs}, European J. Combin. 70 (2018), 1--25.
+\url{https://doi.org/10.1016/j.ejc.2017.11.004}.
+\bibitem{small} D. Bolognini, A. Macchia, G. Rinaldo and F. Strazzanti,
+\emph{Cohen--Macaulay binomial edge ideals of small graphs}.
+\url{https://arxiv.org/abs/2212.09181}.
+\bibitem{bmrs} D. Bolognini, A. Macchia, G. Rinaldo and F. Strazzanti,
+\emph{A combinatorial characterization of $S_2$ binomial edge ideals}.
+\url{https://arxiv.org/abs/2306.17076}.
+\bibitem{rankref} M. X. Goemans, \emph{Lecture notes on matroid optimization},
+MIT 18.433. \url{https://math.mit.edu/~goemans/18433S11/matroid-notes.pdf}.
+\bibitem{lerda} A. Lerda, C. Mascia, G. Rinaldo and F. Romeo,
+\emph{$(S_2)$-condition and Cohen--Macaulay binomial edge ideals}.
+\url{https://arxiv.org/abs/2107.04539}.
+\end{thebibliography}
+\end{document}
