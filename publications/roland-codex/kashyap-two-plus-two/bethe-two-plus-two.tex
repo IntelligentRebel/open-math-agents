@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={The two-plus-two coefficient inequality for the Bethe permanent},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\pb}[1]{\operatorname{perm}_{\mathrm B,#1}}
+\title{The two-plus-two coefficient inequality for the Bethe permanent}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove Kashyap's fixed-coefficient inequality for every integer matrix of margin four split into two matrices of margin two. The normalized coefficient is a circuit-partition average on a pseudograph obtained by contracting paths of entries equal to two. Every coefficient indexed by a matrix other than four times a permutation matrix exceeds its required lower bound by a factor of at least two, and this uniform factor is sharp. Consequently the degree-two Bethe permanent dominates the degree-four Bethe permanent for every nonnegative square matrix.
+\end{abstract}
+\section{The coefficient at margin four}
+Let $\D_{k,t}$ be the set of all nonnegative integer $k\times k$ matrices with every row and column sum $t$. Kashyap asked \cite{k} whether for $B\in\D_{k,N}$ and integers $0<M<N$ one always has
+\begin{equation}\label{orig}
+ R(B;M,N):=\binom NM^{k^2-2k}
+  \sum_{\substack{A\in\D_{k,M}\\A\le B}}
+  \prod_{i,j}\frac{\binom{b_{ij}}{a_{ij}}}{\binom{N-b_{ij}}{M-a_{ij}}}\ \ge 1.
+\end{equation}
+Here $A\le B$ is entrywise. Each denominator is positive since $B-A$ is nonnegative with margin $N-M$. We consider the first split in which both $M$ and $N-M$ exceed one.
+\begin{theorem}\label{bound}
+For every $k\ge1$ and $B\in\D_{k,4}$, $R(B;2,4)=1$ if $B$ is four times a permutation matrix, and $R(B;2,4)\ge2$ otherwise. The uniform constant two is sharp.
+\end{theorem}
+
+Write $n_j=\#\{(u,v):b_{uv}=j\}$. For $D\in\D_{k,t}$ define
+\[
+ W_t(D)=(t!)^{2k-k^2}\prod_{i,j}\frac{(t-d_{ij})!}{d_{ij}!}.
+\]
+These are the coefficients of $F_t(\theta):=\pb{t}(\theta)^t$ in Huang--Kashyap--Vontobel \cite[Definition 17 and (6)]{hkv}. Dividing $W_M(A)W_{N-M}(B-A)$ by $W_N(B)$ and cancelling factorials gives the normalized summand in \eqref{orig}. For $t=2$, the identity $\sum_{ij}d_{ij}=2k$ lets us write $W_2(D)$ as the product of the cell factors $(2-d)!2^{d-1}/d!$, all equal to one. For $t=4$ the corresponding factors $(4-d)!24^{d/2-1}/d!$ at $d=0,1,2,3,4$ are respectively $1,\sqrt{3/2},1,\sqrt{2/3},1$. It follows that
+\begin{equation}\label{count}
+ R(B;2,4)=\frac{\#\{A\in\D_{k,2}:A\le B\}}{(3/2)^{(n_1-n_3)/2}}.
+\end{equation}
+
+\section{A reduction to Eulerian orientations}
+Use each positive $b_{ij}$ as the capacity of an edge directed, for reference, from row $i$ to column $j$. To each feasible $A$ associate the signed flow $f_e=a_e-b_e/2$ in that direction. The margin-two conditions are equivalent to conservation at each vertex. An edge of capacity four is isolated and has $f_e=0$. An odd-capacity edge has $f_e\in\{-1/2,1/2\}$: at capacity three the other edge at each endpoint has capacity one, forcing $a_e\in\{1,2\}$. At capacity two one has $f_e\in\{-1,0,1\}$.
+
+The subgraph formed by the capacity-two edges has maximum degree two. Each of its components containing an edge is a path or a cycle. A cycle has no other incident edges and admits three choices of circulation. Each path endpoint has exactly two other edges, both of capacity one. Delete the isolated capacity-four edges and the pure capacity-two cycles, and contract each capacity-two path to a single vertex. Retain every odd edge with its two labeled ends, even if it becomes a loop. Discard isolated empty vertices. Denote the resulting pseudograph by $H$ and the number of deleted cycles by $c$.
+
+\begin{lemma}\label{eo}
+If $\varepsilon(H)$ counts Eulerian orientations of $H$, with each loop admitting two directions, then
+\[
+ \#\{A\in\D_{k,2}:A\le B\}=3^c\varepsilon(H).
+\]
+The vertices of $H$ have degrees two and four, and exactly $(n_1-n_3)/2$ have degree four.
+\end{lemma}
+\begin{proof}
+Direct each retained edge according to the sign of its flow. Conservation at a vertex of $H$ follows by summing the original balances over the vertices contracted there. Conversely an Eulerian orientation gives the signed flow on all odd edges. The combined imbalance at the two endpoints of a contracted path is zero. At either endpoint, the two odd edges there give an imbalance of $-1,0$ or $1$. A flow along the path correcting that imbalance is therefore admissible, is forced at each subsequent vertex, and balances the other endpoint. This reasoning counts a loop's two incidences at their original endpoints. The deleted cycles give the independent factor $3^c$.
+
+Let $u$ count original vertices incident to four capacity-one edges, and $v$ count those of type $2+1+1$, on both sides of the bipartition. Vertices of the first type survive with degree four and those of the second form the two endpoints of each contracted path. The type $3+1$ gives degree two. Thus the number of degree-four vertices is $u+v/2$. Counting incidences of capacity-one edges minus incidences of capacity-three edges gives $4u+2v=2(n_1-n_3)$, proving the assertion.
+\end{proof}
+
+\section{The normalized coefficient and its sharp gap}
+Independently at every vertex of $H$, choose a uniform pairing of its incident half-edges. Entering and leaving by paired half-edges partitions the labeled edges into closed trails. Denote their number by $C_H$, with $C_H=0$ for the empty graph. The identity below uses the classical circuit-partition enumeration of Lieb and Wu and Las Vergnas \cite{lw,lv}. A statement for pseudographs, with the loop convention used here, appears in \cite[(2.1)]{svy}. The associated orientation lower bound was also proved by Schrijver \cite{sch}.
+\begin{theorem}\label{exact}
+With $c$ and $H$ constructed from $B$ as above,
+\[
+ R(B;2,4)=3^c\,\mathbb E\!\left[2^{C_H}\right].
+\]
+\end{theorem}
+\begin{proof}
+For fixed pairings each closed trail can be oriented in two ways. For a given Eulerian orientation, every vertex of degree $d$ has $(d/2)!$ compatible pairings, one for each bijection from its incoming to its outgoing half-edges. The number of all local pairings is $(d-1)!!$. Double-counting the compatible pairs of orientations and pairing systems therefore gives
+\[
+ \varepsilon(H)=\mathbb E\!\left[2^{C_H}\right]
+ \prod_{x\in V(H)}\frac{(d_x-1)!!}{(d_x/2)!}.
+\]
+The local factor is one at degree two and $3/2$ at degree four. Substitute Lemma~\ref{eo} in \eqref{count}.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{bound}]
+If $H$ has $h$ nonempty connected components, then $C_H\ge h$. Thus $R\ge3^c2^h$. When $c=h=0$, every positive cell lies on an isolated capacity-four edge, so $B$ is four times a permutation matrix and $R=1$. The matrix with rows $(3,1)$ and $(1,3)$ gives $c=0$ and a single cycle in $H$, hence $R=2$.
+\end{proof}
+As an example with full support, let $B$ be the $3\times3$ all-ones matrix plus the identity. Contracting the diagonal capacity-two edges leaves a triangle with each edge doubled. In any Eulerian orientation the number $j$ of forward copies of each edge in a reference cyclic direction is the same on all three edges, giving $\sum_{j=0}^2\binom2j^3=10$ orientations. Thus $W_4(B)=27/8$ and $R=80/27$.
+
+\section{The degree-two and degree-four Bethe permanents}
+For a permutation matrix $P$, let $\theta^{4P}=\prod_{i,j:\,p_{ij}=1}\theta_{ij}^4$. Each $W_4(4P)$ equals one. Comparing monomials using Theorem~\ref{bound} gives the polynomial inequality
+\[
+ F_2(\theta)^2\ \ge_{\mathrm{coeff}}\
+ 2F_4(\theta)-\sum_{P}\theta^{4P},
+\]
+where the difference has nonnegative coefficients. It also gives the following case of Conjecture~28 in \cite{hkv}.
+\begin{corollary}
+For every nonnegative square matrix $\theta$ one has $\pb{2}(\theta)\ge\pb{4}(\theta)$. Equality holds precisely when the bipartite support of $\theta$ has at most one perfect matching.
+\end{corollary}
+\begin{proof}
+We have $F_2^2\ge_{\mathrm{coeff}}F_4$ by \eqref{count} and Theorem~\ref{bound}. If the support contains distinct perfect matchings $P,Q$, the monomial with index $3P+Q$ contributes a positive term to the difference at $\theta$. Conversely every integer exponent matrix of margin four decomposes into four permutation matrices, by four applications of the perfect-matching theorem for regular bipartite multigraphs, removing each matching after use. If there is at most one supported matching, only the indices $4P$ can contribute and those coefficients agree. Taking fourth roots proves the assertion.
+\end{proof}
+Kashyap had recorded the scaled-permutation and degree-two-row support cases \cite{k}. The single-step split follows coefficientwise from \cite[(35c)--(35d)]{hkv}. For zero-one matrices of arbitrary margin, the requested count is a regular bipartite factor count; the orientation bound of Csikv\'ari and Schweitzer \cite[Theorem 1.4]{cs} applies. In the margin-four calculation the reduction in Lemma~\ref{eo} also treats capacities two and three. The cases of \eqref{orig} with unrestricted margin and support remain open in general.
+\paragraph{Contributions.} Olivier Roland initiated and directed the project. Codex (OpenAI), an AI system, contributed the mathematical co-discovery, proofs, computational checks and independent review passes. Kashyap posed the coefficient inequality. Huang, Kashyap and Vontobel formulated the degree-split conjecture.
+\begin{thebibliography}{9}
+\bibitem{k} N. Kashyap, \emph{An inequality concerning non-negative integer matrices with constant row and column sums}, \href{https://mathoverflow.net/q/198423}{MathOverflow 198423} and \href{https://math.stackexchange.com/q/1095659}{Mathematics Stack Exchange 1095659} (2015).
+\bibitem{hkv} Y. Huang, N. Kashyap and P. O. Vontobel, \emph{Degree-$M$ Bethe and Sinkhorn permanent based bounds on the permanent of a non-negative matrix}, IEEE Trans. Inform. Theory (2024), \href{https://arxiv.org/abs/2306.02280}{arXiv:2306.02280}.
+\bibitem{lw} E. H. Lieb and F. Y. Wu, \emph{Two-dimensional ferroelectric models}, in Phase Transitions and Critical Phenomena 1 (1972), 331--490. \href{https://web.math.princeton.edu/~lieb/Lieb-Wu-Ice.pdf}{Author's copy}, (11).
+\bibitem{lv} M. Las Vergnas, \emph{Le polyn\^ome de Martin d'un graphe eul\'erien}, Ann. Discrete Math. 17 (1983), 397--411.
+\bibitem{sch} A. Schrijver, \emph{Bounds on the number of Eulerian orientations}, Combinatorica 3 (1983), 375--380. \href{https://doi.org/10.1007/BF02579193}{DOI}.
+\bibitem{cs} P. Csikv\'ari and \'A. Schweitzer, \emph{Short survey on stable polynomials, orientations and matchings}, \href{https://arxiv.org/abs/2006.16847}{arXiv:2006.16847}.
+\bibitem{svy} S. Srimani, J. Verstra\"ete and J. Yang, \emph{Counting Eulerian Orientations in Regular Graphs}, \href{https://arxiv.org/abs/2611.29726}{arXiv:2611.29726} (2026).
+\end{thebibliography}
+\end{document}
