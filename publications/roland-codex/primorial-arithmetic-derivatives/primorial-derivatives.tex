@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\vp}{v_p}
+\title{A sparse exceptional set for primorial digits of arithmetic derivatives}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Antti Karttunen conjectured that $E(n')$ cannot divide a nonsquarefree integer $n$, where $E$ converts primorial digits to prime exponents. For two distinct primes $p,q$ we prove the conjecture for $n=p^e q$ throughout $2\le e\le200$. Over all $e\ge2$, the number of exceptions of that form up to $X$ is $O(\log X/\log\log\log X)$. There is at most one candidate exponent for any ordered pair of primes. An exact finite certificate accompanies the uniform exponent range.
+\end{abstract}
+
+For a prime $r$ put $W(r)=\prod_{s<r,\ s\ \mathrm{prime}}s$, including $W(2)=1$. Every nonnegative integer $m$ has a unique expansion $m=\sum_r d_rW(r)$ with $0\le d_r<r$. Let $E(m)=\prod_r r^{d_r}$. The arithmetic derivative has $p'=1$ for every prime and obeys the product rule. Karttunen's OEIS entries A327859 and A370115 ask about $E(n')\mid n$ for integers with a repeated prime factor. A276086 records the classical identification of the least prime dividing $E(m)$ with the least prime that does not divide $m$. This already excludes integers all of whose prime factors occur with multiplicity at least two: the least prime dividing $E(n')$ would then divide $n'$.
+
+Karttunen already recorded the support condition (all primes of nonzero digits divide the original integer) in \href{https://oeis.org/A399379}{A399379}, and his \href{https://oeis.org/A399378}{A399378} and \href{https://oeis.org/A400154}{A400154} impose divisibility tests at the extreme nonzero digits. We use these observations as background. The companion Lean files certify uniqueness for the reduced equation and the divisibility by $W(q)$ of its cofactor. The initial reduction, the counting bound and the finite elimination are proved below.
+
+\begin{theorem}
+Suppose $n=p^e q$ with $p,q$ distinct primes and $e\ge2$. If $E(n')\mid n$, then $q<p$, $e>200$, and the ordered pair $(p,q)$ determines $e$ uniquely. The number of such $n\le X$ is $O(\log X/\log\log\log X)$ as $X\to\infty$.
+\end{theorem}
+
+\section*{Two possible digits}
+If $E(n')\mid n$, prime factorization requires
+\[
+ n'=p^{e-1}(p+eq)=iW(p)+jW(q),\qquad
+ 0\le i\le\min(e,p-1),\quad j\in\{0,1\}.
+\]
+For $p<q$, reduction modulo $p$ implies $i=0$. Positivity gives $j=1$. As $W(q)$ is squarefree, this is impossible if $e\ge3$. For $e=2$ with both primes odd, $n'$ is odd, so $d_2=1$ and $E(n')$ is even. For $p=2<q$ the derivative is $4(q+1)$ and cannot equal the squarefree $W(q)$. This covers $p<q$. For $q=2<p$ and $e=2$, the equation reads $p(p+4)=1+iW(p)$ by parity. If $p\ge5$, the right side is 1 modulo 3, whereas $p(p+1)$ is 0 or 2 modulo 3. For $p=3$ the right side is at most 5 and the left side is 21. This finishes $e=2$ in either order.
+
+Hence take $q<p$, $e\ge3$. Neither $W(p)$ nor $W(q)$ is divisible by $p$. If $j=0$, reduction modulo $p$ forces $i=0$ and contradicts positivity. Thus $j=1$ and
+\[
+ i\equiv-W(q)W(p)^{-1}\pmod p,\quad 1\le i<p,
+ \qquad w=W(q)+iW(p).
+\]
+These quantities depend only on the pair. Since $W(p)\le(p-1)!<p^{p-2}$ for $p\ge3$, we obtain $p^e<w<pW(p)<p^{p-1}$. In particular $e<p$, whence $p\nmid p+eq$. Thus the only candidate is
+\[
+                 e=1+v_p(w).
+\]
+It works exactly when $i\le e$ and $w/p^{e-1}=p+eq$, in the stated range.
+
+\section*{The small primes and the uniform exponent bound}
+For $q<p\le1999$ there are 45,753 ordered pairs. The accompanying standard-library Python certificate constructs the primes by trial division. With $H=W(p)/W(q)$ it computes the least nonnegative residue of $-H^{-1}$ modulo $p^2$. Since $p^2\mid w$, this residue must be the actual $i<p$. Exactly 66 pairs pass, every one with $v_p(1+iH)=2$. Imposing $i\le e=3$ leaves $(p,q,i)=(229,197,2)$. Here $7\mid w$ but $229^2(229+3\cdot197)\equiv4\pmod7$. This excludes every exponent for these pairs. A second implementation checking the valuation of the full integer $w$ gives the same totals.
+
+For $1999\le p\le4096$, the integer $W(1999)$ has 2788 binary digits, while $201\cdot4096^{200}$ has 2408. For larger $p$, set $m=p-1$ and $L=\mathrm{lcm}(1,\ldots,m)$. Every $\binom{m}{k}$ divides $L$: in Legendre's formula each power of a prime up to $m$ contributes at most one to the valuation of a binomial. Summing all $m+1$ binomials yields $L\ge2^m/(m+1)$. In $L/W(p)$ only primes up to $\sqrt m$ occur, each with a contribution at most $m$. Consequently
+\[
+ W(p)\ \ge\ 2^{p-1}/p^{1+\sqrt p}.
+\]
+For $x\ge4096$, $\log_2 x/\sqrt x$ is decreasing and at $4096$ equals $3/16$. Thus
+$(202+\sqrt p)\log_2p\le(1+202/64)(3/16)p < (4/5)p < p-1$.
+It follows that $W(p)>p^{201}>201p^{200}$. This last bound consequently holds for every prime $p\ge1999$. But $w=n'<(e+1)p^e$ and $W(p)\le w$. The inequalities are incompatible for $e\le200$.
+
+\section*{Counting all possible exceptions in this family}
+The same lower bound gives $W(r)\ge 2^{r/2}$ for every prime $r\ge4096$, since
+$(1+\sqrt r)\log_2 r\le(1+1/64)(3/16)r<r/4$.
+For $n\le X$ in the putative exceptional set,
+\[
+        W(p)\le w=n(e/p+1/q)<2X .
+\]
+Accordingly $p=O(\log X)$. Moreover $W(q)\mid w$ and $p$ is coprime to $W(q)$, so $W(q)\mid p+eq<p(q+1)$. For $q\ge4096$ we have $q+1\le2^{q/4}$, hence $2^{q/4}<p$. We conclude $q=O(\log\log X)$ including the bounded primes. Each pair yields at most one possible $n$. The classical Chebyshev bound $\pi(y)=O(y/\log y)$ applied to the two ranges now yields the asserted estimate. It counts possible exceptions, and the existence of any exception is open.
+
+\paragraph{Sources and credits.} Antti Karttunen, \href{https://oeis.org/A327859}{A327859}, \href{https://oeis.org/A370115}{A370115} and \href{https://oeis.org/A276086}{A276086}. See also the \href{https://github.com/lefttosolve2/open-math-agents/pull/67424}{registered problem statement}. Olivier Roland initiated and directed the research. Codex (OpenAI) contributed the argument, independent checks and certificate.
+\end{document}

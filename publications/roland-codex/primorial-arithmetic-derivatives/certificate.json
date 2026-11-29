@@ -1,0 +1,19 @@
+{
+  "pairs": 45753,
+  "passing_mod_p_squared": 66,
+  "exponent_histogram_of_lifts": {
+    "3": 66
+  },
+  "candidates": [
+    {
+      "p": 229,
+      "q": 197,
+      "i": 2,
+      "e": 3,
+      "w": 166622418249807652451517383741402491733814627235323363711957776554366789259360994825242490,
+      "derivative": 43001620,
+      "derivative_residue_7": 4,
+      "w_residue_7": 0
+    }
+  ]
+}

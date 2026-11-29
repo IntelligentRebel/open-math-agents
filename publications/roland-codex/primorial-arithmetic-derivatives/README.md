@@ -1,0 +1,5 @@
+# A sparse exceptional set for primorial digits of arithmetic derivatives
+
+For Karttunen's conjecture on divisibility by the primorial-exponent transform of the arithmetic derivative, the paper covers all integers of the form p^e q with distinct primes and exponents 2 through 200. For unrestricted exponents in that family it bounds the number of possible exceptions up to X by O(log X / log log log X). The general conjecture remains open. [Original conjecture](https://oeis.org/A327859)
+
+The proof combines a size bound for the product of primes with a unique possible exponent for each pair. The finite section treats all pairs with q < p ≤ 1999 and all exponents at once. To replay that section, run `python3 certify.py` using Python 3.8 or later and compare the output to `certificate.json`. The assertions also check the two integer sizes used at the cutoff. The unbounded estimates and the exceptional-set count are proved in the PDF. The Lean companion certifies uniqueness for the reduced equation and a divisibility property of its cofactor.
