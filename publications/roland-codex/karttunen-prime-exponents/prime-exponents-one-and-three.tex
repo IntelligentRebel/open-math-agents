@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=0.95in,vmargin=0.72in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A divisibility conjecture of Karttunen for prime exponents one and three},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\title{A divisibility conjecture of Karttunen\\for prime exponents one and three}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+
+\begin{abstract}
+Antti Karttunen conjectured that $n=1$ is the only positive integer for which
+$\mathrm{A353793}(n)$ divides $\mathrm{A353794}(n)$. We prove the strict
+inequality $\mathrm{A353794}(n)<\mathrm{A353793}(n)$ when $n>1$
+and all its nonzero prime exponents belong to $\{1,3\}$.
+A classical Euler product gives this family natural density greater than $2/3$.
+\end{abstract}
+
+Write $A(n)=\mathrm{A353794}(n)$ and $B(n)=\mathrm{A353793}(n)$.
+For a prime $p$, let $q$ denote the next prime.
+Karttunen defines the completely multiplicative function $F=\mathrm{A353791}$
+by $F(2)=1$ and $F(q)=(q-1)p$ for each odd prime $q$.
+His formulas for the two multiplicative functions $A$ and $B$ give
+\begin{equation}\label{factors}
+ A(p^e)=F(S_e(q)),\qquad B(p^e)=[p(q-1)]^e,\qquad
+ S_e(q)=1+q+\cdots+q^e .
+\end{equation}
+In the original definition of $A$, each prime of $n$ is replaced by its
+successor, the divisor sum is applied, and then $F$ is applied.
+Distinct primes have distinct successors, giving \eqref{factors}
+by multiplicativity of the divisor sum and complete multiplicativity of
+$F$ \cite{kart}. Since $n\mid B(n)$, Karttunen's table of every $n\leq 2^{32}$
+satisfying $n\mid A(n)$ already contains all possible exceptions to his
+conjecture in that range \cite{table}.
+
+\begin{theorem}\label{thm}
+If $n>1$ and $v_p(n)\in\{0,1,3\}$ for every prime $p$, then $A(n)<B(n)$.
+\end{theorem}
+
+\begin{proof}
+For each prime $r$, $1\leq F(r)\leq r^2$. Thus $F(m)\leq m^2$ for all
+positive integers $m$. Karttunen's identity $F(2m)=F(m)$ gives
+\begin{equation}\label{two}
+ 2^t\mid m\quad\Longrightarrow\quad F(m)\leq (m/2^t)^2 .
+\end{equation}
+We compare the two positive factors in \eqref{factors} using Bertrand's
+postulate, which gives $q<2p$.
+
+For $e=1$ the integer $q+1$ is even. When $q\geq5$,
+$(q+1)/2\leq p$ and $(q+1)/2<q-1$, so
+\[
+ F(q+1)\leq ((q+1)/2)^2<p(q-1).
+\]
+For $(p,q)=(2,3)$ the two factors are $F(4)=1$ and $4$.
+
+For $e=3$ both factors in $S_3(q)=(q+1)(q^2+1)$ are even.
+Applying \eqref{two} with $t=2$ and summing a geometric series gives
+\[
+ \frac{F(S_3(q))}{[p(q-1)]^3}
+ <\frac{(q/p)^3}{16(1-1/q)^5}
+ <\frac{1}{2(1-1/q)^5}.
+\]
+Indeed $S_3(q)<q^3/(1-1/q)$. For $q\geq11$ the last expression is at
+most $11^5/(2\cdot10^5)<1$.
+The three remaining prime pairs give the following exact values.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$p$ & $q$ & $S_3(q)$ & $F(S_3(q))$ & $[p(q-1)]^3$\\
+\midrule
+2 & 3 & 40  & 12  & 64\\
+3 & 5 & 156 & 528 & 1728\\
+5 & 7 & 400 & 144 & 27000\\
+\bottomrule
+\end{tabular}
+\end{center}
+Multiplication over the nonempty prime support of $n$ proves the claim.
+\end{proof}
+
+\begin{corollary}
+The family in Theorem~\ref{thm} has natural density
+\[
+ D=\prod_p(1-1/p)(1+1/p+1/p^3)
+   =\frac{6}{\pi^2}\prod_p\left(1+\frac{1}{p^2(p+1)}\right)>\frac23 .
+\]
+\end{corollary}
+\begin{proof}
+For each fixed prime $p$, the exponents $0,1,3$ have combined density
+$(1-1/p)(1+1/p+1/p^3)$. This membership condition is periodic modulo
+$p^4$. The Chinese remainder theorem multiplies the densities at any
+finite set of primes. If the conditions for $p\leq y$ hold and a condition
+for $p>y$ fails, then some such $p$ satisfies $p^2\mid n$. The proportion
+of these integers up to $X$ is at most $\sum_{p>y}p^{-2}$, which tends to
+zero as $y$ grows. This gives the first product. Dividing each local factor
+by $1-p^{-2}$ and using $\zeta(2)=\pi^2/6$ gives the second.
+Keeping the corrective factors for $2$ and $3$ yields
+\[
+ D>\frac{6}{\pi^2}\frac{13}{12}\frac{37}{36}
+ =\frac{481}{72\pi^2}>\frac23 ,
+\]
+where $\pi^2<10$ suffices for the final inequality.
+\end{proof}
+
+The size comparison reverses for $n=4$, where $A(n)=132$ and $B(n)=16$,
+and for $n=32$, where the values are $3960$ and $1024$. Karttunen's
+divisibility conjecture for all positive integers remains open.
+
+\begin{thebibliography}{9}
+\bibitem{kart}
+A. Karttunen, entries \href{https://oeis.org/A353791}{A353791},
+\href{https://oeis.org/A353793}{A353793} and
+\href{https://oeis.org/A353794}{A353794},
+\emph{The On-Line Encyclopedia of Integer Sequences}, May 2022.
+\bibitem{table}
+A. Karttunen, entry \href{https://oeis.org/A353795}{A353795} and
+\href{https://oeis.org/A353795/b353795.txt}{table of all terms up to $2^{32}$},
+\emph{The On-Line Encyclopedia of Integer Sequences}, May 2022.
+\end{thebibliography}
+\end{document}
