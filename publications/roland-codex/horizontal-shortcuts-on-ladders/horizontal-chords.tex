@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The metric dimension of a ladder with one horizontal chord},
+pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The metric dimension of a ladder with one horizontal chord}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the metric dimension of every two-row rectangular grid with one
+additional edge between vertices of the same row. It is two if the chord
+has span two, or if its span is even and it touches a corner. In every
+other case it is three. For odd spans a degree argument on a bipartite
+subgraph rules out resolving pairs. For even spans with two interior
+endpoints we project to a shorter ladder and reduce the lower bound to
+four explicit inclusions of sets of integer triples. Two independent exact
+computations check the inclusions and the underlying obstruction.
+These results establish the horizontal-chord ladder cases of a conjecture
+of Mashkaria, \'Odor and Thiran.
+\end{abstract}
+
+\section{Statement and distance formula}
+A set of landmarks resolves a graph if the vector of distances to the
+landmarks distinguishes all its vertices. Its metric dimension is the
+smallest size of a resolving set. Write $T_x=(x,0)$ and $B_x=(x,1)$ for
+the vertices of the ladder $P_n\mathbin\square P_2$, with columns
+$0\le x\le N=n-1$. Add an edge from $T_a$ to $T_b$, where
+$b=a+k$, $k\ge2$. Write $G$ for the resulting graph.
+
+\begin{theorem}
+For all $N\ge k\ge2$ and $0\le a\le N-k$, the metric dimension of $G$ is
+\[
+\begin{cases}
+2,& k=2,\text{ or } k\text{ even and }(a=0\text{ or }b=N),\\
+3,&\text{otherwise}.
+\end{cases}
+\]
+The same formula holds for a chord on the other row.
+\end{theorem}
+
+Conjecture~1 of Mashkaria, \'Odor and Thiran~\cite[\S4.2.5]{mot} predicts
+this formula: both gain parameters equal $k-1$ and the smaller coordinate
+gap is zero. Their deterministic Lemmas~4--6 use Assumption~3, which
+excludes boundary endpoints. Every vertex in a two-row ladder is on the
+boundary. The article reports numerical tests on square grids up to
+$15\times15$ and some rectangles. The accompanying software~\cite{code}
+reports checks up to $20\times20$. Further public tests~\cite{desk}
+include all nonsquare rectangles with $2\le m\le7$, $m<n\le24$ and
+$mn\le80$. The conjecture also concerns chords between rows and rectangles
+of larger height.
+
+Write $M$ for Manhattan distance, $e=T_a$ and $f=T_b$. The augmented
+distance is
+\begin{equation}\label{eq:dist}
+D(u,w)=\min\{M(u,w),\ M(u,e)+1+M(f,w),\ M(u,f)+1+M(e,w)\}.
+\end{equation}
+Indeed, each candidate is the length of a walk and a shortest path uses
+the chord at most once. For a top landmark $T_z$ every term for
+$u=(x,y)$ contains the same additive contribution $y$, giving
+\begin{equation}\label{eq:row}
+ D((x,y),T_z)=y+D(T_x,T_z).
+\end{equation}
+Distances within the top rail are therefore the distances of a cycle of
+length $k+1$ with a path attached at each of its adjacent vertices $T_a,T_b$.
+Either path may have length zero.
+
+\begin{lemma}\label{lem:proj}
+If $I$ is an interval of columns containing $a,b$, a resolving set of $G$
+projects to a resolving set of the augmented ladder restricted to $I$.
+\end{lemma}
+\begin{proof}
+Project a landmark $w$ into the nearest column of $I$, keeping its row;
+call the result $w'$ and its horizontal displacement $\delta$.
+For every $u$ over $I$ we have $M(u,w)=M(u,w')+\delta$.
+This applies in particular to $e,f$, so all three terms
+in~\eqref{eq:dist} decrease by $\delta$. Distances between vertices over
+$I$ agree with the restricted distances by the same formula. Removing the
+known offset from each landmark coordinate preserves distinctions between
+vertices over $I$. Duplicate projected landmarks may be discarded.
+\end{proof}
+
+\section{Explicit resolving sets}
+The use of differences of distances is related to doubly resolving sets:
+a set doubly resolves a graph when the distance vectors of any two
+distinct vertices differ by a nonconstant vector. C\'aceres et al.\
+give the cycle landmarks used here~\cite[Lemma~8.2]{caceres}: two vertices
+at maximum distance on an odd cycle, and two adjacent vertices together
+with the antipode of one of them on an even cycle. Jannesari studies the
+unicyclic case~\cite{jannesari}. By~\eqref{eq:row}, a doubly resolving
+set on the augmented upper rail resolves the whole ladder. Moving a cycle
+landmark along an attached path to its end yields the upper-bound
+constructions below. We give their coordinates and verify their distances
+directly. The lower bounds must also exclude landmarks on the other rail.
+
+Put $h=\lfloor k/2\rfloor$. We claim that $T_0,T_N,T_{a+h}$ always resolve
+$G$. Normalize the two upper end distances by subtracting $a$ from the
+first and $N-b$ from the second, and write $P(x)$ for the normalized
+pair for $T_x$. The normalized pair for $B_x$ is $P(x)+(1,1)$. On the
+strict left tail $x=a-c$, $c>0$, we have $P(x)=(-c,1+c)$; on the strict
+right tail $x=b+c$, $c>0$, we have $P(x)=(1+c,-c)$. Their coordinate
+differences are $-1-2c$ and $1+2c$, respectively, so each gives its
+column uniquely.
+
+Set $j=\lfloor(k-1)/2\rfloor$. On the cycle, the left columns $x=a+s$ and
+the right columns $x=b-s$ for $0\le s\le j$ have respective pairs
+$(s,s+1)$ and $(s+1,s)$. Indeed the two arcs from $T_{a+s}$ to $T_b$
+have lengths $s+1$ and $k-s$. For $k$ even there is one remaining column,
+$x=a+h$, with pair $(h,h)$. The respective coordinate differences
+$-1,1,0$ distinguish these three groups from one another and from the
+strict tails. Within an arm the pair determines $s+y$ for a vertex at
+depth $s$ in row $y$. Thus the sole possible collision pattern is an
+upper vertex at depth $s+1$ and a lower vertex at depth $s$ on the same
+arm. Top distances to $T_{a+h}$ on the two arms are $h-s$ on the left
+and $k-h-s$ on the right. In each case the indicated cycle arc has
+length at most $(k+1)/2$. The third landmark distances therefore differ
+by two in every potential collision.
+
+If $k=2$, each arm contains only its endpoint ($j=0$); hence the first
+two landmarks already resolve all vertices. Suppose next that $k=2h$
+and the chord touches a corner. By reflection take $a=0$. Use $T_h,T_N$
+and subtract $N-2h$ from the second distance. For upper vertices the
+normalized pairs are
+\[
+\begin{array}{c|c|c}
+\text{column}&\text{pair}&\text{coordinate difference}\\\hline
+x=s,\quad 0\le s<h &(h-s,s+1)&h-1-2s\\
+x=2h-s,\quad 0\le s\le h &(h-s,s)&h-2s\\
+x=2h+c,\quad c>0 &(h+c,-c)&h+2c .
+\end{array}
+\]
+The first range has parity opposite to $h$; the second and third have
+parity $h$, with the difference at most $h$ in the second and greater
+than $h$ in the third. Each range is injective. Hence the difference
+determines $x$ in either row, and a distance then determines the row.
+Finally a graph resolved by a single vertex has one vertex per distance
+level and is a path. Our ladder contains a square, so each asserted
+dimension-two case is exact.
+
+\section{Odd spans}
+Let $k=2h+1\ge3$. Apply Lemma~\ref{lem:proj} to $[a,b]$ and translate the
+columns to $[0,k]$. This restricted ladder is bipartite, as the added
+edge joins opposite colors in the usual grid coloring. In a bipartite
+graph, a resolving pair $w,z$ must have $\deg(w),\deg(z)\le2$.
+Indeed every neighbor of $w$ has distance one to $w$ and distance
+$D(w,z)-1$ or $D(w,z)+1$ to $z$, by parity and the triangle inequality.
+Only $B_0,B_k$ have degree at most two in this restricted ladder. But
+both $T_{h-1}$ and $B_h$ have distance vector $(h,h+1)$ relative to
+$(B_0,B_k)$, by~\eqref{eq:dist}. Hence this pair fails. A set of size
+at most one would extend to a pair, so the lower bound is three.
+This proof also covers $h=1$ and chords with two corner endpoints.
+
+\section{Even spans with two interior endpoints}
+Here $k=2h\ge4$, $a\ge1$ and $b\le N-1$. Project to the columns
+$[a-1,b+1]$ and translate to $[-1,2h+1]$, with the chord between $0$
+and $2h$. The following computation proves that no two landmarks resolve
+this restricted ladder. For a landmark $(p,r)$ and a test vertex $(x,y)$
+formula~\eqref{eq:dist} becomes
+\begin{align}
+ D_{p,r}(x,y)=\min\big\{&|p-x|+|r-y|,\notag\\[-2pt]
+ &|p|+|2h-x|+1+r+y,\ |p-2h|+|x|+1+r+y\big\}.
+ \label{eq:int}
+\end{align}
+For $k=4,6,8$ enumerate the $[2(k+3)]^2$ ordered pairs of landmarks.
+The largest numbers of distinct signatures on the $14,18,22$ vertices
+are respectively $13,17,21$. The function \texttt{check\_small} of the
+supplement computes these integers directly from~\eqref{eq:int}.
+
+For $h\ge5$ use only the eighteen test vertices in the following nine
+columns, in the order displayed:
+\[
+  -1,\quad 0,\quad 1,\quad h-1,\quad h,\quad h+1,\quad
+  2h-1,\quad 2h,\quad 2h+1.
+\]
+Index the vertices by $0,\ldots,17$, listing the top vertex before the
+bottom vertex of each column. Write $v_i$ for vertex $i$.
+Write the landmarks as $(p,r),(q,u)$ with $p\le q$.
+The domain of possible column triples is
+\[
+ \mathcal D=\{(h,p,q)\in\mathbb Z^3:h\ge5,\ -1\le p\le q\le 2h+1\}.
+\]
+For fixed landmark rows $r,u$, let $C_{ij}$ denote the subset of
+$\mathcal D$ where
+\[
+ D_{p,r}(v_i)=D_{p,r}(v_j)\qquad\text{and}\qquad
+ D_{q,u}(v_i)=D_{q,u}(v_j).
+\]
+For each row of the following table, the indicated sets $C_{ij}$ cover
+$\mathcal D$.
+\[
+\begin{array}{cc|l}
+r&u &(i,j)\\\hline
+0&0 &(0,3),(15,16),(3,4)\\
+0&1 &(0,3),(12,15),(7,8),(0,12),(0,16),(2,4),(3,16)\\
+1&0 &(15,16),(3,4),(8,11),(0,12),(0,15),(0,16),(2,4)\\
+1&1 &(3,4),(12,15),(0,3),(0,4).
+\end{array}
+\]
+Here all eighteen vertices are distinct because $h\ge5$. For reproducibility,
+\texttt{check\_even.py} verifies the four inclusions by exact integer-set
+subtraction using libisl. For each row, initialize $R=\mathcal D$; for each
+listed pair replace $R$ by $R\setminus C_{ij}$, computing $C_{ij}$ by
+\eqref{eq:int}. The final $R$ is empty in all four rows. Every expression
+uses only affine integer forms, absolute value, minimum and comparisons.
+
+An independent Z3 computation uses the three original Manhattan lengths
+in~\eqref{eq:dist}. It asks whether two landmarks distinguish all
+distinct pairs among the eighteen sites, allowing sites to coincide at
+small $k$. The formula takes $k\ge3$ arbitrary with
+$2h\le k\le2h+1$ and places the last three columns at $k-1,k,k+1$.
+With $p,q$ unordered, the three row choices $(0,0),(0,1),(1,1)$ suffice.
+All three systems are unsatisfiable over the integers. Both computations
+range over arbitrarily large $k$. This proves the last lower bound and
+completes the classification.
+
+The accompanying Lean module checks the distance obstruction and a
+resolving triple for the eight-vertex core at $k=3$ on the project
+definition of augmented distance. The general even-span computation uses
+the integer-set and SMT solvers described above.
+
+\begin{thebibliography}{9}
+\bibitem{mot} S. Mashkaria, G. \'Odor and P. Thiran,
+On the robustness of the metric dimension of grid graphs to adding a single
+edge, \emph{Discrete Applied Mathematics} \textbf{316} (2022), 1--27.
+\href{https://doi.org/10.1016/j.dam.2022.02.014}{doi:10.1016/j.dam.2022.02.014}.
+\bibitem{code} S. Mashkaria, Verification of a conjecture regarding Metric
+Dimension of a grid augmented with one edge, Zenodo (2020).
+\href{https://doi.org/10.5281/zenodo.3999323}{doi:10.5281/zenodo.3999323}.
+\bibitem{desk} futurum-dev, bounded nonsquare tests, Left to Solve,
+work-desk note 466551, November 29, 2026.
+\url{https://lefttosolve.com/api/desk/board?problem=arxiv-2010.11023}.
+\bibitem{caceres} J. C\'aceres, C. Hernando, M. Mora, I. M. Pelayo,
+M. L. Puertas, C. Seara and D. R. Wood, On the metric dimension of
+Cartesian products of graphs, \emph{SIAM Journal on Discrete Mathematics}
+\textbf{21} (2007), 423--441.
+\href{https://doi.org/10.1137/050641867}{doi:10.1137/050641867}.
+\bibitem{jannesari} M. Jannesari, On doubly resolving sets in graphs,
+\emph{Bulletin of the Malaysian Mathematical Sciences Society}
+\textbf{45} (2022), 2041--2052.
+\href{https://doi.org/10.1007/s40840-022-01366-1}{doi:10.1007/s40840-022-01366-1}.
+\end{thebibliography}
+\end{document}
