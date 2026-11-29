@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The exact box-ball stabilization time in Robinson--Schensted shape (n-4,2,2)},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sst}{\operatorname{sst}}
+\newcommand{\sh}{\operatorname{sh}}
+\title{The exact box-ball stabilization time in\\ Robinson--Schensted shape $(n-4,2,2)$}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $n\ge6$, the largest steady-state time of a permutation of
+Robinson--Schensted shape $(n-4,2,2)$ in the box-ball system is $n-4$.
+Exactly $n-4$ recording tableaux attain this maximum. After a choice of
+insertion tableau and one box-ball move, the four balls outside the
+rightmost soliton have only two possible relative orders. Their subsequent
+stabilization time is an explicit function of the three gaps between them.
+\end{abstract}
+
+\section{The shape and its recording tableaux}
+Place a permutation $w\in S_n$ in consecutive boxes numbered $1,\ldots,n$
+on an infinite line. In one box-ball move, each ball in increasing label
+order jumps to the nearest empty box on its right. An increasing run is
+a maximal string of adjacent balls with increasing labels. The steady-state
+time $\sst(w)$ is the earliest time after which the ordered lists of
+balls in the increasing runs never change. In particular, the distances
+between distinct runs may continue to change.
+
+Let $(P(w),Q(w))$ denote the ordinary Robinson--Schensted pair obtained
+by row insertion. Drucker et al.~\cite{drucker} conjectured that the
+steady-state time is at most $n-3$ for $n\ge5$ and exhibited a recording
+tableau of shape $(n-3,2,1)$ with time $n-3$. More precisely, they
+conjectured that every other recording tableau has time strictly less
+than $n-3$~\cite[Conjecture 1.1]{drucker}; see also the earlier conference formulation~\cite[\S2, Conjecture 2.7]{fpsac21}. Cofie et al.\ proved the
+upper bound for that entire shape~\cite[Theorem 7.5]{cofie}. They also
+proved that $\sst(w)$ depends only on $Q(w)$~\cite[Theorem 4.5]{cofie}.
+We use this invariance throughout.
+
+\begin{theorem}\label{th:main}
+For every $n\ge6$,
+\[
+ \max\{\sst(w): w\in S_n,\ \sh P(w)=(n-4,2,2)\}=n-4 .
+\]
+Exactly $n-4$ standard recording tableaux of this shape attain the maximum.
+Their two lower rows are
+\[
+\begin{array}{ll}
+ (3,4),\ (t,n),& 5\le t\le n-2,\\
+ (s,5),\ (4,n),& s\in\{2,3\}.
+\end{array}
+\]
+In each case the first row consists of the remaining entries in increasing
+order.
+\end{theorem}
+
+A related result of Gunawan et al.~\cite{motzkin} counts good recording
+tableaux by Motzkin numbers. Their goodness condition asks whether the
+soliton decomposition equals the insertion tableau. Here we determine
+the time of formation for the specified shape, allowing every recording
+tableau of that shape.
+
+\section{Four balls after one move}
+Fix a recording tableau $Q$. By the RS bijection and the steady-state
+time invariance, we may choose the insertion tableau $P$ with first row
+$1,\ldots,n-4$, second row $n-3,n-2$, and third row $n-1,n$. Consider
+insertion into the first row alone. Each new letter either extends the
+row or replaces its smallest entry larger than itself, bumping that
+entry. In the carrier description of the first box-ball move, the output
+in the current box is empty in the former case and is the bumped entry
+in the latter. After the $n$ input boxes have been scanned, the carrier
+puts the final first row in boxes $n+1,\ldots,2n-4$, in order.
+This is the first-soliton construction of
+Cofie et al.~\cite[Theorems 5.2 and 5.5]{cofie}.
+
+Exactly four boxes $x_1<x_2<x_3<x_4$ in $[1,n]$ therefore contain balls.
+The labels in them, standardized to $1,\ldots,4$, form a word with
+insertion tableau $[1,2]/[3,4]$, where a slash separates successive
+rows. Indeed, the ordinary lower-row insertion steps insert exactly the
+bumped entries, in their order of exit from the first row. The four box
+numbers are precisely the entries in the two lower rows of $Q$: a first-row
+bump creates a tableau cell below the first row at that time. Replacing
+the four entries by their ranks in those lower rows gives the recording
+tableau of the bumped word. Inverse RS yields the complete list
+\[
+\begin{array}{c|c}
+\text{recording tableau of the bumped word}&\text{bumped word}\\\hline
+ [1,2]/[3,4]&X=3412\\
+{[1,3]}/[2,4]&Y=3142 .
+\end{array}
+\]
+Put $A=x_2-x_1-1$, $B=x_3-x_2-1$ and $C=x_4-x_3-1$. We first analyze
+these four balls in isolation.
+
+\begin{lemma}\label{lem:time}
+The additional time until permanent stabilization of the four balls is
+\[
+\begin{cases}
+ B+C+1,& X,\ A=0,\ C>0,\\
+ C+1,& Y,\ B=0,\\
+ 0,&\text{in every other case}.
+\end{cases}
+\]
+The same formula gives the remaining time of the full system after its
+first move.
+\end{lemma}
+\begin{proof}
+Table~\ref{tab:rules} gives one step on the isolated four-ball configuration.
+Its final column is the displacement of the rightmost occupied box.
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}clclc@{}}
+\toprule
+Word & Condition & Next word & Next gaps & Displacement\\
+\midrule
+$X$ & $A>0,\ C>0$ & $X$ & $(A,B,C)$ & 1\\
+$X$ & $A>0,\ C=0$ & $X$ & $(A,B+1,0)$ & 2\\
+$X$ & $A=0,\ C=0$ & $X$ & $(0,B,0)$ & 2\\
+$X$ & $A=0,\ B>0,\ C>0$ & $X$ & $(0,B-1,C)$ & 1\\
+$X$ & $A=B=0,\ C>0$ & $Y$ & $(0,0,C-1)$ & 1\\
+$Y$ & $B>0$ & $Y$ & $(A,B,C)$ & 1\\
+$Y$ & $B=0,\ C>0$ & $Y$ & $(A+1,0,C-1)$ & 1\\
+$Y$ & $B=C=0$ & $X$ & $(A+1,0,0)$ & 2\\
+\bottomrule
+\end{tabular}
+\caption{One move, starting in columns $0,1+A,2+A+B,3+A+B+C$.}
+\label{tab:rules}
+\end{table}
+
+For $X$, the rightmost two labels $1,2$ move first. They both advance
+two boxes if $C=0$ and one otherwise. If $A>0$, the left two balls both
+advance one. If $A=0$ and $B>0$, the left pair advances two; this also
+holds when $A=B=C=0$. For $A=B=0<C$, ball 3 reaches the old position of
+1, while ball 4 passes the new position of 1. This changes the word to $Y$.
+
+For $Y$, ball 1 starts in the second occupied box and ball 2 in the
+fourth. If $B>0$, all four advance one. If $B=0$, ball 1 jumps just
+past 4 when $C>0$, and just past 2 when $C=0$. Ball 2 then advances one
+when $C>0$, and two when $C=0$ because 1 has occupied the next box.
+Ball 3 advances one, and ball 4 takes the first vacancy to the right
+of its starting box. These positions give the last two lines of the table.
+
+In $X$ with $A>0$ or $C=0$, the table preserves the existing increasing
+links forever. The same is true of $Y$ with $B>0$. In $Y$ with $B=0$,
+the link $(1,4)$ persists until the step at $C=0$, when it is replaced
+by $(1,2)$ in a permanently stable state. This requires $C+1$ moves.
+In $X$ with $A=0<C$, the link $(3,4)$ persists while $B$ decreases to
+zero. The next step produces $Y(0,0,C-1)$, yielding $B+1+C$ moves in all.
+The eventual change of link rules out permanence at every earlier step.
+
+To put the first soliton back, suppose the other four balls currently
+end at box $m$ and the soliton begins at $d\ge m+1$. This holds after
+the first full move. All $n-4$ soliton labels are smaller than every
+remaining label. They move first and translate their increasing run by
+$n-4$, as all boxes to their right are empty. Its new left edge is at
+least $m+3$, including at $n=6$. The last column of Table~\ref{tab:rules}
+shows that the four isolated balls never need a box beyond $m+2$ in
+this step. Their jumps are therefore unaffected. Induction repeats the
+argument at every time. Even when the last of the four balls touches
+the soliton, the boundary is a descent. Thus the increasing links in the
+four-ball system determine the remaining stabilization time in the full one.
+\end{proof}
+
+\section{Bounding the gaps and attaining equality}
+A bump leaves the first row's length unchanged; an empty carrier output
+increases it by one. Two consecutive outputs that are both bumps with
+increasing labels $u<v$ require the first row to have length at least
+two before emitting $u$. Indeed it must already contain $u$ and $v$:
+the only replacement for $u$ was a smaller letter, which cannot be $v$.
+
+In the transient $X$ case the first two outputs $3,4$ of the bumped word
+are adjacent in the boxes, since $A=0$. At least two empty outputs precede
+$x_1$, giving $x_1\ge3$. Hence
+\[
+ B+C=x_4-x_1-3\le n-6.
+\]
+In the transient $Y$ case the outputs $1,4$ in boxes $x_2,x_3$ are
+adjacent. At least two empty outputs and the first bump precede $x_2$,
+so $x_2\ge4$ and $x_3\ge5$. Consequently $C=x_4-x_3-1\le n-6$.
+Lemma~\ref{lem:time} now gives the upper bound $n-4$, including the
+first move. If the system is already stable after that move, its time
+is at most one.
+
+Since $n-4\ge2$, equality requires a transient case. For $X$ it requires
+$x_1=3$, $x_2=4$, $x_4=n$ and $C>0$, or
+$(x_1,x_2,x_3,x_4)=(3,4,t,n)$ with $5\le t\le n-2$. For $Y$ it requires
+$(x_1,x_2,x_3,x_4)=(s,4,5,n)$, where $s=2$ or $3$: the first box must
+have empty output. The two recording tableaux of the bumped words give
+exactly the lower rows displayed in Theorem~\ref{th:main}. Conversely
+every listed pair of lower rows, completed with the remaining entries
+in the first row, is a standard tableau. Lemma~\ref{lem:time} then gives
+time $n-4$ for every such tableau. There are $n-6$ choices for $X$ and
+two for $Y$, including when $n=6$. This proves the theorem.
+
+For example, take $n=6$ and the recording tableau $[1,3]/[2,5]/[4,6]$.
+The representative used above is $536142$. Its first three configurations
+are
+\[
+\begin{array}{c|l}
+0&536142\\
+1&\cdot5\cdot36412\\
+2&\cdot\cdot5\cdot\cdot63412 .
+\end{array}
+\]
+Here a dot denotes an empty box and trailing empty boxes are omitted.
+The four-ball word after one move is $Y$ with $B=C=0$, so one more
+move is necessary and sufficient. The accompanying script checks all
+$1{,}365$ recording tableaux at $n=14$ directly from the original moves.
+It finds maximum time ten, attained by the ten tableaux of the theorem.
+
+\begin{thebibliography}{9}
+\bibitem{drucker} B. Drucker, E. Garcia, E. Gunawan, A. Rumbolt and R. Silver,
+RSK tableaux and box-ball systems, \href{https://arxiv.org/abs/2112.03780}{arXiv:2112.03780}.
+\bibitem{fpsac21} B. Drucker, E. Garcia, E. Gunawan and R. Silver,
+Box-ball systems and RSK tableaux, FPSAC 2021.
+\href{https://egunawan.github.io/fpsac2021version1/main.pdf}{Conference paper}.
+\bibitem{cofie} M. Cofie, O. Fugikawa, E. Gunawan, M. Stewart and D. Zeng,
+Box-ball systems and RSK recording tableaux.
+\href{https://doi.org/10.2140/involve.2026.19.361}{doi:10.2140/involve.2026.19.361};
+\href{https://arxiv.org/abs/2209.09277v2}{arXiv:2209.09277v2}.
+\bibitem{motzkin} E. Gunawan, S. J. Hong, R. Okonogi-Neth, M. Sapronov
+and D. Stevanovich, Pattern-avoiding Motzkin tableaux from box-ball systems,
+FPSAC 2026.
+\href{https://egunawan.github.io/GHOSS25motzkin.pdf}{Conference paper}.
+\end{thebibliography}
+\end{document}
