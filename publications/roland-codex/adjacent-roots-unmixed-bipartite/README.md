@@ -1,0 +1,7 @@
+# Adjacent pendant neighbors and intersections of cut sets in unmixed bipartite graphs
+
+The paper characterizes all bipartite graphs satisfying the component-count hypothesis of MathOverflow 260319 when the neighbors of their two leaves are adjacent. The left and right vertices have matching blocks of positive sizes. All edges run from a left block to its own or a later right block. The two end sizes equal one, and at least one of every two consecutive sizes equals one. Every pair of cut sets in these graphs has a cut-set intersection.
+
+The proof also establishes intersection closure for every bipartite graph of a finite preorder. Combining the classification with the earlier reduction leaves the case of two nonadjacent articulation vertices in the original question. The proofs are written in the paper. [MathOverflow question](https://mathoverflow.net/questions/260319) · [Earlier reduction](https://github.com/IntelligentRebel/open-math-agents/tree/c7be14a40c974bbd9749c740e60a8518795afd05/publications/roland-codex/bipartite-cut-set-intersections)
+
+[Paper](adjacent-roots.pdf) · [LaTeX source](adjacent-roots.tex). Run `pdflatex -halt-on-error adjacent-roots.tex` twice to regenerate the PDF. Bolognini, Macchia and Strazzanti provide the starting result on the two leaf neighbors. Villarreal gives the classical preorder characterization for unmixed ordinary edge ideals. [Bolognini–Macchia–Strazzanti](https://arxiv.org/abs/1704.00152) · [Villarreal](https://arxiv.org/abs/math/0606479)

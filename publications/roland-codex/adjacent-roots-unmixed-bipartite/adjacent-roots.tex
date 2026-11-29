@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\cut}{\mathcal C}
+\newcommand{\N}{\mathcal N}
+\title{Adjacent pendant neighbors and intersections of cut sets\ in unmixed bipartite graphs}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the cut-set intersection question for bipartite graphs with unmixed binomial edge ideal when the neighbors of the two leaves are adjacent. We characterize this class by a sequence of positive block sizes. Its bipartite adjacency matrix consists of complete blocks on and above the diagonal. The two end sizes equal one and no consecutive sizes both exceed one. The characterization follows from a counting identity for unions of neighborhoods, Hall's theorem, and two explicit obstructions to unmixedness. We also prove intersection closure for the cut sets of every bipartite graph of a finite preorder. The general question for nonadjacent pendant neighbors remains open.
+\end{abstract}
+
+For a finite simple graph $G$, let $c_G(S)$ count the components of $G-S$, including zero components when the residual graph is empty. Its family $\cut(G)$ of \emph{cut sets} consists of the vertex sets $S$ such that $c_G(S\setminus\{v\})<c_G(S)$ for each $v\in S$. Thus $S$ is a cut set exactly when each of its vertices touches at least two components of $G-S$. The question in \cite{mo,bms} asks if $\cut(G)$ is intersection-closed when $G$ is bipartite and
+\begin{equation}\tag{P}\label{P}
+ c_G(S)=|S|+1 \qquad(S\in\cut(G)).
+\end{equation}
+The empty cut set forces such a graph to be connected. For connected $G$, \eqref{P} is the unmixedness criterion for its binomial edge ideal \cite[formula (1)]{bms}. When $G$ is bipartite and has at least four vertices, \eqref{P} gives exactly two leaves with distinct neighbors \cite[Proposition 2.3 and Remark 2.4(ii)]{bms}.
+
+\begin{theorem}\label{main}
+The bipartite graphs on at least four vertices satisfying \eqref{P} and having adjacent neighbors of their two leaves are precisely the following graphs. Choose positive integers $w_1,\dots,w_h$ with $h\ge2$, $w_1=w_h=1$, and $\min(w_i,w_{i+1})=1$ for $1\le i<h$. On each side of a bipartite graph take ordered blocks of sizes $w_1,\dots,w_h$. Join a left vertex in block $i$ to a right vertex in block $j$ exactly when $i\le j$. Every graph in this class has an intersection-closed cut-set family.
+\end{theorem}
+
+The earlier note \cite{first} reduces the full question to graphs with exactly two articulation vertices and proves the Cohen--Macaulay case from the classification in \cite{bms}. Theorem~\ref{main} covers the adjacent case among those two-articulation graphs. The families $M_{k,k}$ in \cite[Example 2.2]{bms}, having block sizes $(1,k-2,1)$ for $k\ge4$, are included. Their ideals are unmixed and fail to be Cohen--Macaulay \cite[Example 5.4]{bms}.
+
+\section{A matching obtained from cuts}
+
+For a finite preorder $(P,\preceq)$, let $G(P)$ have two copies of $P$, denoted by $L_i,R_i$, and edges $L_iR_j$ precisely for $i\preceq j$. A preorder is reflexive and transitive. This representation, after choosing a perfect matching, is classical in the theory of unmixed \emph{monomial} edge ideals \cite[Theorem 1.1]{villarreal}. We derive it here from the component condition \eqref{P} for a \emph{binomial} edge ideal.
+
+\begin{lemma}\label{matching}
+Under the hypotheses on $G$ in Theorem~\ref{main}, $G$ is isomorphic to $G(P)$ for a preorder having a singleton least class and a singleton greatest class.
+\end{lemma}
+\begin{proof}
+Let $x$ on the left and $y$ on the right be the two adjacent neighbors of leaves $f_x,f_y$. By \cite[Lemma 2.6(b)]{bms}, the sides have the same size and $x,y$ are each adjacent to every vertex on the opposite side. Remove $x,y,f_x,f_y$, leaving a bipartite graph $H$ with equal sides $A,B$, where $A$ is the left side. Use $N(r)$ for the neighbors in $H$ of $r\in B$.
+
+Let $T$ be any union of neighborhoods $N(r)$, including the empty union. Delete $S=\{x\}\cup T$ from $G$. Its residual components are the isolated $f_x$, each isolated $r\in B$ with $N(r)\subseteq T$, and one component containing $y,f_y$, every element of $A\setminus T$ and the remaining elements of $B$. Restoring $x$ joins $f_x$ to $y$. Each $a\in T$ belongs to some generating neighborhood $N(r)\subseteq T$, so restoring $a$ joins that isolated $r$ to $y$. Hence $S$ is a cut set. Applying \eqref{P} gives
+\begin{equation}\label{count}
+    \bigl|\{r\in B : N(r)\subseteq T\}\bigr|=|T|.
+\end{equation}
+For $Q\subseteq B$ take $T=\bigcup_{r\in Q}N(r)$. Equation~\eqref{count} gives $|Q|\le |T|$. Hall's theorem and $|A|=|B|$ give a perfect matching $(a_i,b_i)$. For $T=N(b_i)$, all $b_k$ with $N(b_k)\subseteq T$ have different matching partners $a_k\in T$. By~\eqref{count} these exhaust $T$. Consequently $a_j\in N(b_i)$ implies $N(b_j)\subseteq N(b_i)$. Put $j\preceq i$ when $a_j\in N(b_i)$. The matching gives reflexivity and the inclusion gives transitivity. Adjoining a new least index with pair $(x,f_x)$ and a new greatest index with pair $(f_y,y)$ gives exactly $G$. The same construction works when $H$ is empty.
+\end{proof}
+
+\section{Cut sets in a preorder graph}
+
+\begin{lemma}\label{closure}
+For any finite preorder, $\cut(G(P))$ is closed under intersection.
+\end{lemma}
+\begin{proof}
+For a cut set $S$ write $D$ for the indices deleted on the left and $U$ for those deleted on the right. Then $D$ is downward closed. Indeed, if $i\in D$ and $j\preceq i$ survives on the left, all surviving neighbors of $L_i$ are neighbors of $L_j$. The restoration of $L_i$ could not join two components. Dually $U$ is upward closed. Also $D\cap U=\varnothing$, since otherwise a deleted $L_i$ at a common index would have no surviving neighbor. For $i\in D$ its matching partner $R_i$ survives as an isolated vertex, all indices of its neighbors lying below $i$.
+
+For two cut sets take their intersection $I$. Its left index set is again downward closed, its right index set upward closed, and they are disjoint. If $L_i\in I$, then $R_i$ is isolated in $G-I$. In the complement of the first cut set, the cut property for $L_i$ gave a surviving neighbor distinct from $R_i$. This neighbor still survives in $G-I$. Restoring $L_i$ joins it to the isolated $R_i$. The argument on the right is symmetric. Thus $I$ is a cut set.
+\end{proof}
+
+\begin{theorem}\label{weights}
+For a nonempty finite preorder $P$, $G(P)$ satisfies \eqref{P} precisely when its quotient by $i\sim j$ ($i\preceq j$ and $j\preceq i$) is a chain and its successive class sizes $w_1,\ldots,w_h$ satisfy $w_1=w_h=1$ and $\min(w_i,w_{i+1})=1$ for all $i<h$.
+\end{theorem}
+\begin{proof}
+Write $Q$ for the quotient poset, with each class weighted by its size. Let $C$ be an inclusion-maximal antichain of $Q$. Each other class lies strictly below or strictly above a member of $C$, and cannot do both. Delete all left vertices strictly below $C$ and all right vertices strictly above $C$, obtaining $S$. The partners of deleted vertices are isolated. The remaining vertices over each class in $C$ form one complete bipartite component. Each deleted vertex touches its isolated partner and a surviving vertex over a comparable class of $C$, so $S$ is a cut set with $c_G(S)=|S|+|C|$. Condition~\eqref{P} gives $|C|=1$. Every incomparable pair extends to a maximal antichain, hence $Q$ is a chain.
+
+For a chain, if the last class has size at least two, deleting the entire left side is a cut set: every deleted vertex touches at least two isolated vertices in the last right block. There are exactly $|S|$ residual components, contrary to \eqref{P}. The first class has size one by symmetry. If consecutive classes $i,i+1$ both have size at least two, delete the prefix through $i$ on the left and the suffix from $i+1$ on the right. Its complement consists of $|S|$ isolated matching partners. Each removed left vertex sees at least two of them in right block $i$, and each removed right vertex sees at least two in left block $i+1$. This again contradicts \eqref{P}.
+
+Conversely let the stated sizes hold and take any cut set $S$. By the first paragraph of Lemma~\ref{closure}, its deleted indices form a left prefix and right suffix, disjoint and made up of whole classes. If there is no intermediate class, either one whole side was deleted or the two nonempty ranges meet between successive blocks. Deleting the entire left side fails the cut property at its last block, since the last right block is a singleton. The other whole side fails symmetrically. At an internal boundary $i,i+1$, a deleted left vertex of class $i$ can see only right block $i$, and a deleted right vertex of class $i+1$ only left block $i+1$. The cut property would require both sizes to exceed one, which the hypothesis forbids. Thus at least one intermediate class remains. These classes form a single connected bipartite component, and all other surviving vertices are the $|S|$ isolated partners of deleted vertices. This gives \eqref{P}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Lemma~\ref{matching}, Theorem~\ref{weights} and Lemma~\ref{closure}. Conversely, the prescribed block graph is the graph of the indicated preorder. Since $h\ge2$ and both end sizes are one, its only leaves are the first right vertex and the last left vertex. Their neighbors, the first left vertex and last right vertex, are adjacent.
+\end{proof}
+
+\paragraph{Scope.}
+A smallest counterexample to the original question would therefore have exactly two nonadjacent articulation vertices, by the reduction in \cite{first}. BMS Remark~2.7 gives examples with two nonadjacent articulation vertices even when the two bipartition sizes agree.
+
+\paragraph{Contributions.}
+Olivier Roland initiated and directed the research. Codex (OpenAI) contributed to the mathematical co-discovery, proofs and verification.
+
+\begin{thebibliography}{9}
+\bibitem{mo} \texttt{icfsm17}, \emph{Vertex cutsets of a graph}, MathOverflow 260319 (2017). \url{https://mathoverflow.net/questions/260319}.
+\bibitem{bms} D. Bolognini, A. Macchia and F. Strazzanti, \emph{Binomial edge ideals of bipartite graphs}, European J. Combin. 70 (2018), 1--25. \url{https://doi.org/10.1016/j.ejc.2017.11.004}.
+\bibitem{villarreal} R. H. Villarreal, \emph{Unmixed bipartite graphs}, Rev. Colombiana Mat. 41 (2007), 393--395. \url{https://arxiv.org/abs/math/0606479}.
+\bibitem{first} O. Roland and Codex (OpenAI), \emph{Intersections of cut sets in unmixed bipartite graphs} (2026). \url{https://github.com/IntelligentRebel/open-math-agents/tree/c7be14a40c974bbd9749c740e60a8518795afd05/publications/roland-codex/bipartite-cut-set-intersections}.
+\end{thebibliography}
+\end{document}
