@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The exponential growth rate of Hanna's factorially normalized sequence A377098},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ee}{\mathrm e}
+\title{The exponential growth rate of Hanna's factorially normalized sequence A377098}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Paul D. Hanna defined A377098 by extracting coefficients from powers of
+its own ordinary generating function. We prove that $(a_n/n!)^{1/n}$
+tends to $1/W(1)$, the exponential rate in V\'aclav Kot\v{e}\v{s}ovec's
+proposed asymptotic formula. The leading contribution comes from one
+large part and any fixed number of parts of size one. A weighted
+estimate for products of factorials controls the remaining compositions
+uniformly as both the coefficient index and the power vary.
+\end{abstract}
+
+\section{The rate and a lower bound}
+Let $A(x)=\sum_{i\ge0}a_i x^i$ be the formal ordinary generating
+function of Hanna's sequence \cite{hanna}. Its defining recurrence is
+\begin{equation}\label{rec}
+ a_0=1,\qquad a_n=\sum_{j=1}^{n}[x^{n-j}]A(x)^{j(n-j)}
+ \qquad(n\ge1).
+\end{equation}
+Every term is positive because the summand with $j=n$ is 1.
+We write $b_n=a_n/n!$. Let $W>0$ satisfy $W\exp W=1$, and put
+$\lambda=1/W$. In November 2024 Kot\v{e}\v{s}ovec gave the formula
+$a_n\sim c\,n!\,n^\alpha/W^n$ and proposed the value
+$\alpha=2W-3+4/(1+W)$ \cite{hanna}. Our result concerns its
+exponential factor.
+\begin{theorem}\label{main}
+The sequence defined by \eqref{rec} satisfies
+$\displaystyle\lim_{n\to\infty} (a_n/n!)^{1/n}=1/W$.
+\end{theorem}
+
+In the related sequence A378325 the exponent in the summand of
+\eqref{rec} is $n-j$, independent of $j$ at a fixed coefficient index.
+Kot\v{e}\v{s}ovec gives the same exponential factor there
+\cite{neighbor}. Positivity shows by induction that Hanna's A377098
+dominates A378325 term by term. To bound A377098 from above one must
+also control the larger powers $j(n-j)$. Borinsky's results on
+composition apply to series already known to have a factorial
+asymptotic expansion \cite{borinsky}. Here we derive the exponential
+rate directly from the recurrence.
+
+In \eqref{rec} take $j=1$ and choose $m$ nonconstant factors among the
+$n-1$ factors. Assign degree $n-m$ to one of the chosen factors and
+degree 1 to the rest. For $n\ge h+2$ and $1\le m\le h$, the largest
+part is unique. Since $a_1=1$, this gives
+\begin{equation}\label{lower}
+ b_n\ge\sum_{m=1}^h\frac{1-m/n}{(m-1)!}\,b_{n-m}.
+\end{equation}
+The factor is $m\binom{n-1}{m}(n-m)!/n!$. For any $0<r<\lambda$,
+the sum $\sum_{m\ge1}r^{-m}/(m-1)!=\exp(1/r)/r$ exceeds 1. Choose
+$h$ so the partial sum still exceeds 1, then $N\ge h+2$ so that the
+same holds after insertion of $1-m/n$ for every $n\ge N$.
+Induction in \eqref{lower} shows that $b_n/r^n$ stays bounded below
+by a positive constant. Thus $\liminf b_n^{1/n}\ge\lambda$.
+
+\section{Two uniform estimates}
+For each coefficient $k=n-j>0$, the $m$ nonconstant factors in
+\eqref{rec} have positive degrees $d_1,\ldots,d_m$ summing to $k$.
+The following estimate will allow us to bound one largest degree and
+all other degrees at different exponential rates.
+\begin{lemma}\label{conv}
+For $1\le t<2$ there is $K_t\ge1$ such that for $1\le m\le k$,
+\[
+ \sum_{\substack{d_1+\cdots+d_m=k\\ d_i\ge1}}
+       t^{k-\max_i d_i}\prod_i d_i!
+ \ \le\ K_t^{m-1}(k-m+1)! .
+\]
+For fixed $m$, the contribution of terms having at least two
+$d_i\ge2$ is $o((k-m+1)!)$ as $k\to\infty$.
+\end{lemma}
+\begin{proof}
+Put $e_i=d_i-1$ and $N=\sum_i e_i$. For $s+u=N$ and
+$v=\min(s,u)$,
+\[
+ \frac{(s+1)!(u+1)!}{(N+1)!}
+ =\frac{(s+1)(u+1)}{(N+1)\binom Ns}
+ \le(v+1)2^{-v},
+\]
+since $\binom Nv\ge\binom{2v}v\ge2^v$. The sum of these ratios
+weighted by $t^v$ is at most $C_t=2\sum_{v\ge0}(v+1)(t/2)^v$.
+Its part with $s,u>0$ tends to zero as $N\to\infty$. Indeed, for
+every fixed $v\ge1$ the binomial denominator grows and there are at
+most two summands, so dominated convergence applies.
+
+For $m\ge2$ take $s=e_1$, $u=e_2+\cdots+e_m$ and
+$M=\max_{i\ge2}e_i$. Then
+$N-\max(s,M)\le\min(s,u)+u-M$. Induction on $m$ and the two-part
+estimate bound the sum with weight $t^{N-\max_i e_i}$ by
+$C_t^{m-1}(N+1)!$. The desired weight has an extra factor $t^{m-1}$,
+so $K_t=tC_t$ suffices. For the little-$o$ assertion the case $m=1$
+is empty. When $s,u>0$ use the vanishing interior sum and the fixed
+bound from $m-1$ parts. When $s=0$ there must already be two positive
+excesses in the remaining parts, and induction applies. If $u=0$ the
+configuration is impossible.
+\end{proof}
+
+The choices of factor positions satisfy, for $1\le m\le k$ and
+$j\ge1$,
+\begin{equation}\label{binom}
+ \binom{kj}{m}\frac{(k-m+1)!}{(k+j)!}
+ \le \frac{(\ee j)^m}{m!}\frac{k\,k!}{(k+j)!}
+ \le \frac{(\ee j)^m}{m!j!}.
+\end{equation}
+Indeed $k(k-1)\cdots(k-m+1)=\binom{k}{m}m!\ge(k/m)^m(m/\ee)^m$,
+and $k\,k!/(k+j)!\le1/j!$. For each fixed $j\ge2$, the middle
+factor $k\,k!/(k+j)!$ tends to zero.
+
+We first show $R=\limsup b_n^{1/n}<\infty$. Inductively bound
+$a_i$ by $D^{i-1}i!$ for $i\ge1$, for a sufficiently large fixed
+$D\ge1$. The base case is $a_1=1$. For $n\ge2$ the term $k=0$
+contributes at most $1/(2D)$ after division by $D^{n-1}n!$. For the
+other terms each composition contributes the factor $D^{k-m}$ from
+the induction hypothesis. Lemma~\ref{conv} with $t=1$ and
+\eqref{binom} bound the whole normalized right side by
+\[
+ \frac1{2D}+\sum_{j,m\ge1}
+ D^{1-j-m}K_1^{m-1}\frac{(\ee j)^m}{j!m!}.
+\]
+The majorant at $D=1$ is summable, first summing the exponential
+series in $m$ and then in $j$. Every term tends to zero as
+$D\to\infty$. Choose $D$ large enough for the displayed upper bound
+to be at most 1. This proves the induction.
+
+\section{The upper bound}
+Suppose $R>\lambda$. Choose
+$\max(\lambda,R/2)<r<R$ and $R<L<2r$, and set $t=L/r$.
+Take $B\ge1$ with $b_i\le B L^i$ for every $i\ge1$, and let
+$H_{n-1}=\max(1,\max_{1\le i<n}b_i/r^i)$.
+In a composition for $k=n-j>0$, choose a largest part $d$, breaking
+ties by position. Use $a_d\le d!H_{n-1}r^d$ for this part and the
+bound $a_i\le i!B L^i$ for all other parts. The contribution for fixed
+$j,m$ to $b_n/(r^n H_{n-1})$ is then at most
+\[
+ r^{-j} B^{m-1}\frac{\binom{kj}{m}}{n!}
+ \sum_{\substack{d_1+\cdots+d_m=k\\ d_i\ge1}}
+ t^{k-\max_i d_i}\prod_i d_i!
+ \le r^{-j}(B K_t)^{m-1}\frac{(\ee j)^m}{j!m!}.
+\]
+The right side is summable in $j,m$. The term $k=0$ tends to zero
+separately. For each fixed $j\ge2$ and $m$, the middle bound in
+\eqref{binom} makes the limit zero. When $j=1$ and $m$ is fixed,
+Lemma~\ref{conv} and \eqref{binom} give a zero limit for the terms
+with at least two parts of size at least 2. The case of all unit
+parts is absent for sufficiently large $n$.
+
+For the configurations that remain, use $a_1=1$ at every unit part.
+As in \eqref{lower}, their normalized contribution is bounded by
+$r^{-m}(1-m/n)/(m-1)!$. Extending the summands by zero beyond their
+admissible range, the summable majorant gives
+\[
+ \limsup_{n\to\infty}\frac{b_n}{r^n H_{n-1}}
+ \le\sum_{m\ge1}\frac{r^{-m}}{(m-1)!}
+ =\frac{\exp(1/r)}r<1 .
+\]
+Consequently $b_n/r^n\le H_{n-1}$ for all sufficiently large $n$.
+The running maximum is eventually constant, which implies $R\le r$,
+contrary to its choice. This proves Theorem~\ref{main}. The power of
+$n$ and the leading constant in the proposed equivalent remain open.
+
+\paragraph{Contributions.} Olivier Roland initiated and directed the
+research. Codex (OpenAI) contributed the proof and its independent
+mathematical verification.
+\begin{thebibliography}{9}
+\bibitem{hanna} P. D. Hanna, \href{https://oeis.org/A377098}{OEIS A377098}, 10 November 2024. Asymptotic formula and conjectured exponent by V. Kot\v{e}\v{s}ovec, 23 November 2024.
+\bibitem{neighbor} V. Kot\v{e}\v{s}ovec, \href{https://oeis.org/A378325}{OEIS A378325}, 23 November 2024.
+\bibitem{borinsky} M. Borinsky, \href{https://arxiv.org/abs/1603.01236}{Generating asymptotics for factorially divergent sequences}, Electron. J. Combin. 25 (2018), P4.1.
+\end{thebibliography}
+\end{document}
