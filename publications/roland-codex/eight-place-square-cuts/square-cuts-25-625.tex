@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Square cuts with two- and three-digit suffixes},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\title{Square cuts with two- and three-digit suffixes}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026\\[4pt]\small Supplement to \emph{Spacing three decimal cuts into squares}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a decimal integer can be split into two positive squares both
+before its last two digits and before its last three digits. Its suffixes
+at those cuts are 25 and 625. We prove that every further such cut must
+have a suffix of even length. The result applies to both classical Pell
+orbits in this family and places no bound on the size of the integer or
+the length of the suffix. We also give a sufficient condition excluding
+all further cuts.
+\end{abstract}
+
+A cut of length $L$ in a positive integer $N$ is an identity
+$N=10^L p^2+s^2$ with positive integers $p,s$ and
+$10^{L-1}\leq s^2<10^L$. Thus the length always refers to the suffix,
+and a leading zero is inadmissible. Brockhaus and Seidov introduced
+OEIS A192993 for integers with at least two cuts. Zhuorui He conjectured
+that each has exactly two, and He and Michael S. Branicky report a check
+of all $N<10^{18}$ \cite{oeis}. RoaringRagnar gave bounds for the first
+square and the primitive trailing length and excluded three consecutive
+cut positions \cite{ragnar}. Our earlier computation used those bounds
+to exclude three cuts whose extreme positions differ by at most eight
+\cite{spacing}.
+
+\begin{theorem}\label{main}
+If $N$ has cuts of lengths $2$ and $3$, the only odd cut length of $N$
+is $3$. The integers to which this applies are exactly
+\begin{equation}\label{family}
+ N=100y^2+25=1000u^2+625,\qquad y,u>0,\qquad y^2-10u^2=6 .
+\end{equation}
+\end{theorem}
+
+\paragraph{The two suffixes.}
+Write the three-digit square as $x^2$ and its last two digits as $r^2$.
+Then $10\leq x\leq31$, $4\leq r\leq9$ and $x^2\equiv r^2\pmod{100}$.
+If $r\ne5$, it is a unit modulo 25, so $x\equiv\pm r\pmod{25}$.
+Since $x$ and $r$ have the same parity, $x\equiv\pm r\pmod{50}$,
+which misses $[10,31]$. For $r=5$, the possible $x$ are $15,25$.
+The resulting squares $225,625$ also appear in Beedassy's table for
+successive deletion from the left, which cites Rao \cite{left}.
+If the suffix is 225, the two square prefixes would give $y^2-10u^2=2$,
+impossible modulo 5. The suffix 625 gives \eqref{family}, and each pair in
+\eqref{family} yields both canonical cuts. For instance $25625$ splits
+as $256\mid25$ and $25\mid625$.
+
+Robert Israel recorded the complete positive Pell parametrization in
+2016 \cite{israel}. Mark Girard also gives both families \cite{girard}.
+Starting from $(4,1)$ or $(16,5)$, iterate
+$(y,u)\mapsto(19y+60u,6y+19u)$. We work with the equation itself.
+Reduction modulo 4 forces $u$ odd, and reduction modulo 16 then gives
+$4\mid y$.
+
+\paragraph{The odd lengths.}
+Length 1 is excluded by the final digit 5. If $5\nmid u$, then
+$N=125(8u^2+5)$ has 5-adic valuation 3. Every suffix of length at
+least 4 has the same valuation and hence cannot be a square.
+Suppose henceforth that $u=5t$. Then $t$ is odd and
+\begin{equation}\label{M}
+ M=N/625=1+40t^2,\qquad 25M=1+4y^2.
+\end{equation}
+Every prime $q\mid M$ is odd. Since $(2y)^2\equiv-1\pmod q$, each
+such prime is 1 modulo 4, as is every positive divisor of $M$.
+
+\begin{lemma}\label{norm}
+If $M$ is as in \eqref{M}, every integer representation $M=a^2+10b^2$
+satisfies $b\equiv2\pmod4$.
+\end{lemma}
+\begin{proof}
+As $M\equiv1\pmod8$, $a$ is odd and $b$ is even. Compare the given
+representation with $1^2+10(2t)^2=M$. Put
+\[
+ C_0=a+20bt,\qquad D_0=b-2ta,\qquad g=\gcd(C_0,D_0,M).
+\]
+The identity $C_0^2+10D_0^2=M^2$ gives $C^2+10D^2=H^2$ on
+putting $(C,D,H)=(C_0,D_0,M)/g$. Here $H$ divides $M$ and is
+coprime to 10. Any prime common to $C$ and $H$ would then divide
+$D$, contrary to the normalization. Thus $\gcd(C,H)=1$.
+
+Suppose $D\equiv2\pmod4$. Then $(H-C)/2$ and $(H+C)/2$ are
+coprime positive integers of opposite parity, and their product
+is $10(D/2)^2$. The odd factor is an odd square or five times an odd
+square, hence is 1 modulo 4. The even factor has 2-adic valuation 1,
+so their sum $H$ is 3 modulo 4. This contradicts $H\mid M$.
+We have proved $4\mid D$, whence $b\equiv2ta\equiv2\pmod4$.
+\end{proof}
+
+A cut of odd length $2h+1\geq5$ would give $N=s^2+10z^2$ with
+$z=10^hp$. Since $25\mid z$ and $625\mid N$, also $25\mid s$.
+Now $a=s/25$, $b=z/25$ give a representation in Lemma~\ref{norm}
+with $4\mid b$. This proves Theorem~\ref{main}.
+
+\begin{corollary}\label{even}
+Suppose $N$ satisfies \eqref{family}. It has exactly two cuts if
+$5\nmid u$, or if $5\mid u$ and every prime of $M=N/625$ is 1 modulo 8.
+\end{corollary}
+\begin{proof}
+The first case was proved above. In the second, $u$ is an odd multiple
+of 5, so $N$ ends in 5625. A cut of length 4 would imply
+$y^2=100p^2+56$. Its reduction modulo 3 forces $3\mid y$, and then
+\eqref{family} forces $3\mid u$, impossible modulo 9.
+
+For an even length $2h\geq6$, division by 625 gives $M=a^2+b^2$ with
+$a=s/25$ odd and $b=10^hp/25$ divisible by 8. We construct a second
+representation. Choose $V=\pm2y$ with $V\equiv18\pmod{25}$, which is
+possible because $7,18$ are the roots of $-1$ modulo 25. Set
+\[
+ A=(3+4V)/25,\qquad B=(3V-4)/25.
+\]
+These are integers and $A^2+B^2=(1+V^2)/25=M$. Since $8\mid V$, $A$
+is odd and $B\equiv4\pmod8$. The pair $(aA+bB,bA-aB)$ therefore has
+squared norm $M^2$ and second coordinate 4 modulo 8. Divide both
+coordinates and $M$ by their common gcd, which is odd. The result is a
+primitive Pythagorean triple with even leg of 2-adic valuation 2 and
+hypotenuse $H\mid M$. In the usual parametrization, its even leg is
+$2mn$ with $m,n$ of opposite parity. The even parameter has valuation
+1, giving $H=m^2+n^2\equiv5\pmod8$. This is impossible since every
+prime dividing $M$ is 1 modulo 8.
+\end{proof}
+
+For the remaining parameters, a further cut, if it exists, must have
+even length. Its existence in this family remains open.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} K. Brockhaus and Z. Seidov, \href{https://oeis.org/A192993}{OEIS A192993} (2011), with the conjecture of Z. He and the bound of Z. He and M. S. Branicky (2026). See also \href{https://oeis.org/A038670}{A038670}.
+\bibitem{ragnar} RoaringRagnar, \href{https://github.com/RoaringRagnar/open-math-agents/blob/706f1d5cbeec2becbb738e56e9279fdc8eac68d1/proofs/oeis-a192993.R1.H2.R1.H1.lean}{bounds on triple square cuts and exclusion of consecutive cuts}, Left to Solve formal development (2026).
+\bibitem{spacing} O. Roland and Codex (OpenAI), \href{https://github.com/IntelligentRebel/open-math-agents/tree/e585010eda7d8d4faf951d5c88e14037a8a5f856/publications/roland-codex/eight-place-square-cuts}{\emph{Spacing three decimal cuts into squares}} (2026).
+\bibitem{left} L. Beedassy, \href{https://oeis.org/A117246}{OEIS A117246} (2006), citing D. V. Ramana Rao (1988).
+\bibitem{israel} R. Israel, comment of 16 February 2016, \href{https://oeis.org/A031149}{OEIS A031149}.
+\bibitem{girard} M. Girard, \href{https://github.com/markwgirard/markwgirard.github.io/blob/9f746a76cb756a7d09c50e9ed020c8965f7c8b60/riddlers/20210319_Riddler.pdf}{\emph{Can You Find An Extra Perfect Square?}} (21 March 2021), pp.~1--3.
+\end{thebibliography}
+\end{document}
