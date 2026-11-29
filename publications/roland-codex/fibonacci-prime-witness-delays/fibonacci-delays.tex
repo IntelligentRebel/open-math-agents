@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\lcm}{lcm}
+\hypersetup{pdftitle={Long initial blocks of composite Fibonacci differences},pdfauthor={Olivier Roland and Codex}}
+\title{Long initial blocks of composite Fibonacci differences}
+\author{Olivier Roland \and Codex (AI system by OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A question of user967210 asks whether each integer $m>4$ coprime to $6$ admits a positive $j$ for which $F_{m+j}-F_j$ is prime. For every $N\ge7$ we give an arithmetic progression of admissible offsets on which all the differences with $1\le j\le N$ are composite. It contains an explicit $m_N$ with $\log m_N=\vartheta(N)+O(1)\sim N$. The construction uses a period modulo each Fibonacci number of odd prime index, a Lucas factorization, and one auxiliary congruence modulo $293$. The existence of a prime for each offset remains open.
+\end{abstract}
+
+Put $F_0=0$, $F_1=1$, $F_{n+2}=F_{n+1}+F_n$, and write
+\[
+ D(m,j)=F_{m+j}-F_j .
+\]
+Call $m$ admissible if $m>4$ and $\gcd(m,6)=1$. In 2023, user967210 asked whether every admissible $m$ has a prime difference $D(m,j)$ for some $j\ge1$ \cite{mse,mo}. The question records calculations by Peter that include a first successful $j=6629$ for $m=2011$. We consider how far one must search as the offset varies.
+
+\begin{theorem}\label{main}
+For $N\ge7$, put
+\[
+ R_N=8\prod_{\substack{3\le p\le N\\p\ {\rm prime}}}p,
+ \qquad \vartheta(N)=\sum_{p\le N}\log p .
+\]
+There is a residue class modulo $7R_N$ in which every positive $m$ is admissible and all $D(m,j)$ with $1\le j\le N$ are composite. Its least positive member $m_N$ satisfies
+\[
+ R_N<m_N\le 6R_N+1,\qquad \log m_N=\vartheta(N)+O(1)=(1+o(1))N .
+\]
+\end{theorem}
+
+In particular, let $w(m)$ be the least positive prime-producing index and assign $w(m)=\infty$ if all differences are composite. Then
+\[
+ \limsup_{\substack{m\to\infty\\m\ {\rm admissible}}}
+       \frac{w(m)}{\log m}\ge1 .
+\]
+Moreover, for every fixed $\epsilon\in(0,1)$ and all sufficiently large $X$ there exists an admissible $m\le X$ with $w(m)>(1-\epsilon)\log X$. Indeed, take $N=\lceil(1-\epsilon)\log X\rceil$ in the theorem. These conclusions are unconditional with the stated convention for $w$.
+
+For fixed $m$, the sequence $j\mapsto D(m,j)$ itself follows the Fibonacci recurrence. Graham and Nicol constructed everywhere-composite sequences with freely chosen coprime starting values \cite{graham,nicol}. Here the starting pair is constrained to $(F_m,F_{m+1}-1)$. The MathOverflow discussion also points to a theorem of Drmota, M\"ullner and Spiegelhofer giving a prime with a prescribed sufficiently large number of Zeckendorf summands \cite{dms}. The offset question prescribes the positions of these summands up to translation.
+
+\begin{lemma}\label{period}
+For each $d\ge3$ the Fibonacci sequence modulo $F_d$ has period dividing $4d$, and $F_d\mid F_t$ whenever $d\mid t$.
+\end{lemma}
+\begin{proof}
+For $Q=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$ one has
+\[
+ Q^d=\begin{pmatrix}F_{d+1}&F_d\\F_d&F_{d-1}\end{pmatrix}
+ \equiv F_{d-1}I\pmod{F_d}.
+\]
+Taking determinants yields $F_{d-1}^2\equiv(-1)^d\pmod{F_d}$, so $Q^{4d}\equiv I$. Every positive integral power of $Q^d$ is scalar modulo $F_d$, and its upper-right entry gives the divisibility assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Impose the congruences
+\begin{equation}\label{crt}
+ m\equiv1\pmod{R_N},\qquad m\equiv169\pmod{588}.
+\end{equation}
+Since $588=4\cdot3\cdot7^2$, the two moduli have greatest common divisor $84$. The residues differ by $168$. Thus \eqref{crt} defines one class modulo $7R_N$. More explicitly, $m_N=1+cR_N$, where $1\le c\le6$ is determined by
+\[
+ c(R_N/84)\equiv2\pmod7 .
+\]
+The coefficient of $c$ is coprime to $7$, so this is the smallest positive representative. All positive representatives are at least $841$, are odd, and are $1$ modulo $3$.
+
+For $4\le j\le N$, the integer $j-1\ge3$ has an odd prime divisor $d$, or $4\mid j-1$. In the first case $4d\mid R_N$. Lemma~\ref{period} gives
+\[
+ D(m,j)\equiv F_{j+1}-F_j=F_{j-1}\equiv0\pmod{F_d}.
+\]
+The divisor $F_d\ge2$ is proper, since $D(m,j)>F_{j+1}-F_j=F_{j-1}\ge F_d$. In the second case we can use $F_4=3$. The pair $(F_8,F_9)=(21,34)$ returns to $(0,1)$ modulo $3$, and $8\mid R_N$. Hence the same congruence holds with $d=4$ and again gives a proper divisor.
+
+It remains to cover the first three positions. At $j=1$, the number $F_{m+1}$ is odd because $m+1\equiv2\pmod3$ and the Fibonacci sequence modulo $2$ repeats $0,1,1$. Thus $D(m,1)=F_{m+1}-1$ is even and exceeds $2$.
+
+At $j=2$, put $r=(m+1)/2$. From $m\equiv1\pmod8$, $r$ is odd. With $L_r=F_{r-1}+F_{r+1}$ we have
+\[
+ F_{2r+1}=F_{r+1}^2+F_r^2,\qquad
+ F_{r+1}F_{r-1}-F_r^2=(-1)^r,
+\]
+by the matrix addition formula and its determinant. Consequently
+$D(m,2)=F_{2r+1}-1=F_{r+1}L_r$, a product of two integers larger than $1$.
+
+At $j=3$, reduction modulo $293$ gives the finite certificate
+\[
+ (F_{172},F_{173})\equiv(2,252),\qquad
+ (F_{588},F_{589})\equiv(0,1)\pmod{293}.
+\]
+For instance, these pairs follow by iterating $(a,b)\mapsto (b,a+b)$ from $(0,1)$ and reducing after every step. The exact period $588$ for the prime $293$ was already recorded in OEIS A071774 and A060305 \cite{oeis}. We use its compatibility with the residue $169$ in \eqref{crt}. The second pair alone ensures period dividing $588$. Since $m+3\equiv172\pmod{588}$, the integer $D(m,3)=F_{m+3}-2>293$ is divisible by $293$. This completes all the compositeness certificates.
+
+Finally $R_N=4\exp(\vartheta(N))$. The bounds for $m_N$ now yield $\log m_N=\vartheta(N)+O(1)$, and the prime number theorem gives $\vartheta(N)\sim N$.
+\end{proof}
+
+\paragraph{Contributions.} Olivier Roland initiated and directed the research. Codex, an AI system by OpenAI, contributed as co-discoverer and developed and checked the proof.
+
+\begin{thebibliography}{9}
+\bibitem{mse} user967210, \emph{Conjecture about difference of Fibonacci numbers and primes}, Mathematics Stack Exchange, 2023. \url{https://math.stackexchange.com/q/4632595}.
+\bibitem{mo} user967210, \emph{Conjecture about primes and Fibonacci numbers}, MathOverflow, 2023. \url{https://mathoverflow.net/q/441001}.
+\bibitem{graham} R. L. Graham, \emph{A Fibonacci-like sequence of composite numbers}, Math. Mag. \textbf{37} (1964), 322--324. \href{https://doi.org/10.1080/0025570X.1964.11975551}{doi:10.1080/0025570X.1964.11975551}.
+\bibitem{nicol} J. W. Nicol, \emph{A Fibonacci-like sequence of composite numbers}, Electron. J. Combin. \textbf{6} (1999), R44. \href{https://doi.org/10.37236/1476}{doi:10.37236/1476}.
+\bibitem{dms} M. Drmota, C. M\"ullner and L. Spiegelhofer, \emph{Primes as sums of Fibonacci numbers}, \href{https://arxiv.org/abs/2109.04068}{arXiv:2109.04068}.
+\bibitem{oeis} The On-Line Encyclopedia of Integer Sequences, entries \href{https://oeis.org/A071774}{A071774} and \href{https://oeis.org/A060305}{A060305}, on Fibonacci periods modulo primes.
+\end{thebibliography}
+\end{document}
