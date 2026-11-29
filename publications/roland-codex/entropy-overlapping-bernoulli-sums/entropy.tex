@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Entropy concavity for two families of overlapping Bernoulli sums},pdfauthor={Olivier Roland and Codex (AI system by OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Ber}{\operatorname{Bernoulli}}
+\title{Entropy concavity for two families of\\ overlapping Bernoulli sums}
+\author{Olivier Roland \and Codex (AI system by OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $K\sim\Bin(n,p)$ and $B\sim\Ber(p)$ be independent with the same parameter $p$. We prove strict concavity of the Shannon entropy of $K+wB$ when $5\le w\le n$ is an integer and $(w-1)^2\ge4(n-1)\log n$. As many as $n-O(\sqrt{n\log n})$ outcomes can each receive mass from both shifted binomial laws. An affinity estimate controls the total curvature cost of merging those outcomes. We also prove strict concavity for any positive weighted sum of independent Bernoulli variables with a common parameter when exactly one pair of different count vectors for the equal-weight blocks produces the same sum.
+\end{abstract}
+
+\section{The common-parameter question}
+Let $H(X)=-\sum_x\Pr(X=x)\log\Pr(X=x)$, with natural logarithms and $0\log 0=0$.
+Neunh\"auserer \cite{N} constructs a law on $a_i$ consecutive positions by mixing left and right copies of the preceding law. With $a_1=2$ and strictly increasing positive integers $a_i$, its entropy at step $m$ is that of $\sum_{i=1}^m w_iB_i$, where $w_1=1$ and $w_i=a_i-a_{i-1}$ for $i>1$. In the original recursion each right shift has probability $1-p$, so the bits have law $\Ber(1-p)$. Relabeling the common parameter as $p$ preserves concavity. Conversely, any finite list of positive integer weights beginning with 1 arises this way and the increasing sequence may be continued by increments of 1. The conjecture asks for concavity on $[0,1]$ for every such sequence and every $m$.
+
+Amir \cite{A} formulated the positive-real-weight problem and proved it through three terms, including $(1,1,2)$ for a common parameter. The counterexample of MathOverflow user \emph{ssss nnnn}, recorded in the same answer, varies the parameters in different directions. Tang and Ding \cite{TD} obtain a sharp four-term curvature bound by analyzing merged masses. Shmalo \cite{S} proves strict concavity through six terms and, in arbitrary order, when the weighted sum determines all the counts within the equal-weight blocks. Binomial entropy concavity is a special case of the Shepp--Olkin theorem \cite{HJ}. Our two theorems concern collisions between different block counts. The conjecture for unrestricted weights remains open.
+
+A public manuscript in the \emph{mxym/math} project \cite{M} analyzes the curvature lost by merging pairs of Bernoulli words. It proves strict concavity when every outcome has at most two word preimages and the extreme words have singleton fibers. This covers Theorem~\ref{one} when all weights are distinct. With repeated weights, one block count alone can represent many words. The example of $R$ weights $1$ plus a weight $R$ had already appeared in the TrureTuring discussion \cite{T} as an obstruction to a proposed estimate on individual fibers. The proofs below treat overlap after equal-weight variables have been grouped into binomial blocks.
+
+\section{The curvature cost of a merger}
+Write $q=1-p$ and first take $0<p<1$. Merging two positive masses $a$ and $b$ decreases their entropy contribution by $L=(a+b)\log(a+b)-a\log a-b\log b$.
+\begin{lemma}\label{lem}
+Suppose $a=c p^i q^{m-i}$ and $b=e p^j q^{m-j}$, with $c,e>0$ and $0\le i,j\le m$. Then
+\begin{equation}\label{budget}
+-pq L''\le \frac{\sqrt{ab}}{pq}
+\left[(i+j)q^2+(2m-i-j)p^2+\frac{(i-j)^2}{2}\right].
+\end{equation}
+\end{lemma}
+\begin{proof}
+Direct differentiation gives
+\[
+L''=a''\log(1+b/a)+b''\log(1+a/b)
+-\frac{ab}{a+b}\big((\log(a/b))'\big)^2.
+\]
+Here $a''\ge-a(i/p^2+(m-i)/q^2)$ by differentiating $\log a$, and likewise for $b$.
+Use $\log(1+x)\le\sqrt x$ for $x>0$ (differentiate and use $1+x\ge2\sqrt x$), $ab/(a+b)\le\sqrt{ab}/2$, and $(\log(a/b))'=(i-j)/(pq)$.
+\end{proof}
+
+We use Shmalo's estimate \cite{S} for the curvature of $H_s(p)=H(\Bin(s,p))$,
+\begin{equation}\label{bin}
+-pq H_s''(p)\ \ge\ s(p^s+q^s)\ \ge\ s2^{1-s},\qquad s\ge1 .
+\end{equation}
+For completeness, put $h(p)=-p\log p-q\log q$ and $g(k)=\log(k!)+\log((s-k)!)$. Then $H_s=s h-\log(s!)+\mathbb E g(K)$, $K\sim\Bin(s,p)$. For $s\ge2$, two differentiations of the binomial masses give $(\mathbb E g(K))''=s(s-1)\mathbb E[\Delta^2g(Z)]$ for $Z\sim\Bin(s-2,p)$, with $\Delta g(k)=g(k+1)-g(k)$. The second difference is bounded by $1/(Z+1)+1/(s-Z-1)$ using $\log(1+x)\le x$. Integrating the generating function yields $\mathbb E[1/(Z+1)]=(1-q^{s-1})/((s-1)p)$, with the reflected formula for the second term. Substitution gives the first inequality of \eqref{bin}. For $s=1$ it is equality. The second inequality follows by convexity.
+
+\section{A binomial block and a shifted copy}
+\begin{theorem}\label{many}
+Let $K\sim\Bin(n,p)$ and $B\sim\Ber(p)$ be independent. If $w$ is an integer, $5\le w\le n$, and
+\begin{equation}\label{width}
+(w-1)^2\ge4(n-1)\log n ,
+\end{equation}
+then $p\mapsto H(K+wB)$ is strictly concave on $[0,1]$. In fact
+$-pq\, H(K+wB)''\ge 1/50$ on $(0,1)$, where the derivatives are with respect to $p$.
+\end{theorem}
+\begin{proof}
+Write $P_N(k)=\Pr(\Bin(N,p)=k)$, extended by zero outside $[0,N]$, and set $A_N(d)=\sum_k\sqrt{P_N(k)P_N(k+d)}$. At each output $k+w$, $0\le k\le n-w$, two masses $a=qP_n(k+w)$ and $b=pP_n(k)$ merge. Their exponents of $p$ differ by $w-1$. All other outputs have one preimage. Starting from $H_n+h$, sum \eqref{budget} with $m=n+1$. Since $(i+j)q^2+(2m-i-j)p^2\le2m$, the curvature cost of all mergers satisfies
+\begin{equation}\label{total}
+ -pq\sum_k L_k''\le\big[2(n+1)+(w-1)^2/2\big]\frac{A_n(w)}{\sqrt{pq}} .
+\end{equation}
+The identities $P_n(k)=nqP_{n-1}(k)/(n-k)$ and $P_n(k+w)=npP_{n-1}(k+w-1)/(k+w)$ give
+\[
+ A_n(w)\le(n/w)\sqrt{pq}\,A_{n-1}(w-1),
+\]
+since $n-k\ge w$ and $k+w\ge w$ in the sum. This step gives a uniform estimate as $pq$ approaches zero.
+
+For $d,t\ge0$, apply Cauchy--Schwarz to the square roots of $P_N(k)e^{-tk}$ and $P_N(k+d)e^{t(k+d)}$. The two generating functions give
+\begin{align*}
+ A_N(d)&\le e^{-td/2}[(q+pe^t)(q+pe^{-t})]^{N/2}\\
+ &\le e^{-td/2}\cosh(t/2)^N
+ \le \exp(-td/2+Nt^2/8).
+\end{align*}
+Indeed, $1+2pq(\cosh t-1)\le(1+\cosh t)/2$, and integrating $\tanh x\le x$ gives $\log\cosh x\le x^2/2$ for $x\ge0$. Choose $t=2d/N$ for $N>0$. With $d=w-1$, $N=n-1$, hypothesis \eqref{width} gives $A_{n-1}(w-1)\le n^{-2}$. Consequently the right side of \eqref{total} is at most
+\[
+ \frac{2(n+1)+(w-1)^2/2}{nw}
+ \le\frac{2(1+1/n)}w+\frac{w}{2n}
+ \le\frac{12}{25}+\frac12=\frac{49}{50}.
+\]
+Since $-pq h''=1$ and $H_n$ is concave, the claimed bound follows. Continuity again covers the endpoints.
+\end{proof}
+For $n=100$, $w=44$, condition \eqref{width} holds and there are $57$ merged outputs. Choosing the least integer $w\ge1+2\sqrt{(n-1)\log n}$ allows $n-O(\sqrt{n\log n})$ merged outputs as $n$ grows. For $w>n$ the two shifted supports are disjoint. The argument above leaves open, for example, the family of fixed shifts $w>1$ as $n$ grows.
+
+\section{One pair of coincident block counts}
+Let $\theta_1,\ldots,\theta_\ell$ be the distinct positive weights, with multiplicities $r_1,\ldots,r_\ell$. The corresponding independent counts $K_j$ have laws $\Bin(r_j,p)$, and their joint support is the box $D=\prod_j\{0,\ldots,r_j\}$.
+\begin{theorem}\label{one}
+If exactly one unordered pair of distinct $x,y\in D$ satisfies $\sum_j\theta_jx_j=\sum_j\theta_jy_j$, then $p\mapsto H(\sum_j\theta_j K_j)$ is strictly concave on $[0,1]$.
+\end{theorem}
+\begin{proof}
+Fix the oriented difference $d=x-y$. The number of placements in $D$ of this difference is $\prod_j(r_j+1-|d_j|)$. Every placement gives a different unordered pair because $d\ne0$ and its orientation is fixed. Thus $|d_j|=r_j$ for every $j$. The two count vectors are complementary corners of the box. Their respective numbers of successes $A\le B$ satisfy $A+B=m:=\sum_jr_j$ and $A\ge1$ by positivity of the weights.
+
+The corner masses are $a=p^Aq^B$ and $b=p^Bq^A$. Their merger subtracts a single $L$ from $\sum_j H_{r_j}$. From \eqref{budget}, $pq\le1/4$ and $p^2+q^2\le1$ we get
+\[
+-pq L''\le 2^{2-m}\big[m+(B-A)^2/2\big].
+\]
+The corner with $A$ successes contains at least one entire successful block of size at most $A$. By \eqref{bin} and monotonicity of $s2^{1-s}$ over positive integers, this block alone supplies curvature at least $A2^{1-A}$ after normalization by $-pq$. For $m\ge7$ it suffices to check
+\[
+ A2^{B-1}>A+B+(B-A)^2/2 .
+\]
+Dividing the right side by $A$ bounds it by $f(B)=B+1+(B-1)^2/2$. For $B\ge5$, $2^{B-1}>f(B)$ by induction from $16>14$ and $2f(B)-f(B+1)=((B-1)^2+1)/2>0$. If $B\le4$ and $m\ge7$, the pairs $(3,4)$ and $(4,4)$ satisfy the inequality directly.
+
+For $3\le m\le6$, use one block from each corner's successes. The normalized curvature available is at least $A2^{1-A}+B2^{1-B}$. Subtracting the merger bound and minimizing over $1\le A\le\lfloor m/2\rfloor$ gives respectively $1/4,1/4,5/16,7/16$. For $m\le2$ no pair can collide after equal weights are grouped. We have proved strict negativity of the entropy second derivative on $(0,1)$. Continuity at both endpoints yields strict concavity on $[0,1]$.
+\end{proof}
+
+For example, take $u$ copies of weight $v$ and $v$ copies of weight $u$, with distinct coprime positive integers $u,v$. Every nonzero difference giving the same sum is $\pm(u,-v)$, so exactly one pair collides. The subfamily $u=1$ gives integer weights admissible in the original recursion at arbitrarily large orders.
+
+\paragraph{Contributions.}
+Olivier Roland initiated and directed the research. Codex, an AI system by OpenAI, contributed as co-discoverer and developed the proofs and their computational checks.
+
+\begin{thebibliography}{9}
+\bibitem{N} J. Neunh\"auserer, \emph{Recursive overlap Bernoulli distributions and an entropy concavity conjecture}, 2026. \href{https://arxiv.org/abs/2609.05546}{arXiv:2609.05546}, Conjecture 3.1.
+\bibitem{A} Amir, Answer to \emph{A recursive overlap construction of finite Bernoulli-sum laws and an entropy-concavity conjecture}, MathOverflow, September 2026. \href{https://mathoverflow.net/a/515134}{Answer 515134 and discussion}.
+\bibitem{S} Y. Shmalo, \emph{Entropy concavity for four, five and six positively weighted Bernoulli summands}, 25 November 2026. \href{https://github.com/yspennstate/bernoulli-sum-entropy-concavity/tree/63d980b0ce368a154a95a805acd903b49aba0e3e}{Manuscript and certificates}.
+\bibitem{TD} Z. Tang and M. Ding, \emph{Strict entropy concavity for weighted sums of four Bernoulli variables}, 26 November 2026. \href{https://github.com/Tang1206cc/bernoulli4-entropy-concavity/tree/5e7f3d2318eb63470d9e1ef76febdfb7930ae332}{Manuscript and verification}.
+\bibitem{HJ} E. Hillion and O. Johnson, A proof of the Shepp--Olkin entropy concavity conjecture, \emph{Bernoulli} \textbf{23} (2017), 3638--3649. \href{https://doi.org/10.3150/16-BEJ860}{doi:10.3150/16-BEJ860}.
+\bibitem{M} \emph{Shannon entropy of Bernoulli bits under at most two-to-one observations}, mxym/math project, 19 November 2026. \href{https://github.com/mxym/math/blob/95ae8d98b2637bb8434f97290b2bd864839d2fe9/research/recursive-overlap-binary-fibers/PROOF.md}{Manuscript}.
+\bibitem{T} TrureTuring project, \emph{Settle Neunh\"auserer recursive-overlap Shannon entropy Conjecture 3.1}, October 2026. \href{https://github.com/the-omega-institute/trureturing/issues/12541}{Discussion of the repeated-unit example}.
+\end{thebibliography}
+\end{document}
+
