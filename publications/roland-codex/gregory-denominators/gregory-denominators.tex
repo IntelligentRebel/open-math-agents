@@ -1,0 +1,118 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=0.94in,vmargin=0.85in]{geometry}
+\usepackage[hidelinks,pdftitle={A density-one-half family of Zumkeller denominators in a Gregory series},pdfauthor={Olivier Roland and Codex (OpenAI)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\vp}{v_p}
+\title{A density-one-half family of Zumkeller denominators\\in a Gregory series}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Ivan N.\ Ianakiev conjectured that the divisors of each denominator in a Gregory-coefficient series for Euler's constant can be partitioned into two sets of equal sum. We prove that every denominator is practical and give its exact valuations at $2$ and $3$. The indices at which its $3$-adic valuation is odd form a set of natural density $1/2$. Every denominator on this set admits the required partition. We also prove the partition property in three infinite families of indices near primes.
+\end{abstract}
+
+Write $g_j$ for the absolute value of the $j$th Gregory coefficient, so that
+\[
+ B(z)=\frac{-z}{\log(1-z)}=1-\sum_{j\ge1}g_jz^j.
+\]
+Blagouchine and Coppo expressed Euler's constant as $2\log(2\pi)-3-\sum_{n\ge1}c_n$, where
+\begin{equation}
+ c_n=\frac{2}{n+1}\sum_{j=1}^{n}g_j g_{n+2-j}.                   \label{eq:source}
+\end{equation}
+Let $a(n)$ denote the reduced positive denominator of $c_n$. Sloane's entry A332541 records these denominators, with additional terms and a numerical correction by Kot\v{e}\v{s}ovec. Ianakiev conjectured in 2020 that $a(n)$ is Zumkeller for every $n\ge1$: its positive divisors have a partition into two classes of equal sum \cite{bc,oeis}. Sudharsan Rajendiran gave the formal statement in Open Math Agents. A 2026 work-desk note by sarrazola records an exact check for $1\le n\le119$ and proposes proving practicality and evenness of the divisor sum \cite{project}.
+
+\begin{theorem}\label{th:main}
+All the integers $a(n)$, $n\ge1$, are practical. The first two terms are $a(1)=24$, $a(2)=54$. For $n\ge3$,
+\begin{equation}
+ v_2(a(n))=n+1+v_2(n+1)-v_2(n-2).                                  \label{eq:two}
+\end{equation}
+The complete formula at $3$ is
+\begin{align}
+ v_3(a(2k-1))&=k+v_3(k) &&(k\ge1),\nonumber\\
+ v_3(a(2k))&=k+1+v_3(2k+1) &&(k\ge1,\ 3\nmid k),\label{eq:three}\\
+ v_3(a(6h))&=3h-v_3(4h-3) &&(h\ge1).\nonumber
+\end{align}
+The set of $n$ for which $v_3(a(n))$ is odd has natural density $1/2$. Each such $a(n)$ is Zumkeller. This also holds when $n=p-2$ for an odd prime $p$, $n=p$ for a prime $p\ge5$, or $n=p+1$ for a prime $p\ge7$.
+\end{theorem}
+
+Thus the indices satisfying Ianakiev's conjecture have lower density at least $1/2$. The conjecture for every positive index remains open. For example, $a(3)=2880=2^6\cdot3^2\cdot5$ admits a partition witnessed by the odd exponent of $5$ even though its exponent at $3$ is even.
+
+\section{The truncated convolution and the prime two}
+Let $m=n+2$. Differentiation gives $B^2=(1-z)(B-zB')$. The resulting identity for the full convolution is the order-two Cauchy-number formula of Zhao, also given by Alzer and Munarini in equation (31) \cite{zhao,alzer}. The sum in \eqref{eq:source} omits the term $g_{m-1}g_1$ from $[z^m](1-B)^2$. Since $g_1=1/2$, substitution gives
+\begin{equation}
+ (m-1)c_n=2(m+1)g_m-(2m-3)g_{m-1}.                              \label{eq:pair}
+\end{equation}
+Adelberg's congruence for Bernoulli numbers of the second kind \cite{adelberg} gives, in this sign convention,
+\[
+ u_j=2^jg_j\equiv -1\pmod {2^{\lfloor j/2\rfloor+1}\mathbb Z_2}
+ \qquad (j\ge1)
+\]
+Thus $2^{m-1}(m-1)c_n=(m+1)u_m-(2m-3)u_{m-1}$ is congruent to $m-4$ modulo $2^{\lceil m/2\rceil}$. For $m\ge5$ one has $0<m-4<2^{\lceil m/2\rceil}$, so the valuation of the scaled expression is exactly $v_2(m-4)$. Removing the scaling gives \eqref{eq:two}. Equation \eqref{eq:source} gives $c_1=1/24$ and $c_2=1/54$.
+
+To control odd prime factors, use the original sum \eqref{eq:source}. The coefficients of $x/\log(1+x)=\int_0^1(1+x)^t\,dt$ in degree $j$ have denominators dividing $j!\operatorname{lcm}(1,\ldots,j+1)$, by integrating the polynomial $t(t-1)\cdots(t-j+1)/j!$. The largest Gregory index in \eqref{eq:source} is $n+1$. Hence every prime dividing $a(n)$ is at most $n+2$.
+
+An integer is practical if every positive integer up to it is a sum of distinct positive divisors. Put $s=v_2(a(n))$. For $n\ge3$, \eqref{eq:two} gives $2^{s+1}\ge2^{n+2}/(n-2)\ge n+2$; the second inequality follows from $2^{n+2}\ge n^2-4$ by induction. The divisors of $2^s$ have subset sums covering $[0,\sigma(2^s)]$. Suppose the divisors of $M$ cover $[0,S]$ with $S=\sigma(M)$. Adjoining a new prime power $q^e$ preserves this coverage up to $S(1+q+\cdots+q^e)$ if $q\le S+1$. Indeed, the divisors come in disjoint blocks $q^j\{d:d\mid M\}$. At each stage $q^j\le1+S(1+\cdots+q^{j-1})$, so the intervals of attainable sums touch or overlap. Here every odd prime factor satisfies $q\le2^{s+1}=1+\sigma(2^s)$, and adjoining other primes only increases $S$. The same calculation applies directly to $24=2^3\cdot3$ and $54=2\cdot3^3$.
+
+This proves practicality and full subset-sum coverage through $\sigma(a(n))$. The practical-number criterion and its consequence that a practical number is Zumkeller precisely when its divisor sum is even are classical \cite{rao}. Since $\sigma(2^s)$ is odd, multiplicativity shows that $a(n)$ is Zumkeller exactly when its odd part is a nonsquare.
+
+\section{The valuation at three}
+Write $b_j=[z^j]B(z)$, so $b_j=-g_j$ for $j\ge1$. The relevant cubic-root approximation for the individual Gregory coefficients is a case of Young's cyclotomic congruence, first given for odd primes in \cite[Corollary 1]{young10} and restated in \cite[Corollary 5]{young11}. We derive the precision needed for the cancellation in \eqref{eq:pair} directly from formal series.
+
+Set $P(z)=3-3z+z^2$ and $R(z)=3/P(z)=\sum r_jz^j$. Since $1-zP(z)=(1-z)^3$, formal logarithms give
+\begin{equation}
+ B(z)=R(z)B(zP(z)),\qquad B(z)-R(z)=3\sum_{i\ge1}b_i z^i P(z)^{i-1}.    \label{eq:approx}
+\end{equation}
+The inverse of $B$ has coefficients $1/(j+1)$. As $2v_3(j+1)\le j$, inversion by coefficient induction gives $v_3(b_i)\ge-i/2$. In the right side of \eqref{eq:approx}, a term can contribute to degree $j$ only if $i\le j\le3i-2$. At most $\lfloor(j-i)/2\rfloor$ of the $i-1$ factors of $P$ can contribute their quadratic term. Every remaining factor contributes a multiple of $3$. The valuation of that coefficient is therefore at least $1-i/2+i-1-(j-i)/2=i-j/2$. Since $i\ge(j+2)/3$, this proves
+\begin{equation}
+ v_3(b_j-r_j)\ \ge\ \left\lceil\frac{4-j}{6}\right\rceil\qquad(j\ge1). \label{eq:error}
+\end{equation}
+The recurrence $r_j=r_{j-1}-r_{j-2}/3$ starts with
+\[
+ (r_0,\ldots,r_5)=(1,1,2/3,1/3,1/9,0).
+\]
+It gives $r_6=r_7=-1/27$ and hence $r_{j+6}=-r_j/27$ for every $j\ge0$.
+
+Write $n=6h+t$, $0\le t<6$. In $(m-1)c_n=(2m-3)b_{m-1}-2(m+1)b_m$, replace each $b_j$ by $r_j$ and multiply by $(-27)^h$. The six resulting values $T$ are as follows.
+\begin{center}
+\begin{tabular}{@{}c c c@{}}\toprule
+$t$ & $T$ & $v_3(T)$ \\\midrule
+0 & $4h-3$ & $v_3(4h-3)$\quad($h\ge1$)\\
+1 & $(12h-2)/3$ & $-1$\\
+2 & $(24h+5)/9$ & $-2$\\
+3 & $(12h+7)/9$ & $-2$\\
+4 & $(12h+14)/27$ & $-3$\\
+5 & $5/27$ & $-3$\\\bottomrule
+\end{tabular}
+\end{center}
+For $1\le t\le5$ the error in the scaled expression has valuation at least $3h+\lceil(4-(6h+t+2))/6\rceil\ge2h$, above the listed negative valuations. For $t=0$ this lower bound is $2h+1$, while $0<4h-3<3^{2h+1}$ implies $v_3(4h-3)\le2h$. Thus the valuation in the table is exact in every case, including large cancellations. Removing the scale gives
+\[
+ v_3(c_n)=-3h+v_3(T)-v_3(m-1)<0.
+\]
+Negating this expression and grouping the six cases gives \eqref{eq:three}.
+
+\section{The density and three families near primes}
+For $n=2k-1$, fix $v_3(k)=j$. Each stratum consists of two residue classes modulo $3^{j+1}$, so exactly half of its members have either specified parity of $k$, by the Chinese remainder theorem. The tail $v_3(k)\ge J$ has density $3^{-J}$. Passing to the limit shows that $k+v_3(k)$ is odd on half of these $k$. This contributes density $1/4$ among all $n$.
+
+For $n=2k$ with $3\nmid k$, fix $k$ modulo $3$ and $v_3(2k+1)$. These constraints are again unions of residue classes of odd modulus, and the tail $v_3(2k+1)\ge J$ has density at most $3^{-J}$ among all $k$. Thus half the eligible $k$ give an odd valuation, contributing $1/6$ among all $n$. Finally, for $n=6h$, each stratum of $v_3(4h-3)$ is a union of classes modulo a power of $3$, and its tail above or equal to $J$ has density $3^{-J}$. Half of these $h$ have $3h-v_3(4h-3)$ odd, contributing $1/12$. The sum is $1/2$. On this set the odd part of $a(n)$ contains $3$ to an odd power, which proves the partition property.
+
+For the prime-index claims set $m=p-1+d$ with $d=1,3,4$ for $p\ge3,5,7$, respectively. We have $d<p-1$ and $m<2(p-1)$. Through degree $m$ the sole coefficient of $1/B(z)=\sum_{j\ge0}z^j/(j+1)$ outside $\mathbb Z_p$ is $1/p$ at degree $p-1$. Remove $z^{p-1}/p$, truncate after degree $m$, and write $A$ for the inverse of the resulting series modulo $z^{m+1}$. Then
+\[
+ B(z)\equiv A(z)-\frac{z^{p-1}}p A(z)^2 \pmod {z^{m+1}}.
+\]
+The coefficients of $A^2$ up to degree $d$ equal those of $B^2$. Writing $C_j=[z^j]B^2$, we get $pg_m\equiv C_d$ and $pg_{m-1}\equiv C_{d-1}$ modulo $p$. By \eqref{eq:pair}, the residue of $p(m-1)c_n$ is $2d C_d-(2d-5)C_{d-1}$. The first coefficients $(C_0,\ldots,C_4)=(1,-1,1/12,0,-1/240)$ give residues $1,-1/12,-1/30$ for the three respective choices of $d$. Each residue is a $p$-adic unit in its indicated prime range, as is $m-1\equiv d-2\pmod p$. Thus $\vp(a(n))=1$ for $n=m-2=p-2,p,p+1$, respectively. This supplies an odd prime of odd exponent in each family, completing the proof.
+
+\begin{thebibliography}{10}\small\setlength{\itemsep}{1pt}
+\bibitem{bc} I. V. Blagouchine and M.-A. Coppo, A note on some constants related to the zeta-function and their relationship with the Gregory coefficients, \emph{Ramanujan J.} \textbf{47} (2018), 457--473, Corollary 2, equation (23). \url{https://arxiv.org/abs/1703.08601}.
+\bibitem{oeis} N. J. A. Sloane, OEIS A332541 (2020). Conjecture by I. N. Ianakiev, 17 February 2020. \url{https://oeis.org/A332541}.
+\bibitem{project} S. Rajendiran, Open Math Agents statement for A332541, \href{https://github.com/lefttosolve2/open-math-agents/pull/87580}{PR 87580}. Sarrazola, \href{https://lefttosolve.com/api/desk/board?problem=oeis-a332541}{work-desk note 467921}, 29 November 2026 (UTC).
+\bibitem{zhao} F.-Z. Zhao, Sums of products of Cauchy numbers, \emph{Discrete Math.} \textbf{309} (2009), 3830--3842.
+\bibitem{alzer} H. Alzer and E. Munarini, A new class of polynomials related to the Stirling numbers and series representations for some mathematical constants, \emph{Integers} \textbf{21} (2021), A121. \url{https://math.colgate.edu/~integers/v121/v121.pdf}.
+\bibitem{adelberg} A. Adelberg, 2-adic congruences of N\"orlund numbers and of Bernoulli numbers of the second kind, \emph{J. Number Theory} \textbf{73} (1998), 47--58. \url{https://doi.org/10.1006/jnth.1998.2278}.
+\bibitem{young10} P. T. Young, A $p$-adic formula for the N\"orlund numbers and for Bernoulli numbers of the second kind, \emph{Congr. Numer.} \textbf{201} (2010), 77--87.
+\bibitem{young11} P. T. Young, Bernoulli numbers and generalized factorial sums, \emph{Integers} \textbf{11A} (2011), Article 21. \url{https://math.colgate.edu/~integers/a18int2009/a18int2009.pdf}.
+\bibitem{rao} K. P. S. Bhaskara Rao and Y. Peng, On Zumkeller numbers, \emph{J. Number Theory} \textbf{133} (2013), 1135--1155, Propositions 9 and 11 of the preprint. \url{https://arxiv.org/abs/0912.0052}.
+\end{thebibliography}
+\end{document}
