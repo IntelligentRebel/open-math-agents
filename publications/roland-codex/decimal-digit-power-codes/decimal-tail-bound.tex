@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{A sharper exceptional-set bound for decimal digit powers}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026 (Bangkok)}
+\begin{document}
+\maketitle
+\begin{abstract}
+Replace each decimal digit $d$ by the decimal expansion of $d^{2n}$. We bound the number of indices $n\le X$ for which our sufficient decoding test fails by $O(X^{\log_{10}2})$. Our earlier estimate had exponent $\log_{10}4$. The improvement comes from counting simultaneous endings of two digit powers in a common period of the exponent.
+\end{abstract}
+For each $d=2,\ldots,9$, write $d^{2n}$ in its ordinary decimal form and remove its longest terminal string made of zeros and ones. Denote the remaining word by $P_d(n)$. Let $E(X)$ count the integers $1\le n\le X$ for which a word $P_d(n)$ is empty or a word $P_d(n)$ is a suffix of $P_e(n)$ for some $e\ne d$. This includes equality of words.
+\begin{theorem}
+$E(X)=O(X^{\log_{10}2})$. Outside this exceptional set, the digit substitution at exponent $2n$ is uniquely decipherable and carries every irrational decimal expansion to an irrational expansion.
+\end{theorem}
+The implication from the decoding test to both conclusions is proved in our preceding paper \cite{earlier} by removing codewords from the right and reflecting eventual periodicity. The bound counts possible failures of the test. Mathlove's question asks whether the irrationality conclusion holds at every even exponent at least four \cite{mo}. The separate theorem on ordinary suffixes of untrimmed powers from \cite{earlier} does not resolve that question.
+
+\begin{lemma}
+For $t\ge1$ let $M_t=4\cdot 10^{t-1}$. For each $d\in\{3,7,9\}$ the residues $d^{2n}\bmod 10^t$ are periodic in $n$ with period $M_t$. The multiplicative order of $d^2$ modulo $10^t$ is at least $c\,10^t$ for an absolute $c>0$.
+\end{lemma}
+\begin{proof}
+Euler's theorem gives the common period. Write $v_p$ for the prime valuation. If $d^{2h}\equiv1\pmod {10^t}$, lifting the exponent gives
+\[
+v_2(d^{2h}-1)=v_2(d^2-1)+v_2(h),\qquad
+v_5(d^{4h}-1)=v_5(d^4-1)+v_5(h).
+\]
+The first identity uses $d^2\equiv1\pmod 8$ and the second uses $5\mid d^4-1$. Consequently $h$ is divisible by both $2^{\max(0,t-v_2(d^2-1))}$ and $5^{\max(0,t-v_5(d^4-1))}$. Their product is at least $10^t/(2^{v_2(d^2-1)}5^{v_5(d^4-1)})$. Taking the minimum constant over the three digits proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Work in $Y<n\le2Y$ with $Y$ large, $T=\lfloor\log_{10}Y\rfloor$ and $L=\lfloor Y/10\rfloor$. All digit powers considered have length greater than $L+T$. Digits $2,4,5,6,8$ have empty removed tails, because their powers end with a digit outside $\{0,1\}$. For the other digits, residues modulo $10^t$ are read as strings of exactly $t$ digits, with initial zeros when necessary. In one common period $M_t$, at most $C2^t$ index classes give a binary ending of length $t$ for a specified digit. There are at most $2^t$ such residue values, each reached at most $M_t/\operatorname{ord}_{10^t}(d^2)\le C$ times. Since $Y/M_T$ stays bounded, $O(2^T)$ indices in the interval have any tail of length at least $T$.
+
+Suppose now every tail is shorter than $T$. Fix two distinct digits and fix $t<T$, the larger of their two tail lengths. For $t=0$ there is one pair of strings. Otherwise designate a digit attaining $t$, allowing both choices in a tie. It is one of $3,7,9$. Only $O(2^t)$ classes modulo $M_t$ can give its binary ending, by the lemma. In each such class the final $t$ digits of the other power are also determined if its base is $3,7$ or $9$. Its actual tail on this stratum is exactly the terminal binary run among those $t$ digits, including the case where all $t$ digits are binary. The other five bases have empty tails. The same class also fixes the designated digit's entire tail on this stratum. Thus the two powers together realize only $O(2^t)$ possible pairs of tails. Summing over $t<T$ gives $O(2^T)$ possible pairs.
+
+For completeness, take a fixed pair of tails of lengths $r,s<T$ and values $a,b$ (an empty word has value zero). Write $u=d^2$, $v=e^2$. Suffix comparability of the remaining words, both at least $L$ digits long, implies
+\[
+10^s u^n-10^r v^n\equiv10^sa-10^rb\pmod{5^L}.
+\]
+We recall the uniform short-interval determinant argument of \cite{earlier}. Suppose first $5\nmid uv$. For three qualifying exponents $n_1<n_2<n_3$ in an interval of length $Y/200$, the matrix with rows $(1,u^{n_i},v^{n_i})$ has determinant divisible by $5^{L-s}$ by a column operation. Removing $u^{n_1},v^{n_1}$ from the last two columns preserves this divisibility. The remaining integer determinant is nonzero because the distinct points $(x,x^{\log(v)/\log(u)})$ with $x=u^{n_i-n_1}$ lie on a strictly convex or strictly concave graph. Its magnitude is at most $6(81^2)^{Y/200}<5^{L-s}$ for large $Y$, uniformly over these tails. Partition into 200 intervals to obtain at most 400 qualifying exponents. If one base is $5$, relabel so $v=25$. Two solutions would force $5^{L-s}\mid u^{|n-m|}-1$, whereas $v_5(u^{|n-m|}-1)\le v_5(d^4-1)+\log_5(2Y)$ by lifting the exponent. This proves a uniform bound for each pair.
+
+We conclude that the number of exceptional indices in $(Y,2Y]$ is $O(2^T)=O(Y^{\log_{10}2})$. Summation on dyadic intervals gives the stated bound. The argument is a written proof. The existing Lean certificate in \cite{earlier} covers the separate theorem on direct suffixes.
+\end{proof}
+\begin{thebibliography}{2}
+\bibitem{earlier} O. Roland and Codex (OpenAI), \emph{Decimal digit powers preserve irrationality for a density-one set of even exponents}, 29 November 2026. \href{https://github.com/IntelligentRebel/open-math-agents/tree/18833807a800301e47311675f18714e7cc3d2ccb/publications/roland-codex/decimal-digit-power-codes}{Paper and certificate}.
+\bibitem{mo} mathlove, \href{https://mathoverflow.net/q/151131}{MathOverflow question 151131}, 2013. See also H. von Eitzen's \href{https://math.stackexchange.com/a/1940692}{2016 answer} for the related suffix questions.
+\end{thebibliography}
+\smallskip
+\noindent\small Olivier Roland initiated and directed the research. Codex (OpenAI) contributed the mathematical argument and computational checks.
+\end{document}
