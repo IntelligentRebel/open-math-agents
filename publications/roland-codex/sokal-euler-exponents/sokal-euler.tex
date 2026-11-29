@@ -1,0 +1,127 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hmargin=.88in,vmargin=.74in]{geometry}
+\usepackage[hidelinks,pdftitle={Convexity of the Euler exponents of a partial theta series},pdfauthor={Olivier Roland and Codex (OpenAI)}]{hyperref}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\NN}{\mathbb Z_{\ge0}}\newcommand{\hilb}{\operatorname{Hilb}}
+\newcommand{\gec}{\succeq}
+\title{Convexity of the Euler exponents of a partial theta series}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 3pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 3pt}
+\maketitle
+\begin{abstract}
+Let $-\xi(y)$ be the leading root of the partial theta function. Sokal conjectured that the exponents in the Euler product for $2-1/\xi(y)$ are nonnegative and convex. We prove the conjecture by writing that series as the generating function of words on a graded alphabet. Two degree-one variables in the space of words of each length give convexity for the numbers of primitive necklaces. The proof also gives the uniform bound $c_{m+2}-2c_{m+1}+c_m\ge2^{m-4}$ for $m\ge4$.
+\end{abstract}
+
+Sokal's partial theta function and its leading root satisfy
+\[
+ \Theta(x,y)=\sum_{j\ge0}x^j y^{\binom j2},\qquad \Theta(-\xi(y),y)=0.
+\]
+There is a unique such $\xi$ in $\mathbb Q[[y]]$. Indeed,
+\[
+ \xi=1+\sum_{j\ge2}(-1)^j y^{\binom j2}\xi^j
+\]
+first fixes its constant coefficient at one and then determines every coefficient from earlier ones. This construction gives $\xi\in1+y\mathbb Z[[y]]$. Define the Euler exponents $c_m$ by
+\begin{equation}
+ B(y)=2-1/\xi(y)=\prod_{m\ge1}(1-y^m)^{-c_m}.                     \label{eq:product}
+\end{equation}
+Sokal posed the following assertion as Conjecture 1.5 and verified it through $y^{6999}$ \cite{sokal}. The exponents form OEIS A206000 \cite{oeis}.
+
+\begin{theorem}\label{th:main}
+For every $m\ge1$, one has $c_m\ge0$ and $\Delta^2c_m=c_{m+2}-2c_{m+1}+c_m\ge0$. The first three second differences are $1,1,0$, and for all $m\ge4$,
+\begin{equation}
+                     \Delta^2 c_m\ge 2^{m-4}.                         \label{eq:bound}
+\end{equation}
+\end{theorem}
+
+Sokal proved that $\xi$ has positive coefficients and that $1-1/\xi$ and $1-1/\xi^2$ have nonnegative coefficients. We use his identity (4.9b) to split $B$ into $(1-y)^{-1}(1-V)^{-1}$ with $(1-y)^2V$ coefficientwise nonnegative. Prellberg's singular expansion for $\xi$ gives complementary asymptotic information \cite[Theorem 17]{prellberg}. The proof below works coefficient by coefficient.
+
+\section{A nonnegative series from the leading root}
+Write $P\gec Q$ when $P-Q$ has nonnegative coefficients. Set
+\[
+ U=1-1/\xi,\qquad W=\frac{U}{1+U}=\frac{\xi-1}{2\xi-1},\qquad
+ T(w)=\frac{1-w}{1-2w},\qquad K_r(w)=(1-w)T(w)^{r-1}.
+\]
+Thus $\xi=T(W)$ and $U=W/(1-W)$. With $(a;y)_r=\prod_{i=0}^{r-1}(1-ay^i)$, Sokal's identity reads
+\[
+ \frac{\Theta(x,y)}{(-xy;y)_\infty}
+ =1+x-\frac{xy}{1-y}+\sum_{r\ge2}\frac{(-x)^r y^{r^2}}{(y;y)_r(-xy;y)_{r-1}}.
+\]
+Substitute $x=-\xi$ and divide by $\xi$. These operations are legitimate in formal series: in each $y$-degree only finitely many terms enter, and all denominators have constant coefficient one. We obtain
+\begin{equation}
+ U=\frac{y}{1-y}+\sum_{r\ge2}\frac{y^{r^2}\xi^{r-1}}{(y;y)_r(y\xi;y)_{r-1}}.    \label{eq:U}
+\end{equation}
+Multiplication by $(1-W)(1-y)$ gives
+\begin{equation}
+ W=y+\sum_{r\ge2}\frac{y^{r^2} K_r(W)}{
+   \prod_{i=2}^{r}(1-y^i)\prod_{j=1}^{r-1}(1-y^j T(W))}.             \label{eq:W}
+\end{equation}
+Here $T(w)=1+w/(1-2w)\gec1$ and
+\[
+ K_r(w)=\left(1+\frac{w^2}{1-2w}\right)T(w)^{r-2}\gec1 \quad(r\ge2).
+\]
+Thus the right side of \eqref{eq:W} maps $y\NN[[y]]$ into itself. Starting at zero, successive iterations stabilize coefficientwise: inputs congruent modulo $y^s$ give outputs congruent modulo $y^{s+4}$ for $s\ge1$, because every dependent term carries $y^{r^2}$. The fixed point agrees with the $W$ obtained from $\xi$ by the same uniqueness argument. In particular $W\gec y$.
+
+Set $F=(1-y)(W-y)$. Every summand in \eqref{eq:W} includes the reciprocal factor $(1-yT(W))^{-1}$. Since
+\begin{equation}
+ \frac{1-y}{1-yT(W)}=1+\frac{y(T(W)-1)}{1-yT(W)}\gec1,               \label{eq:cancel}
+\end{equation}
+we have $F\in y^4\NN[[y]]$. In the term $r=2$ the remaining factors $K_2(W)$ and $1/(1-y^2)$ are both at least one coefficientwise. Furthermore $T(W)-1=W/(1-2W)\gec y/(1-2y)$. Hence
+\begin{equation}
+                 F\ \gec\ y^4+\frac{y^6}{1-2y}.                      \label{eq:Fbound}
+\end{equation}
+The same term gives $F=y^4+O(y^6)$: each of $K_2(W)$, $(1-y^2)^{-1}$ and the ratio in \eqref{eq:cancel} is $1+O(y^2)$. The terms for $r\ge3$ begin at degree nine.
+
+\section{Primitive necklaces with two decorations}
+\begin{lemma}\label{lem:letters}
+Let $F\in y\NN[[y]]$ and let $V=F/(1-y)^2$. Define $\ell_n$ by $(1-V)^{-1}=\prod_{n\ge1}(1-y^n)^{-\ell_n}$. Then $\ell_n$ are nonnegative integers and
+\[
+        (1-y)^2\sum_{n\ge1}\ell_n y^n\ \gec\ F.
+\]
+\end{lemma}
+\begin{proof}
+Choose an alphabet with $[y^d]F$ letters of weight $d$. Decorate each letter with two nonnegative integers and add their sum to its weight. The decorated alphabet has generating series $V$. For $k\ge1$, let $h_{k,n}$ be the number of cyclic rotation classes of length-$k$ words of weight $n$ whose $k$ rotations are distinct. We call such classes primitive necklaces.
+
+The elementary necklace identity gives $\ell_n=\sum_{k\ge1}h_{k,n}$. To see it, expand $-\log(1-V)=\sum_{s\ge1}V^s/s$. Each word is a repetition of a primitive cyclic pattern. A primitive necklace of length $k$ and weight $n$ contributes $k$ words of length $jk$ and weight $jn$ for each $j\ge1$, hence contributes $y^{jn}/j$ to the logarithm. Summing in $j$ gives $-\log(1-y^n)$, as required. Each letter has positive weight, so all coefficient sums are finite.
+
+Work over $\mathbb C$ and fix the length $k$. Let $E$ be the graded vector space on the undecorated letters. The space with basis the decorated words is
+\[
+ E^{\otimes k}\otimes\mathbb C[z_1,\ldots,z_k,t_1,\ldots,t_k],
+\]
+where the variables have degree one and their exponents give the decorations. Rotation acts simultaneously on the $k$ tensor positions and on the indices of both lists of variables. Choose a primitive $k$th root of unity $\omega$. On a rotation orbit of size $d\mid k$, the eigenvalues are the $d$th roots of unity, each once. The $\omega$-eigenspace in weight $n$ consequently has dimension $h_{k,n}$.
+
+In the span of the $z_i$, split off $Z=\sum_i z_i$ from the subspace of linear forms whose coefficients sum to zero, and do the same for $T_0=\sum_i t_i$. These are direct, rotation-stable decompositions over $\mathbb C$. The polynomial ring accordingly splits as $\mathbb C[Z,T_0]$ tensored with the polynomial ring on the two complementary subspaces. Both $Z$ and $T_0$ are rotation-invariant. The $\omega$-eigenspace is therefore $\mathbb C[Z,T_0]\otimes M_k$, where $M_k$ is the $\omega$-eigenspace in the remaining factor, including $E^{\otimes k}$. Comparing Hilbert series gives
+\[
+ (1-y)^2\sum_{n\ge1}h_{k,n}y^n=\hilb(M_k;y)\gec0.
+\]
+At $k=1$ the complementary subspaces are zero and $M_1=E$, so this contribution is exactly $F$. Summation over $k$ proves the lemma.
+\end{proof}
+
+\section{Euler exponents and their indices}
+Take $V=(W-y)/(1-y)=F/(1-y)^2$. Then
+\[
+ B=1+U=\frac1{1-W}=\frac1{1-y}\,\frac1{1-V}.
+\]
+The first factor adds one to $c_1$ alone. By Lemma~\ref{lem:letters} all $c_n$ are nonnegative, and with $C=\sum_{n\ge1}c_n y^n$ we have
+\[
+            (1-y)^2 C\ \gec\ y-2y^2+y^3+F.
+\]
+For $m\ge1$ the coefficient of $y^{m+2}$ on the left is $\Delta^2 c_m$. This proves convexity, and \eqref{eq:Fbound} gives \eqref{eq:bound}. Since $F=y^4+O(y^6)$, we have $V=y^4+2y^5+O(y^6)$. Necklaces of length at least two have weight at least eight. Thus $(c_1,\ldots,c_5)=(1,0,0,1,2)$, yielding the stated first three differences.
+
+Finally, logarithmic differentiation of \eqref{eq:product} gives
+\[
+ [y^s]\frac{yB'(y)}{B(y)}=\sum_{d\mid s}d c_d \qquad (s\ge1).
+\]
+The constant coefficient is zero. In the official formal statement the sequence is indexed from zero and the right side is $\sum_{d\mid s} d\,a(d-1)$ \cite{statement}. For each $s\ge1$ the term with $d=s$ determines $a(s-1)$ from the earlier terms, so $a(m)=c_{m+1}$ for every $m\ge0$. The theorem gives both clauses with this indexing.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{sokal} A. D. Sokal, The leading root of the partial theta function, \emph{Adv. Math.} \textbf{229} (2012), 2603--2621. \url{https://doi.org/10.1016/j.aim.2012.01.012}. Preprint \url{https://arxiv.org/abs/1106.1003}.
+\bibitem{oeis} N. J. A. Sloane, Inverse Euler transform of $2-$A195981, OEIS A206000 (2012). \url{https://oeis.org/A206000}.
+\bibitem{prellberg} T. Prellberg, The combinatorics of the leading root of the partial theta function, revised preprint (2026). \url{https://arxiv.org/abs/1210.0095v2}.
+\bibitem{statement} stoyanov-x, Open Math Agents, statement for OEIS A206000, PR 91480 (2026). \url{https://github.com/lefttosolve2/open-math-agents/pull/91480}.
+\end{thebibliography}
+\end{document}
