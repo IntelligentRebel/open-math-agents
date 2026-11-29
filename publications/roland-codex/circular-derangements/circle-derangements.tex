@@ -1,0 +1,119 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The first correction for derangements that separate circular neighbors},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title{The first correction for derangements that separate circular neighbors}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Liam Courtright conjectured an asymptotic expansion for the logarithm of the probability that a derangement of a labeled circle maps no neighboring pair to another such pair, with normalization by all permutations. We prove the first two terms, $-3-5/n+O(n^{-2})$. Forcing $k$ adjacencies changes the conditional probability of having no fixed point to $e^{-1}(1+k/(2n)+O((1+k)^2/n^2))$, uniformly for $k\le 1+\lceil\log n\rceil$. In the resulting inclusion--exclusion sum the interaction with the fixed-point restriction contributes $-1/n$ to the logarithm, in addition to the known $-4/n$ for circular neighbor avoidance alone.
+\end{abstract}
+
+\section{The two restrictions}
+
+Place $n$ distinct people in $n$ labeled seats on a circle and choose a second seating uniformly among all $n!$ permutations. The classical round-table problem asks that nobody sit beside a former neighbor. Robbins obtained the limiting circular probability $e^{-2}$ \cite{robbins}. Aspvall and Liang studied its asymptotics; Tauraso records the circular probability through its first correction, $e^{-2}(1-4/n+O(n^{-2}))$ \cite{aspvall,tauraso}. The corresponding labeled count is A089222 \cite{cycle}. Courtright additionally requires that nobody occupy their original seat \cite{courtright}. Let $a(n)$ count the resulting seatings. Both the original and the second neighbor relation include the edge that closes the circle, and a pair is forbidden in either orientation. A related linear seating problem with both restrictions is A288208 \cite{line}.
+
+\begin{theorem}
+With this circular, labeled convention,
+\[
+ \frac{a(n)}{n!}=e^{-3}\left(1-\frac5n+O(n^{-2})\right),
+ \qquad \log\frac{a(n)}{n!}=-3-\frac5n+O(n^{-2}).
+\]
+\end{theorem}
+Courtright also conjectured the coefficients of $n^{-2}$ and $n^{-3}$ and an expansion to all orders. We determine the expansion through $n^{-1}$.
+
+\section{Fixed points after forcing a set of edges}
+
+Let $\pi$ be a uniform permutation of the vertices of $C_n$, $F$ the event that it has no fixed point, and $E_T$ the event that $\pi$ sends every edge in $T\subset E(C_n)$ to an edge. Write $k=|T|$ and $K=\lceil\log n\rceil$. In what follows $k\le K+1$ and $n$ is sufficiently large, with absolute implied constants uniform over all such $T$.
+
+\begin{lemma}\label{marked}
+One has
+\[
+ \Prob(F\mid E_T)
+ =e^{-1}\left(1+\frac{k}{2n}
+                 +O\left(\frac{(1+k)^2}{n^2}\right)\right).
+\]
+\end{lemma}
+\begin{proof}
+For $k=0$ the assertion is the usual derangement formula. Otherwise $T$ has $c$ path components, using $v=k+c\le2k$ vertices in total. Let $l_i$ be the number of vertices of component $i$, and $V$ the set of all these vertices.
+
+The conditional placement of the paths has a useful description. For each path choose independently a uniform cyclic offset and a uniform orientation in the target circle. Condition these target paths to be vertex-disjoint. This is the desired law: every vertex-disjoint placement of the paths extends to exactly $(n-v)!$ permutations. For two paths the unconditional collision probability is at most $l_i l_j/n$ by a union bound over their vertices. Thus disjointness has probability at least $1-v^2/(2n)$, which is at least $1/2$ in the indicated range.
+
+Even after conditioning on disjointness, each path marginal has uniform offset and orientation by the dihedral symmetry of the target. Its probability of containing a fixed point is $(l_i+1)/(2n)$. In the forward orientation only the identity offset fixes a vertex. In the reverse orientation the $l_i$ choices of a vertex to be fixed give distinct offsets since $2l_i<n$. The probability that two different paths both contain fixed points, conditional on disjointness, is at most twice the product of their unconditional probabilities. Indeed, the original placements are independent and the probability of the event conditioned upon is at least $1/2$. Summing these pair bounds gives $O((1+k)^2/n^2)$. Consequently, if $J$ means that there is no fixed point on any of the paths, the first two Bonferroni bounds give
+\begin{equation}\label{paths}
+ \Prob(J\mid E_T)=1-\frac{v+c}{2n}
+                   +O\left(\frac{(1+k)^2}{n^2}\right).
+\end{equation}
+
+Fix now one placement and write $W$ for the image of $V$, $I=|V\cap W|$, $N=n-v$ and $b=v-I$. Among the remaining $N$ source and $N$ target vertices exactly $N-b$ common labels can support a fixed point. Extend these $N-b$ diagonal pairs to any full matching of size $N$. If $D_s$ is the number of derangements on $s$ labels, the probability that the completion avoids the $N-b$ forbidden pairs is
+\begin{equation}\label{completion}
+ \frac1{N!}\sum_{j=0}^b\binom bj D_{N-j}
+ =e^{-1}\left(1+\frac bn+O\left(\frac{(1+k)^2}{n^2}\right)\right).
+\end{equation}
+The sum records the subset of the $b$ extra matching pairs used by the completion. To bound it, write $(h)_j=h(h-1)\cdots(h-j+1)$. The coefficient multiplying $D_{N-j}/(N-j)!$ is $(b)_j/(j!(N)_j)\le(b/N)^j/j!$. Since $D_s/s!=e^{-1}+O(1/(s+1)!)$ and $s\ge n-4k$, replacing all these derangement probabilities by $e^{-1}$ incurs $o(n^{-2})$ uniformly. Terms with $j\ge2$ total $O(b^2/N^2)$ and $b/N=b/n+O(k^2/n^2)$.
+
+Conditional on $E_T$, each target vertex belongs to $W$ with probability $v/n$ by rotation symmetry. Thus $\E(I\mid E_T)=v^2/n$. Since $b=v-I$, equation~\eqref{paths} gives $\E(\mathbf1_J b\mid E_T)=v+O((1+k)^2/n)$. Multiplying~\eqref{completion} by $\mathbf1_J$ and averaging gives a coefficient of $1/n$ equal to $v-(v+c)/2=(v-c)/2=k/2$ inside the parentheses. This proves the lemma.
+\end{proof}
+
+\section{Edge intersections and truncation}
+
+For clarity we derive the needed uniform estimate for the classical edge intersections. Put $S_k=\sum_{|T|=k}\Prob(E_T)$ and $S_0=1$.
+
+\begin{lemma}\label{edge}
+For $0\le k\le K+1$,
+\[
+ S_k=\frac{2^k}{k!}\left(1+\frac{-k^2+3k}{2n}
+                         +O\left(\frac{(1+k)^4}{n^2}\right)\right).
+\]
+Moreover $S_k\le (2^k/k!)\,n/(n-k)$.
+\end{lemma}
+\begin{proof}
+The cyclic order of the source vertices induced by their images under $\pi$ is uniform over the $(n-1)!$ oriented cyclic orders. With $T$ fixed, contract each of its $c$ runs to one block. Requiring that every edge of $T$ be realized leaves $(n-k-1)!$ orders of the blocks and singleton vertices, with two possible orientations for each run. Thus $\Prob(E_T)=2^c/(n-1)_k$, the usual circular contraction count \cite{cycle}. This holds also for $k=0$ and $c=0$. In particular
+\[
+ S_k\le\frac{2^k\binom nk}{(n-1)_k}
+       =\frac{2^k}{k!}\frac n{n-k}.
+\]
+
+Choose $T$ uniformly among the $k$-subsets and let $B$ be its number of consecutive pairs of edges. Then $c=k-B$ because $T$ is a proper edge subset. There are $n$ pairs, so $\E B=k(k-1)/(n-1)$. For two distinct pairs that meet, their union uses three edges and there are $O(n)$ ordered choices. Disjoint pairs use four edges and have $O(n^2)$ ordered choices. Since a specified set of $s$ edges is selected with probability $(k)_s/(n)_s$, this gives
+\[
+ \E[B(B-1)]=O\left(\frac{(1+k)^4}{n^2}\right).
+\]
+For every integer $b\ge0$ one has $|2^{-b}-1+b/2|\le b(b-1)$. It follows that
+\[
+ S_k=\frac{2^k}{k!}\frac n{n-k}\E[2^{-B}]
+    =\frac{2^k}{k!}\frac n{n-k}
+      \left(1-\frac{k(k-1)}{2(n-1)}
+             +O\left(\frac{(1+k)^4}{n^2}\right)\right).
+\]
+Expanding $n/(n-k)=1+k/n+O(k^2/n^2)$ proves the result.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Apply inclusion--exclusion to the edge events on the positive measure $\Prob(F\cap\,\cdot\,)$. The error from truncating at $K=\lceil\log n\rceil$ is at most $S_{K+1}$. By Lemma~\ref{edge} and $(K+1)!\ge((K+1)/e)^{K+1}$, this is $o(n^{-A})$ for each fixed $A>0$. Multiply the estimate of Lemma~\ref{edge} by the conditional factor in Lemma~\ref{marked}, which is uniform in $T$. The result after summation is
+\[
+ \frac{a(n)}{n!}
+ =e^{-1}\sum_{k\ge0}\frac{(-2)^k}{k!}
+     \left(1+\frac{-k^2+4k}{2n}\right)+O(n^{-2}).
+\]
+Indeed the aggregate absolute error is bounded by a constant times $n^{-2}\sum_k 2^k(1+k)^4/k!$, and the tails of the displayed exponential sums beyond $K$ are again smaller than any fixed power of $1/n$. The sums of $1,k,k^2$ against $(-2)^k/k!$ are respectively $e^{-2},-2e^{-2},2e^{-2}$. Substitution and the expansion of the logarithm prove the two assertions.
+\end{proof}
+
+\paragraph{Contributions.} Olivier Roland initiated and directed the research. Codex (OpenAI) contributed to the derivation and verification.
+
+\begin{thebibliography}{9}
+\bibitem{courtright} L. Courtright, \emph{Number of derangements of $n$ points on a circle that separate neighbors}, OEIS A393831 (2026). \url{https://oeis.org/A393831}.
+\bibitem{robbins} D. P. Robbins, \emph{The probability that neighbors remain neighbors after random rearrangements}, Amer. Math. Monthly \textbf{87} (1980), 122--124.
+\bibitem{aspvall} B. Aspvall and F. M. Liang, \emph{The dinner table problem}, Stanford University, Computer Science Technical Report STAN-CS-80-829 (1980).
+\bibitem{tauraso} R. Tauraso, \emph{The dinner table problem: the rectangular case}, Integers \textbf{6} (2006), A11. \url{https://math.colgate.edu/~integers/g11/g11.pdf}.
+\bibitem{cycle} U. Hadad, \emph{Number of ways of seating $n$ people around a table for the second time without anyone sitting next to the same person as they did the first time}, OEIS A089222 (2003), including an inclusion--exclusion formula by J. B. Lewis. \url{https://oeis.org/A089222}.
+\bibitem{line} P. Kagey, \emph{Permutations without fixed points or formerly adjacent terms}, OEIS A288208 (2017). \url{https://oeis.org/A288208}.
+\end{thebibliography}
+\end{document}
