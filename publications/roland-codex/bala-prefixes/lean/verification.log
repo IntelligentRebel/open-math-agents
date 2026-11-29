@@ -1,0 +1,53 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+0df444a360eaa60ab8c11dca51a86af692955474
+Building PrefixCylinder with -t 0 and warnings as errors
+'PrefixCylinder.partial_quotient_of_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixCylinder.read_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrefixCylinder.tail_of_between' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PrefixCylinder
+PrefixCylinder passed leanchecker.
+Building ThetaTail with -t 0 and warnings as errors
+'Bala215594.scaled_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ThetaTail
+ThetaTail passed leanchecker.
+Building Ramanujan with -t 0 and warnings as errors
+'Bala215594.generatingValue_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bala215594.generatingValue_in_cylinder' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Ramanujan
+Ramanujan passed leanchecker.
+Building ExactGaps with -t 0 and warnings as errors
+'Bala215594.good_prefix12' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ExactGaps
+ExactGaps passed leanchecker.
+Building BoundaryGaps with -t 0 and warnings as errors
+'Bala215594.good_m1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bala215594.good_m2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bala215594.good_m4' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BoundaryGaps
+BoundaryGaps passed leanchecker.
+Building OddGaps with -t 0 and warnings as errors
+'Bala215594.good_odd16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OddGaps
+OddGaps passed leanchecker.
+Building EvenGaps with -t 0 and warnings as errors
+'Bala215594.good_even16' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking EvenGaps
+EvenGaps passed leanchecker.
+Building BalaDigits with -t 0 and warnings as errors
+first_formulas : ∀ (m : ℕ),
+  2 ≤ m →
+    partialDen m 4 = some (2 * ↑m ^ 2 - 1) ∧
+      partialDen m 11 = some (2 * (↑m ^ 2 + ↑m)) ∧ partialDen m 12 = some (2 * (8 * ↑m ^ 3 - 8 * ↑m ^ 2 + 6 * ↑m - 3))
+sixteenth_formula : ∀ (m : ℕ), 5 ≤ m → partialDen m 16 = some (if m % 2 = 0 then ↑m / 2 - 2 else 1)
+boundary_one : partialDen 1 4 = some 9 ∧ partialDen 1 11 = some 3 ∧ partialDen 1 12 = some 4
+boundary_two : partialDen 2 16 = some 48
+boundary_four : partialDen 4 16 = some 161
+'Bala215594.first_formulas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bala215594.odd_sixteenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bala215594.even_sixteenth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bala215594.sixteenth_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bala215594.boundary_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bala215594.boundary_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Bala215594.boundary_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BalaDigits
+BalaDigits passed leanchecker.

@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[left=.95in,right=.95in,top=.85in,bottom=.8in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!45!black,linkcolor=black,citecolor=black]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Ordinary continued fractions of two $q$-series}
+\fancyhead[R]{\small Roland and Codex}\fancyfoot[C]{\thepage}\setlength{\headheight}{14pt}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\hypersetup{pdftitle={Six partial-quotient predictions for a theta quotient and an odd Euler product},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\small 29 November 2026}\par\vspace{1em}
+{\LARGE\bfseries Six partial-quotient predictions for a theta quotient and an odd Euler product\par}
+{\normalsize Olivier Roland and Codex (OpenAI)\par}
+\end{center}
+\begin{abstract}
+Peter Bala proposed six finite-threshold predictions for ordinary continued fractions attached to OEIS A215594 and A080054. We prove them at their stated integer arguments by enclosing each generating-function value in a prescribed continued-fraction interval. For A215594 we determine the complete prefix through position 16 and prove that the sixteenth digit has least quasipolynomial period two and least starting point five.
+\end{abstract}
+\noindent\textit{Contributions.} Olivier Roland initiated and directed this research. Codex (OpenAI) co-discovered the results, developed the proofs and the Lean formalization, and carried out the computational and formal verification. The conjectures are due to Peter Bala.
+
+Write $[a_0;a_1,a_2,\ldots]$ for the ordinary simple continued fraction, with $a_0$ the integer part. Both examples use the even input denominator $2m$. Define
+\[
+ f(a,b)=\sum_{k\in\Z}a^{k(k+1)/2}b^{k(k-1)/2},\qquad
+ A(q)=\frac{f(-q,-q^4)}{f(q,q^4)},\qquad
+ P(q)=\prod_{j\ge1,\ j\ {\rm odd}}\frac{1+q^j}{1-q^j}.
+\]
+
+\begin{theorem}\label{theta}
+For $A(1/(2m))$ and every integer $m\ge2$, put $b=m-1$, $c=2m^2-1$, $d=2(m^2+m)$ and $e=2(8m^3-8m^2+6m-3)$. The prefix through position 12 is
+\[
+ [0;1,b,2,c,1,1,b,4m+2,b,2,d,e,\ldots].
+\]
+The next four digits are given by the following table.
+\end{theorem}
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Parameter & $a_{13}$ & $a_{14}$ & $a_{15}$ & $a_{16}$\\\midrule
+$m$ odd, $m\ge3$ & $(m-1)/2$&1&1&1\\
+$m$ even, $m\ge6$ & $m/2$&7&1&$m/2-2$\\
+$m=2$ &1&6&1&48\\
+$m=4$ &2&7&2&161\\\bottomrule
+\end{tabular}
+\end{center}
+\noindent The three polynomials at positions 4, 11 and 12 start sharply at 2. The quasipolynomial for $a_{16}$ has least period 2 and least possible starting point 5.
+
+\begin{theorem}\label{product}
+For $P(1/(2m))$ write $b=m-1$, $C=4m^3+m-1$. For every integer $m\ge2$ the prefix through position 10 is
+\[
+ [1;b,2,b,1,1,b,2,b,2,C,\ldots].
+\]
+If $m=4+2u$, $u\in\Z_{\ge0}$, the next five digits are $(1,1,u+1,2,4m-1)$. If $m=5+2u$, $u\in\Z_{\ge0}$, they are $(1,1,u+1,1,16m-2)$.
+\end{theorem}
+
+Bala proposed the four predictions for $A$ in 2025 and the two for $P$ in 2019 \cite{oa,ob}. Hu's fixed-depth theorem gives eventual quasipolynomiality under suitable rational asymptotic expansions \cite[Theorem~3.3.1]{hu}. Theorems~\ref{theta} and \ref{product} specify the digits and the integer ranges. A public proof proposed for A098151 concerns a third partition generating function \cite{pr}.
+
+\newpage
+\section{Cylinder comparison and the theta quotient}
+For a word $a_0,\ldots,a_j$ with $a_i$ positive integers for $i>0$, form
+\[
+ \begin{pmatrix}H&H'\\K&K'\end{pmatrix}
+ =\prod_{i=0}^j\begin{pmatrix}a_i&1\\1&0\end{pmatrix}.
+\]
+At the depths used here $K,K+K'>0$. Appending a real complete quotient $t>1$ gives $(Ht+H')/(Kt+K')$. Its derivative has the sign of the matrix determinant $(-1)^{j+1}$. Its image is the open interval between $H/K$ and $(H+H')/(K+K')$. Every interior value has the given digits. Evaluating backwards from the unique $t>1$ for this value produces complete quotients $a_i+1/t_i$ with $t_i>1$. Taking floors and reciprocals of the remainders recovers the word. This argument also applies to rational values.
+
+For $A$ the $k$th exponent is $E(k)=k(5k-3)/2$. The numerator sign is $(-1)^{k^2}=(-1)^k$. The exponents are nonnegative and distinct since $E(k)=E(l)$ implies $(k-l)(5(k+l)-3)=0$. Set $x=2m$. Retain the nine terms $-4\le k\le4$, precisely those for which $E(k)\le50$. Multiply the signed and unsigned truncations by $(x-1)x^{50}$ to obtain $N$ and $Q$, respectively $G_{-1}$ and $G_1$, where
+\[
+G_s=(x-1)\bigl[x^{50}+s(x^{49}+x^{46})+s^2(x^{43}+x^{37})
+                 +s^3(x^{32}+x^{23})+s^4(x^{16}+x^4)\bigr].
+\]
+Both series converge absolutely for $x>1$. Each scaled tail has absolute value at most $(x-1)x^{50}\sum_{r\ge51}x^{-r}=1$. Thus for $N,Q>1$,
+\[
+ \frac{N-1}{Q+1}\le A(1/x)\le\frac{N+1}{Q-1}.
+\]
+At the even depths 12 and 16 the lower endpoint is $H/K$, so the two strict sign tests are
+\[
+ L=(N-1)K-(Q+1)H>0,\qquad R=(Q-1)(H+H')-(N+1)(K+K')>0 .
+\]
+The table gives exact coefficient certificates over $\Z[u]$. A pair $(d,b)$ means degree $d$ and least coefficient $2^b$, including all intermediate coefficients. Every test therefore holds for $u\ge0$.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+Parameter and depth & $N-1$ & $Q-1$ & $L$ & $R$\\\midrule
+$m=2+u$, depth 12 & $(51,51)$ & $(51,51)$ & $(39,41)$ & $(40,40)$\\
+$m=3+2u$, depth 16 & $(51,102)$ & $(51,102)$ & $(39,77)$ & $(39,77)$\\
+$m=6+2u$, depth 16 & $(51,102)$ & $(51,102)$ & $(38,77)$ & $(36,72)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+For $m=2,4$ apply the test to the exceptional suffixes of Theorem~\ref{theta}. At $m=1$ the same test gives $[0;3,1,1,9,4,7,2,16,1,2,3,4,\ldots]$. For $m=1,2,4$ the respective smaller values of $L,R$ are
+\[
+ 36911607,\qquad 1284612594240204261583,\qquad 64478112127828736806665100310758 .
+\]
+At $m=1$ the three polynomials predict $1,4,6$ at positions $4,11,12$, whose digits are $9,3,4$. For $a_{16}$, suppose a quasipolynomial of period $h$ could start at or before 4. Its constituent for the class of 4 must agree with $m/2-2$ on the infinite progression $m\equiv4\bmod 2h$, for large $m$. Polynomial identity forces its value to be zero at $m=4$, contradicting 161. Period one also fails, since a polynomial equal to 1 at all sufficiently large odd integers is constant.
+
+\newpage
+\section{The odd Euler product}
+\small
+For $x=2m\ge4$, let $T$ and $B$ be the products of $x^j+1$ and $x^j-1$ over the odd integers $1\le j<25$. Each remaining factor is $1+b_j$, where $b_j=2/(x^j-1)>0$. Then
+\[
+ S=\sum_{j\ge25,\ j\ {\rm odd}}b_j
+ \le\frac83\sum_{r\ge0}x^{-25-2r}
+ \le\frac{128}{45}x^{-25}<3x^{-25}<1 .
+\]
+Indeed $1/(1-x^{-j})\le4/3$ and $x^{-2}\le1/16$. The degree-$r$ elementary symmetric sum of the increments in any finite tail product is bounded by $S^r$. Summation over $r$ bounds that tail by $(1-S)^{-1}$. Taking increasing finite products yields
+\[
+ \frac{T}{B}<P(1/x)<\frac{x^{25}T}{(x^{25}-3)B}.
+\]
+Write $l/k<h/s$ for the cylinder endpoints in increasing order. At depth 10 use $(l,k)=(H,K)$ and $(h,s)=(H+H',K+K')$. At depth 15 reverse them. It suffices to show
+\[
+ L_P=Tk-Bl>0,\qquad R_P=B(x^{25}-3)h-x^{25}Ts>0.
+\]
+The degrees and strict lower bounds on the least coefficients are as follows. All denominators and all digits after the integer part are positive on the indicated ranges.
+\begin{center}
+\begin{tabular}{lrrrr}\toprule
+ & \multicolumn{2}{c}{$L_P$} & \multicolumn{2}{c}{$R_P$}\\
+Parameter and depth & degree & least coeff. & degree & least coeff.\\\midrule
+$m=2+u$, depth 10 & 137 & $>10^{40}$ & 162 & $>10^{48}$\\
+$m=4+2u$, depth 15 & 135 & $>10^{79}$ & 160 & $>10^{95}$\\
+$m=5+2u$, depth 15 & 134 & $>10^{79}$ & 160 & $>10^{95}$\\\bottomrule
+\end{tabular}
+\end{center}
+This puts both analytic bounds inside the cylinder for every admissible integer, proving Theorem~\ref{product}.
+
+\paragraph{Reproducing the certificates.}
+For each table row, work over $\Z[u]$, substitute the indicated $m$, and start with $(H,H',K,K')=(1,0,0,1)$. Read the word left to right. For each digit $a$ replace the tuple simultaneously by
+\[
+ (aH+H',H,aK+K',K).
+\]
+Form the indicated gaps by polynomial addition and multiplication and take the minimum coefficient from degree zero through the degree of each polynomial. Both exact programs implement these recurrences. The programs are \texttt{certificates/A215594.py} and \texttt{certificates/A080054.py}. The first also checks the three constant specializations. The independent calculation in \texttt{certificates/independent.py} changes the analytic representations, using an Euler product for $A$ and a bilateral theta series for $P$.
+
+A Lean supplement defines Ramanujan's $f$ by its bilateral series and proves all four A215594 formulas for the actual Mathlib continued fraction. All eight modules passed a fresh kernel replay. The boundary values at $m=1,2,4$ were checked as well. The checked signatures and dependency axioms appear in \texttt{lean/verification.log}. The product tail estimate above and its coefficient certificates give the proof for A080054.
+
+\begin{thebibliography}{9}\small
+\bibitem{oa} P.~Bala, examples of 10 June 2025, OEIS A215594, sequence by M.~Somos. \href{https://github.com/oeis/oeisdata/blob/0d4cd85e6331a4d1c73e1f23e6fabfadd861cff6/seq/A215/A215594.seq}{Pinned statement}.
+\bibitem{ob} P.~Bala, examples of 3 November 2019, OEIS A080054, sequence by M.~Somos. \href{https://github.com/oeis/oeisdata/blob/819c94604d68f0640e1bb06240d724ec2e4a16f2/seq/A080/A080054.seq}{Pinned statement}.
+\bibitem{hu} Q.~Hu, \emph{Certain Hidden Stabilities of Continued Fraction Arithmetic, with Applications to Classical Constants and Functions of Analysis}, doctoral dissertation, University of New Hampshire, 2026. \href{https://scholars.unh.edu/dissertation/2988/}{Repository record}.
+\bibitem{pr} R.~Leshner, public contribution on A098151, 29 November 2026. \href{https://github.com/lefttosolve2/open-math-agents/pull/65713}{Pull request 65713}.
+\end{thebibliography}
+\end{document}

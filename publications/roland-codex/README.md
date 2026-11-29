@@ -11,3 +11,9 @@ The [English paper](vodovoz-en.pdf) proves both families proposed in the paragra
 The [English paper](kurkov-en.pdf) refutes two identities in [OEIS A380971](https://oeis.org/A380971), with left and right values 5 and 4, and 1 and 3. It proves two corrected identities generally. A [standalone Lean certificate](A380971.lean) checks both refutations. The [proposed tracker disproof](kurkov-tracker-disproof.lean) targets the proposed translation of the source, subject to the project’s review. The all-ones identity quoted from A380944 is separate prior work.
 
 [Download LaTeX sources and replay instructions](sources-and-certificates.zip) · [Contribution materials and local project-checker receipts](left-to-solve-submission-kit.zip) · [Bilingual preprint site](https://notes-mathematiques-roland-codex.unpaired8.chatgpt.site/)
+
+## Sun's prime-divisibility conjectures and Bala's continued fractions
+
+The [Sun preprint](sun-hankel/README.md) proves two prime-divisibility predictions for Hankel determinants, with a sharp square-divisibility consequence. The written proof covers all eligible primes. The accompanying Lean module verifies algebraic ingredients.
+
+The [Bala preprint](bala-prefixes/README.md) proves six concrete partial-quotient predictions. Four are checked from the bilateral generating series to the actual continued-fraction digits in Lean. Both dossiers include the English paper, source and reproducible checks.

@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=black,citecolor=black]{hyperref}
+\usepackage{xcolor}
+\hypersetup{pdftitle={Prime divisors of Hankel determinants of Franel and Apery numbers},pdfsubject={Two congruences of Zhi-Wei Sun},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Fp}{\mathbb F_p}
+\newcommand{\Leg}[1]{\left(\frac{#1}{p}\right)}
+\newcommand{\Sym}{\operatorname{Sym}}
+\title{Prime divisors of Hankel determinants of Franel and Ap\'ery numbers}
+\author{Olivier Roland \and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove two congruences proposed by Zhi-Wei Sun in 2013 for Hankel determinants of order $(p+1)/2$. For each sequence, truncation at degree $p-1$ gives a binary form with two explicit linear symmetries. Their characters determine residue classes of primes for which its middle catalecticant is singular. For the Ap\'ery numbers associated with $\zeta(2)$, the kernel has dimension at least two when $p\equiv11,19\pmod{40}$, giving divisibility by $p^2$. The primes 11 and 19 show that this exponent is sharp in each class.
+\end{abstract}
+
+\section{The two congruences}
+For an integer sequence $a=(a_n)_{n\ge0}$ put $H_n(a)=\det(a_{i+j})_{0\le i,j\le n}$. We use the classical Franel numbers and the Ap\'ery numbers attached to $\zeta(2)$,
+\[
+ f_n=\sum_{j=0}^n\binom nj^3,\qquad b_n=\sum_{j=0}^n\binom nj^2\binom{n+j}{j}.
+\]
+\begin{theorem}\label{main}
+Let $p$ be an odd prime and $m=(p-1)/2$.
+\begin{enumerate}
+\item If $p\equiv1\pmod4$ and $p\not\equiv1\pmod{24}$, then $p\mid H_m(f)$.
+\item If $\lfloor p/10\rfloor$ is odd and $p\not\equiv31,39\pmod{40}$, then $p\mid H_m(b)$. In the classes $p\equiv11,19\pmod{40}$ one has $p^2\mid H_m(b)$.
+\end{enumerate}
+\end{theorem}
+The two assertions modulo $p$ are Sun's Conjectures 3.10(ii) and 3.11(ii), equations (3.20) and (3.21), both dated 20 August 2013 \cite{sun}. They also appear in A225776 and A228143 \cite{oeis}. Zhu and Sun proved divisibilities by powers of 6 and 10 for these determinants at arbitrary orders \cite{zs}. Their Theorems 1.1 and 1.3 concern the clauses adjacent to the prime-index predictions. The two transformations of the truncated Franel polynomial used here, including their signs, were proved by Caruso, F\"urnsinn, Vargas-Montoya and Zudilin in their study of Galois groups \cite[Lemma~7 and \S3.2]{cfvz}. Our argument applies these symmetries to the middle Hankel determinant. In the level-five case, Morton's fractional linear maps $z\mapsto-1/z$ and $\tau(z)=(-z+v)/(vz+1)$ yield the two maps used here, the second being $-1/\tau$ in our notation \cite[second paper, (7)]{morton}. He studies Hasse invariants and their factors. Our calculation determines the character on the Ap\'ery truncation and applies it to Hankel rank. We use only the classical recurrences and elementary identities displayed below.
+
+\section{Singularity forced by symmetries}
+Let $K=\overline{\Fp}$ with $p$ odd, $d=p-1=2m$, and $a_0,\dots,a_d\in\Fp$. The matrix of the bilinear form $(g,h)\mapsto\ell(gh)$ on homogeneous polynomials of degree $m$ in $u,t$, where $\ell(u^j t^{d-j})=a_j$, is precisely $(a_{i+j})_{0\le i,j\le m}$. This is the middle catalecticant of the corresponding binary form in divided-power coordinates. Write
+\[
+ P(X,Y)=\sum_{j=0}^d a_j X^jY^{d-j},\qquad S=\mathrm{diag}(-1,1).
+\]
+A matrix $G$ acts on a column $w=(X,Y)^T$, or equivalently on the linear form $Xu+Yt$ by sending its coefficient column to $Gw$. Extend the latter action multiplicatively, denoting its degree-$m$ action by $\rho_m(G)$.
+\begin{lemma}\label{character}
+Suppose a trace-zero matrix $G\in\operatorname{GL}_2(K)$ satisfies $P\circ G=\det(G)^m\chi P$ for $\chi\in\{1,-1\}$. Set $G'=SGS/\sqrt{\det G}$, $T=\rho_m(G')$, and $B(g,h)=\ell(gh)$. Then $T^2=(-1)^m I$ and $B(Tg,Th)=\chi B(g,h)$.
+\end{lemma}
+\begin{proof}
+Cayley--Hamilton gives $(G')^2=-I$. Since $\binom dj=(-1)^j$ in $K$,
+\[
+ \ell((Xu+Yt)^d)=P(-X,Y).
+\]
+The normalization and conjugation multiply this expression by $\chi$ under $w\mapsto G'w$. Comparison of coefficients (all $\binom dj$ are nonzero) gives $\ell(\rho_d(G')e)=\chi\ell(e)$ for every homogeneous $e$ of degree $d$. Apply this to $e=gh$.
+\end{proof}
+\begin{lemma}\label{rank}
+\begin{enumerate}
+\item If $m$ is even and one character in Lemma~\ref{character} equals $-1$, then $H_m(a)=0$ in $\Fp$.
+\item Suppose $p\equiv3\pmod8$ and there are two anticommuting matrices as in Lemma~\ref{character}, both of character $+1$. Then $(a_{i+j})$ has corank at least two over $\Fp$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In the first case $T^2=I$ and $T^T B T=-B$ in matrix notation. Taking determinants in odd dimension $m+1$ proves the result.
+
+In the second case $m$ is odd. The normalized matrices anticommute, so their operators $U,V$ on degree $m$ also anticommute. Both preserve $B$ and square to $-I$. With $i^2=-1$, the two eigenspaces $E_+,E_-$ of $U$ for $i,-i$ are exchanged by $V$, have dimension $(p+1)/4$, and are totally isotropic for $B$. On $E_+$ the form $(x,y)\mapsto B(x,Vy)$ is alternating since $B$ is symmetric and $V^{-1}=-V$. Its dimension is odd, so there is a nonzero $x$ in its radical. This $x$ is orthogonal under $B$ to $VE_+=E_-$ and to $E_+$. Also $Vx\in E_-$ lies in the radical of $B$, giving two independent null vectors. Matrix rank is unchanged by extension of the ground field.
+\end{proof}
+
+\section{The truncated differential equations}
+In both cases the recurrence has the form
+\[
+ (n+1)^2a_{n+1}=(\alpha n^2+\alpha n+\beta)a_n+\gamma n^2a_{n-1},
+ \qquad a_0=1,\ a_1=\beta.
+\]
+For $f$ the triple $(\alpha,\beta,\gamma)$ is $(7,2,8)$ and for $b$ it is $(11,3,1)$ \cite[table of sporadic solutions, entries A and D]{zagier}. Put $A(z)=\gamma z^3+\alpha z^2-z$, $C(z)=\gamma z+\beta$, and $L=A\partial_z^2+A'\partial_z+C$. The polynomial $F(z)=\sum_{n=0}^{p-1} a_nz^n$ satisfies $LF=0$. Indeed the coefficient of $z^n$ in $LF$ equals the residual of the displayed recurrence, including $n=p-1$ because the coefficient of $a_p$ is zero. The only further coefficient is $\gamma p^2a_{p-1}=0$. Conversely the coefficients through $n=p-2$ determine the polynomial solution of degree at most $p-1$ up to scalar. In both cases $a_{p-1}=1$ modulo $p$. For Franel this is the alternating sum of $p$ units. For Ap\'ery only the summand $j=0$ survives.
+
+For a matrix $G=\left(\begin{smallmatrix}a&b'\\c&e\end{smallmatrix}\right)$ set $D=cz+e$ and $T=(az+b')/D$. The following rational identities hold for the matrices used below:
+\begin{align}
+ A(z)T'^2&=A(T),\label{cov}\\
+ A(z)(T''-2cT'/D)+A'(z)T'&=A'(T),\nonumber\\
+ 2c^2 A(z)/D^2-c A'(z)/D+C(z)&=C(T).\nonumber
+\end{align}
+They give $L(D^{-1}F(T))=D^{-1}(LF)(T)$. In characteristic $p$, multiplication by $D^p$ commutes with differentiation. Thus $D^d F(T)$ is a polynomial solution and equals a scalar multiple of $F$. This scalar can be read off from its leading coefficient. The matrix pairs for each sequence are
+\[
+\begin{array}{c|cc}
+ & J & M\\ \hline
+ f & \left(\begin{smallmatrix}0&-1\\8&0\end{smallmatrix}\right)&
+ \left(\begin{smallmatrix}-1&1/8\\1&1\end{smallmatrix}\right) \\[5pt]
+ b & \left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)&
+ \left(\begin{smallmatrix}v&1\\1&-v\end{smallmatrix}\right)
+\end{array}
+\]
+where $s^2=5$ and $v=(-11+5s)/2$ so that $v^2+11v=1$. These formulas are used only for $p>3$ in the first row and $p>5$ in the second. In the second row $1+v^2\ne0$, since $v^2=-1$ would give $11v=2$ and hence $125=0$. In each row both matrices have trace zero and $JM=-MJ$.
+
+For a short verification of \eqref{cov}, factor $A(z)=8z(z+1)(z-1/8)$ or $z(z-v)(z+1/v)$, respectively. Substitution gives the first identity in each case. Differentiating that identity and using $T''=-2cT'/D$ gives the second. For the third, multiplying by $D^2$ reduces it to
+\[
+2c^2A-cD A'+\gamma z D^2-\gamma(az+b')D=0,
+\]
+which follows on insertion of the four matrices (and $v^2+11v=1$ in the last). The scalar for each $J$ is $1$, from the leading coefficient and $8^{p-1}=1$ in the Franel case. The scalars for the two $M$ are $F(-1)$ and $F(v)$, respectively.
+
+\section{Two evaluations by coefficient extraction}
+For a quadratic in $y$, the middle coefficient satisfies
+\begin{equation}
+ [y^d](a y^2+b'y+c)^d=((b')^2-4ac)^m\quad\text{in }K.\label{quad}
+\end{equation}
+Indeed the coefficients of $(ac)^j(b')^{d-2j}$ agree, since
+$\binom d{2j}\binom{2j}{j}=\binom{2j}{j}=(-4)^j\binom mj$ modulo $p$, using $m\equiv-1/2$.
+
+For Franel take $N=(1+x)(1+y)(1+xy)$; for Ap\'ery take $N=(1+x)(1+y)(1+x+y)$. In each case $[x^ny^n]N^n=a_n$. The Franel identity is the direct product of three binomial expansions. In the Ap\'ery case extraction of $y^n$ first gives $\sum_j\binom nj^2(1+x)^{n+j}$. Since $(-1)^j\binom dj=1$ in $K$, the truncated polynomial is
+\[
+ F(z)=[x^d y^d](xy-zN)^d=[x^d]\Delta_z(x)^m,\qquad
+ \Delta_z(x)=\operatorname{disc}_y(xy-zN),
+\]
+by \eqref{quad}.
+
+For Franel, one finds $\Delta_{-1}(x)=(x^2+x+1)^2$. Another application of \eqref{quad} gives $F(-1)=(-3)^m=\Leg{-3}$. This alternating Franel congruence is classical and is also recalled by Zhu and Sun \cite[p.~1 of preprint]{zs}.
+
+In the Ap\'ery case direct expansion gives
+\[
+ \Delta_z=x\{x^3z^2+2x^2z^2-2x^2z+xz^2-6xz+x-4z\}.
+\]
+At $v=(-11+5s)/2$ it factors as $(x-a)^2Q(x)$ with
+\[
+ a=(1+s)/2,\qquad Q(x)=v^2 x(x-8-4s),\qquad Q(a)=-(1+v^2)/5.
+\]
+These are polynomial identities after substituting $s^2=5$. Since $[x^{d-j}](x-a)^d=a^j$ and $\deg Q^m=d$, we obtain
+\[
+ F(v)=Q(a)^m=\det(M)^m\Leg{5}.
+\]
+
+\section{Proof of Theorem~\ref{main}}
+The normalized characters in Lemma~\ref{character} are now
+\[
+\begin{array}{c|cc}
+ & J & M \\ \hline
+ f & (2/p) & (6/p)\\
+ b & 1 & (5/p).
+\end{array}
+\]
+For Franel the determinants are $8,-9/8$, so the second character is $(\frac{-3}{p})(\frac{-9/8}{p})=(\frac6p)$. The eligible primes are $5,13,17$ modulo 24. In the first two classes $(2/p)=-1$. In the last $(2/p)=1$ and $(3/p)=-1$. In all three $m$ is even and Lemma~\ref{rank}(1) applies.
+
+For Ap\'ery the eligible residues modulo 40 are $11,13,17,19,33,37$. The four classes $13,17,33,37$ have $m$ even and $(5/p)=(p/5)=-1$. For $11,19$ both characters equal 1 and $p\equiv3\pmod8$, so Lemma~\ref{rank}(2) gives corank at least two. At least two invariant factors in the integer Smith normal form are divisible by $p$ (zero factors included if the determinant vanishes), which gives $p^2\mid H_m(b)$. This proves the theorem. Finally, exact integer determinants give $H_5(b)/11^2\equiv8\pmod{11}$ and $H_9(b)/19^2\equiv7\pmod{19}$, establishing the two sharpness statements in the abstract.
+
+\section*{Contributions and verification}
+Olivier Roland initiated and directed the research. Codex (OpenAI) contributed to the co-discovery of the proofs and produced the symbolic and numerical certificates. Sun formulated both prime-divisibility conjectures. The earlier transformations used in the proof are attributed in Section~1.
+
+The accompanying \texttt{check\_certificates.py} computes finite-field ranks from the original binomial sums for every eligible prime through 200 and verifies the two sharpness residues by exact integer determinants. The \texttt{verify\_symmetry.py} script checks the rational identities and factorizations. \texttt{SunAlgebra.lean} formally proves the two odd-dimensional determinant criteria, the six cleared Ap\'ery pullback identities and the Ap\'ery singular-fibre identity. The complete all-prime arguments, including their application to the binomial sequences, are the written proofs in Sections~2--5.
+\begin{thebibliography}{9}
+\bibitem{sun} Z.-W. Sun, \emph{On some determinants with Legendre symbol entries}, version 5, August 2013, pp.~15--16. \href{https://arxiv.org/abs/1308.2900v5}{arXiv:1308.2900v5}.
+\bibitem{oeis} OEIS Foundation, entries \href{https://oeis.org/A225776}{A225776}, \href{https://oeis.org/A228143}{A228143}, \href{https://oeis.org/A000172}{A000172} and \href{https://oeis.org/A005258}{A005258}.
+\bibitem{zs} B.-X. Zhu and Z.-W. Sun, \emph{Hankel-type determinants for some combinatorial sequences}, Int. J. Number Theory \textbf{14} (2018), 1265--1277. \href{https://doi.org/10.1142/S1793042118500793}{doi:10.1142/S1793042118500793}.
+\bibitem{zagier} D. Zagier, \emph{Integral solutions of Ap\'ery-like recurrence equations}, Groups and Symmetries, CRM Proc. Lecture Notes \textbf{47} (2009), 349--366. \href{https://people.mpim-bonn.mpg.de/zagier/files/tex/AperylikeRecEqs/fulltext.pdf}{Author's copy}.
+\bibitem{cfvz} X. Caruso, F. F\"urnsinn, D. Vargas-Montoya and W. Zudilin, \emph{Galois groups of Ap\'ery-like series modulo primes}, 2025. \href{https://arxiv.org/abs/2510.23298}{arXiv:2510.23298}.
+\bibitem{morton} P. Morton, \emph{On the Hasse invariants of the Tate normal forms $E_5$ and $E_7$}, \href{https://arxiv.org/abs/1906.12206}{arXiv:1906.12206}; and \emph{The Hasse invariant of the Tate normal form $E_5$ and the class number of $\mathbb{Q}(\sqrt{-5\ell})$}, \href{https://arxiv.org/abs/2002.04134}{arXiv:2002.04134}.
+\end{thebibliography}
+\end{document}
