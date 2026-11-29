@@ -1,0 +1,48 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Schoenfield's decimal floor identity holds on a set of density one}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026 (Bangkok)}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $y_n=n\log(10)/10^n$, Cino Hilliard's OEIS entry A141492 records a conjecture of Jon E. Schoenfield that $\lfloor (e^{y_n}-1)^{-1}\rfloor=\lfloor y_n^{-1}-1/2\rfloor$ for all positive integers $n$. We show that there are at most $O(\log X\,(1+\log^* X))$ exceptions up to $X$. Every pair of exceptions in a short geometric interval produces the same decimal rational approximation to $2/\log 10$. The exponent of two in the numerator bounds the number of representations of this common value.
+\end{abstract}
+Write $v_2(n)$ for the exponent of two in a positive integer $n$. For $X\ge1$ let $\log^* X$ denote the number of iterations of the base-two logarithm needed to obtain a value at most one. All unmarked logarithms are natural.
+\begin{theorem}
+Let $F(X)$ count the positive integers $n\le X$ for which the two floors in the abstract differ. Then
+\[
+ F(X) = O\bigl(\log(2X)(1+\log^*(2X))\bigr).
+\]
+In particular the identity holds on a set of natural density one.
+\end{theorem}
+\begin{proof}
+Put $y=y_n$ and $b_n=1/y_n-1/2$. The elementary estimate
+\[
+ 0<\frac{1}{e^y-1}-\frac1y+\frac12<\frac{y}{12}\qquad(0<y<1)
+\]
+and its application to the next half-integer are due in this setting to O'Bryant \cite[Lemmas 7--8]{ob}. Here $y_n\le\log(10)/10<1$ for all $n$. For an exceptional $n$ there is an integer $h$ strictly above $b_n$ and at most $1/(e^y-1)$. Hence, with $\alpha=2/\log 10$ and $P_n=n(2h+1)$,
+\begin{equation}
+ 0<\frac{P_n}{10^n}-\alpha < \frac{\log 10}{6}\,\frac{n^2}{10^{2n}}.\label{close}
+\end{equation}
+Indeed $P_n/10^n-\alpha=2n(h-b_n)/10^n$. Notice that $v_2(P_n)=v_2(n)$.
+
+Consider the interval $Y\le n\le3Y/2$. For two exceptions at indices $n\le m$ in this interval we have $m\le3n/2$. For every positive integer $s$, $(\log 10)s^2/6<10^{s/2}$; for instance $s\le(3/2)^s$ by induction from $s=2$, with $s=1$ immediate. Both rational approximants in \eqref{close} therefore lie strictly between $\alpha$ and $\alpha+10^{-m}$, since $3s/2\ge m$ for $s=n,m$. Their denominators divide $10^m$, so they coincide.
+
+For any two such exceptional indices, $P_m=10^{m-n}P_n$ implies
+\begin{equation}
+ n-v_2(n)=m-v_2(m).\label{invariant}
+\end{equation}
+Fix a nonempty interval of the stated form and let $B$ be this common integer. Each exceptional index is $B+j$ with $v_2(B+j)=j$, and $0\le j\le\log_2(3Y/2)$. If $j<j'$ both occur, subtracting these two integers gives $v_2(j'-j)=j$, since their valuations differ. Thus $j'\ge j+2^j$. Starting from $j\ge1$, the successive positive $j$ consequently grow at least as fast as the iterates of $u\mapsto 2^u$ from one. The interval contains at most $O(1+\log^*(2Y))$ exceptional indices, including $j=0$ if present. Cover $[1,X]$ by intervals with successive endpoints $(3/2)^i$ to finish.
+\end{proof}
+The argument leaves open whether there is a single exceptional index. O'Bryant's density theorems for a fixed $\theta$ in the sequence $\lfloor 1/(\theta^{1/k}-1)\rfloor$ concern a different parameter range. Here $k=\theta=10^n$ varies with $n$. The accompanying Lean 4 modules verify the equality on the decimal grid, the valuation invariant and the exponential gap between successive valuations. The analytic estimate and the counting argument are supplied on paper. The elementary spacing of rationals with nested denominators is classical. The particular invariant \eqref{invariant} involves the function recorded as \href{https://oeis.org/A093048}{OEIS A093048} and uses the odd factor in the numerators forced by the half-integer crossing.
+\begin{thebibliography}{2}
+\bibitem{oeis} OEIS Foundation Inc., \href{https://oeis.org/A141492}{A141492}, conjectural formula of Jon E. Schoenfield.
+\bibitem{ob} K. O'Bryant, \emph{The sequence of fractional parts of roots}, Acta Arithmetica 169 (2015). \href{https://arxiv.org/abs/1410.2927}{arXiv:1410.2927}.
+\end{thebibliography}
+\noindent\small Olivier Roland initiated and directed the research. Codex (OpenAI) contributed the proof and mathematical verification.
+\end{document}
