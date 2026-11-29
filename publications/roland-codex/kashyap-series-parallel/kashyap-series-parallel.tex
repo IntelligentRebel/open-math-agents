@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={A coefficient inequality for the Bethe permanent on series-parallel supports},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\D}{\mathcal D}
+\newcommand{\perB}{\operatorname{perm}_{\mathrm B}}
+\title{A coefficient inequality for the Bethe permanent on series-parallel supports}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Kashyap asked for a binomial inequality for integer matrices with equal row and column sums. We prove it for every split of the margin when the bipartite support graph has no $K_4$ minor. Equality holds in this class precisely for a scalar multiple of a permutation matrix. The proof couples the hypergeometric counts at each vertex and follows the change in Shannon entropy under parallel refinement. The coefficient inequality implies the degree-split inequality of Huang, Kashyap and Vontobel on the same support class.
+\end{abstract}
+
+\section{The coefficient inequality}
+Let $\D_{k,t}$ consist of the $k\times k$ matrices of nonnegative integers with every row and column sum $t$. For $B\in\D_{k,N}$ let $G_B$ be its simple bipartite support graph, with one edge of capacity $b_{ij}$ for each $b_{ij}>0$. Write $A\le B$ for entrywise comparison.
+\begin{theorem}\label{main}
+Let $k\ge1$ and $0<M<N$ be integers. If $B\in\D_{k,N}$ and $G_B$ has no $K_4$ minor, then
+\begin{equation}\label{ineq}
+ \sum_{\substack{A\in\D_{k,M}\\A\le B}}
+ \prod_{i,j}\frac{\binom{b_{ij}}{a_{ij}}}
+ {\binom{N-b_{ij}}{M-a_{ij}}}
+ \ \ge\ \binom NM^{2k-k^2}.
+\end{equation}
+Equality holds precisely when $B$ is $N$ times a permutation matrix.
+\end{theorem}
+Kashyap posed \eqref{ineq} for unrestricted support in 2015 and recorded the case with at most two positive entries in each row \cite{kash}. After omitting isolated edges, that case consists of disjoint cycles. Indeed each component has equal color-class sizes, and a vertex of degree one forces an isolated edge of capacity $N$. Equality of the two degree sums then forces all remaining vertices to have degree two. Theorem~\ref{main} allows unbounded branching.
+
+Two known results concern different aspects of the question. For $M=1$ the coefficientwise comparison follows from step (35c)--(35d) in Huang--Kashyap--Vontobel \cite{hkv}, and $M=N-1$ follows by symmetry. For a $0/1$ matrix $B$ and any $M$, the assertion follows from Csikv\'ari--Schweitzer \cite[Theorem 1.4]{cs}, without a restriction on the support graph. Indeed $G_B$ is then $N$-regular. With $p=M/N$, the requested number of $M$-factors is at least
+\[
+ \binom NM^{2k}p^{kM}(1-p)^{k(N-M)}.
+\]
+Their orientation bound gives this expression by prescribing indegree $M$ on one side and $N-M$ on the other. To evaluate its capacity, use
+$(x+y)\ge(x/p)^p(y/(1-p))^{1-p}$ on each edge, with equality for variables in ratio $p:(1-p)$ across the two classes. Selected edges are those directed toward the first side. The displayed bound is equivalent to \eqref{ineq}, since selected and unselected positive cells contribute $1/[p\binom NM]$ and $1/[(1-p)\binom NM]$, respectively.
+
+\section{A coupling of the vertex laws}
+Write $C=\binom NM$. The numbers of objects from $d$ groups of sizes $b_1,\ldots,b_d$ in a uniform sample of $M$ out of $N$ have joint and one-group laws
+\begin{align*}
+ p_v(a_1,\ldots,a_d)
+ &=\mathbf1_{\sum a_i=M}\, C^{-1}\prod_i\binom{b_i}{a_i},
+ &
+ q_b(s)&=C^{-1}\binom bs\binom{N-b}{M-s}.
+\end{align*}
+Here $v$ denotes a vertex whose incident edge capacities form the stated groups. For a feasible $a$, every $q_{b_e}(a_e)$ is positive: $0\le b_e-a_e\le N-M$ since $B-A$ has nonnegative entries and margin $N-M$. Let $R$ be the quotient of the left by the right side of \eqref{ineq}. Cancellation gives
+\begin{equation}\label{norm}
+ R=\sum_a\frac{\prod_v p_v(a_v)}{\prod_e q_{b_e}(a_e)},
+\end{equation}
+where the sum runs over feasible assignments and $a_v$ is the vector of counts incident to $v$. To see the normalization, first keep all $k^2$ cells, including zero cells whose $q_0(0)$ equals one. Each numerator $\binom{b_e}{a_e}$ then occurs twice from vertices and once in the denominator. The remaining power of $C$ is $k^2-2k$. Formula \eqref{norm} multiplies over disjoint components and extends directly to the labeled edges of intermediate weighted bipartite multigraphs.
+
+Given a law $P$ on feasible assignments with vertex marginals $p_v$, its edge marginals are $q_{b_e}$. With $H$ denoting Shannon entropy in natural units, the log-sum inequality gives
+\begin{equation}\label{entropy}
+ \log R\ge D(P):=H(P)-\sum_v H(p_v)+\sum_e H(q_{b_e}).
+\end{equation}
+Indeed, writing $w(a)$ for the summand of \eqref{norm}, one can first restrict the sum to the positive support of $P$ and then apply Jensen's inequality to $\mathbb E_P[w(a)/P(a)]$.
+
+\begin{lemma}\label{refine}
+Start with an edge of capacity $N$ and apply any sequence of the following operations, respecting positive capacities.
+\begin{enumerate}
+\item Replace an edge of capacity $b$ by an odd path with capacities alternating $b,N-b,\ldots,b$.
+\item Split an edge of capacity $b$ into labeled parallel edges of positive capacities $b_1,\ldots,b_d$ summing to $b$, where $d\ge2$.
+\end{enumerate}
+The resulting graph admits a law $P$ as above with $D(P)\ge0$. If the construction uses a parallel split, $D(P)>0$.
+\end{lemma}
+\begin{proof}
+The initial edge carries the deterministic count $M$ and $D=0$. For an odd path, propagate the former count $s$ as $s,M-s,\ldots,s$. This operation is bijective on assignments. Each new internal vertex has entropy $H(q_b)$ because its counts are complementary, and each new edge contributes entropy $H(q_b)$ because $q_{N-b}(M-s)=q_b(s)$. The old edge is removed and the number of additional edges equals the number of new internal vertices. Hence $D$ is unchanged.
+
+For a parallel split, sample the old assignment and then, conditional on $s$ alone, draw $X=(X_i)$ with
+\[
+ \Pr(X=x\mid s)=\mathbf1_{\sum x_i=s}
+  \frac{\prod_i\binom{b_i}{x_i}}{\binom bs}.
+\]
+Use the same vector at both endpoints. The factor $\binom bs$ cancels in each old vertex law, giving the prescribed refined joint law there. The global entropy and the entropy at each of the two endpoints grow by $H(X\mid s)$, since $s=\sum_iX_i$ recovers the old count. The change in \eqref{entropy}'s right-hand side is therefore
+\[
+ \sum_i H(X_i)-H(s)-H(X\mid s)=\sum_i H(X_i)-H(X).
+\]
+Entropy subadditivity makes this nonnegative, with equality only for independence. In a uniform sample without replacement,
+\[
+ \operatorname{Cov}(X_i,X_j)=
+ -\frac{M(N-M)b_i b_j}{N^2(N-1)}<0\qquad(i\ne j).
+\]
+This follows by summing the pairwise covariances of the selection indicators of distinct objects from the two groups. Thus each genuine split gives strict increase.
+\end{proof}
+
+\section{The series-parallel decomposition}
+\begin{lemma}\label{structure}
+Every component of $G_B$ with no $K_4$ minor can be built by the operations of Lemma~\ref{refine}.
+\end{lemma}
+\begin{proof}
+The weighted degree at every vertex is $N$. In a component with more than two vertices there is no cut vertex. Indeed, after removing a row vertex, the capacity from it to each remaining component equals $N$ times the excess of columns over rows there, by subtracting weighted incidence sums inside that component. This capacity is positive, so it is at least $N$. There cannot be two such components. The same proof works for a column. A two-vertex component is a single edge of capacity $N$.
+
+In any larger component choose the endpoints of an edge as terminals. The biconnected $K_4$-minor-free characterization of series-parallel graphs and the choice-of-terminals lemma give a two-terminal series-parallel expression with these endpoints \cite{duffin,epp}. Flatten consecutive series compositions and consecutive parallel compositions by associativity. Each child network can meet its exterior only at its two terminals. A terminal's load in this network is its incident capacity there, an integer in $[1,N]$.
+
+If a parallel node had same-color terminals, then both terminals in each child would have that color. Subtracting the incidence sums over the two color classes shows that the sum of the child's terminal loads is a positive multiple of $N$, since each internal vertex has its full weighted degree $N$. The children together would consume at least $2N$ at the two terminals. Hence both terminals would be saturated and neither would have an exterior edge. By connectedness this would be the entire graph, contrary to the opposite colors of the chosen terminals. Thus each parallel node has opposite-color terminals.
+
+A series node is the root or is a child of a parallel node, so its terminals likewise have opposite colors. All its children are parallel nodes or single edges, each with opposite-color terminals. The number of children in series is consequently odd. In every subtree the two terminal loads are equal: their difference is a multiple of $N$, by the internal incidence identity with opposite terminal colors, and their positive values differ by less than $N$. At a parallel node the child loads sum to the parent load $b$. In a series node consecutive child loads sum to $N$ at their shared vertex, giving $b,N-b,\ldots,b$. The load at the root is $N$. Expanding from the root now gives precisely the allowed operations.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Apply Lemmas~\ref{refine} and~\ref{structure} in each component and use \eqref{norm}--\eqref{entropy}. The first nontrivial operation on an edge of capacity $N$ must be a parallel split, since a longer odd path would have a zero-capacity edge. Thus every component larger than a single edge makes the inequality strict. A union of isolated edges of capacity $N$ gives $R=1$ and corresponds exactly to $N$ times a permutation matrix.
+\end{proof}
+
+\section{Consequences and an example}
+For $D\in\D_{k,t}$ put $W_t(D)=(t!)^{2k-k^2}\prod_{i,j}(t-d_{ij})!/d_{ij}!$. These are the coefficients of the polynomial $\operatorname{perm}_{\mathrm B,t}(\theta)^t$ in \cite[Definition 17 and (6)]{hkv}, where the exponent matrix of each monomial is $D$. Cancellation gives
+\[
+ \frac{W_M(A)W_{N-M}(B-A)}{W_N(B)}
+ = C^{k^2-2k}\prod_{i,j}
+    \frac{\binom{b_{ij}}{a_{ij}}}{\binom{N-b_{ij}}{M-a_{ij}}}.
+\]
+Thus \eqref{ineq} is a coefficientwise comparison. In a nonnegative matrix $\theta$ with $K_4$-minor-free support every surviving monomial has a support of the same class. Summing Theorem~\ref{main} against the corresponding monomials yields the following case of \cite[Conjecture 28]{hkv}.
+\begin{corollary}
+For every nonnegative square matrix $\theta$ whose support graph has no $K_4$ minor and all positive $r,s$,
+\[
+ \operatorname{perm}_{\mathrm B,r}(\theta)^r
+ \operatorname{perm}_{\mathrm B,s}(\theta)^s
+ \ge \operatorname{perm}_{\mathrm B,r+s}(\theta)^{r+s}
+ \qquad(r,s\in\mathbb Z_{>0}).
+\]
+\end{corollary}
+For example, take $N=8$, $M=3$ and
+\[
+ B=\begin{pmatrix}3&2&3&0\\2&2&0&4\\3&0&5&0\\0&4&0&4\end{pmatrix}.
+\]
+Split a capacity-eight edge into $3,2,3$. Keep the first edge and subdivide the other two into paths of length three. Split the middle edge of capacity six on the second path into $2,4$, then subdivide its capacity-four edge into a path of length three. This gives $G_B$ up to labeling. The sum contains 25 feasible matrices and its normalized ratio is $421792/84375$. The result for unrestricted support remains open.
+
+\paragraph{Contributions.} Olivier Roland initiated and directed the project. Codex (OpenAI), an AI system, contributed the mathematical co-discovery, proofs, computational checks and independent review passes. Kashyap posed the coefficient question; the degree-split conjecture is due to Huang, Kashyap and Vontobel.
+\begin{thebibliography}{9}
+\bibitem{kash} N. Kashyap, \emph{An inequality concerning non-negative integer matrices with constant row and column sums}, \href{https://mathoverflow.net/q/198423}{MathOverflow 198423} and \href{https://math.stackexchange.com/q/1095659}{Mathematics Stack Exchange 1095659} (2015).
+\bibitem{hkv} Y. Huang, N. Kashyap and P. O. Vontobel, \emph{Degree-$M$ Bethe and Sinkhorn permanent based bounds on the permanent of a non-negative matrix}, IEEE Trans. Inform. Theory (2024), \href{https://arxiv.org/abs/2306.02280}{arXiv:2306.02280}.
+\bibitem{cs} P. Csikv\'ari and A. Schweitzer, \emph{Short survey on stable polynomials, orientations and matchings}, \href{https://arxiv.org/abs/2006.16847}{arXiv:2006.16847}, Theorem 1.4.
+\bibitem{duffin} R. J. Duffin, \emph{Topology of series-parallel networks}, J. Math. Anal. Appl. 10 (1965), 303--318. \href{https://doi.org/10.1016/0022-247X(65)90125-3}{DOI}.
+\bibitem{epp} D. Eppstein, \emph{Parallel recognition of series-parallel graphs}, Inform. and Comput. 98 (1992), 41--55. \href{https://www.ics.uci.edu/~eppstein/pubs/Epp-IC-92.pdf}{Author's version}, Lemma 9.
+\end{thebibliography}
+\end{document}
