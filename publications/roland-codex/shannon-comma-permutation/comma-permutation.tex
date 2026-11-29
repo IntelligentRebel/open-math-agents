@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Shannon's comma-transform sequence is a permutation},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Shannon's comma-transform sequence is a permutation}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Scott R. Shannon defined a greedy sequence by asking each new term to contain the digits on either side of the preceding comma. We prove that the sequence attains every positive integer. The first $n$ values occupy almost all of the interval $[1,n]$. Applying this observation inside a block with a prescribed leading digit shows that all ninety possible queries recur. We also give a finite version of the proof and reproduce Shannon's tabulated fixed points through index $7052$.
+\end{abstract}
+
+\section{The sequence}
+For a positive integer $x$, write $\ell(x)$ and $r(x)$ for its first and last decimal digits. The \emph{comma transform} of $x,y$ is the integer $c(x,y)=10r(x)+\ell(y)$. Shannon's sequence \cite{shannon} starts with $a(1)=1$, $a(2)=2$. For $i\ge1$, the term $a(i+2)$ is the smallest unused positive integer whose decimal expansion contains the decimal expansion of $c(a(i),a(i+1))$ as a contiguous substring. The transform arose from neighboring digits on opposite sides of a comma \cite{transform,angelini}. As it is read as an integer, a leading zero drops out: $c(210,120)=1$, so the requirement at that step is to contain the single digit $1$.
+
+Every step exists because infinitely many integers end in a prescribed digit word. Each new term is distinct from all earlier ones. The remaining question is surjectivity.
+\begin{theorem}\label{surj}
+Shannon's sequence is a permutation of the positive integers. Each of the $90$ possible comma transforms occurs infinitely often.
+\end{theorem}
+
+\section{Proof}
+The possible query words are the nine single digits $h\in\{1,\ldots,9\}$ and the eighty-one pairs $dh$ with $1\le d,h\le9$.
+\begin{lemma}\label{words}
+For each possible query word $w$, the number of integers in $[1,X]$ whose decimal expansions omit $w$ is $o(X)$ as $X\to\infty$, uniformly over $w$.
+\end{lemma}
+\begin{proof}
+We use the disjoint decimal blocks of Schmelzer and Baillie \cite[preprint, \S2, p.~2]{sb}, which give a factor $99/100$ per pair for a forbidden two-digit word. Choose a two-digit word $xy$ containing $w$, with $x\ne0$. For one digit $w=h$ use $1h$. Pad the numbers $0,\ldots,10^s-1$ on the left with zeros to length $s$. In $\lfloor s/2\rfloor$ disjoint pairs of positions, the number of strings that omit $xy$ in every designated pair is
+\[
+ 10^s(99/100)^{\lfloor s/2\rfloor}.
+\]
+An occurrence of $xy$ cannot start in the padding, since $x\ne0$. The displayed bound applies whenever the expansion omits $w$. For any $X\ge1$, use the least $s$ with $10^s>X$, so $10^s\le10X$. This proves the uniform estimate.
+\end{proof}
+
+Let $u_w(n)$ be the $n$th positive integer containing $w$. Lemma~\ref{words} gives $u_w(n)=n+o(n)$ uniformly: for every $\delta>0$ there are at least $n$ eligible integers below $(1+\delta)n$ once $n$ is large enough. At step $n$ only $n-1$ integers have been used, so
+\[
+ a(n)\le n+o(n).
+\]
+Consequently $S_N=\{a(1),\ldots,a(N)\}$ lies in $[1,N+o(N)]$: for every $\delta>0$, all sufficiently late indices $i\le N$ have $a(i)\le(1+\delta)N$, and the finitely many earlier values eventually lie below $N$. Since $S_N$ has cardinality $N$,
+\begin{equation}\label{prefix}
+ |S_N\mathbin{\triangle}[1,N]|=o(N),
+\end{equation}
+where all intervals in the proof are intervals of integers.
+
+Fix $h\in\{1,\ldots,9\}$. For $T=10^k$, consider the interval $I=[hT,(h+1)T-1]$. Each of its $T$ integers starts with $h$. The set of values at indices in $I$ is $S_{(h+1)T-1}\setminus S_{hT-1}$. Applying \eqref{prefix} to both endpoints gives
+\[
+ \bigl|\{a(i):i\in I\}\mathbin{\triangle}I\bigr|=o(T).
+\]
+For each $d\in\{0,\ldots,9\}$ there are therefore $T/10+o(T)$ indices $i\in I$ with $r(a(i))=d$. All but $o(T)$ indices in $I$ have $\ell(a(i))=h$. Shifting the window by one changes the count of exceptions by at most one. Thus
+\[
+ \#\{i\in I:r(a(i))=d,\ \ell(a(i+1))=h\}=T/10+o(T).
+\]
+In particular each of the $90$ queries $10d+h$ recurs infinitely.
+
+For any positive integer $m$, take $h=\ell(m)$ and $d=0$. Whenever the query is $h$ and $m$ is unused, $m$ itself is eligible. The next term is therefore at most $m$. There are only $m-1$ smaller positive integers and no term repeats, so $m$ has appeared by the $m$th query $h$. This proves Theorem~\ref{surj}.
+
+\section{A finite bound and the tabulated fixed points}
+One may avoid limits entirely. Put $L=100^{1000}$, so that $10000\cdot99^{1000}\le L$. Given $m\ge1$, choose any decimal power $T$ divisible by $100L$ with $T\ge100m$, and put $D=T/100$. Each aligned interval $[jL,(j+1)L-1]$ runs once through all possible last $1000$ base-$100$ digits. At most $99^{1000}$ of these strings omit the prescribed two-digit block of Lemma~\ref{words} in every position. Thus at most $D$ numbers in $[0,100T-1]$ can fail a given query.
+
+For $i\le10T$ at least $i$ of $1,\ldots,i+D$ satisfy the query at step $i$, giving $a(i)\le i+D$; the first two values also satisfy this bound. Every prefix $S_N$, $N\le10T$, has at most $D$ elements above $N$ and misses at most $D$ elements of $[1,N]$. Among the $T$ values at indices in $I=[hT,(h+1)T-1]$, at most $D$ lie above $I$ and at most $D$ lie below $I$: a value below $I$ must have been missed by the earlier prefix. Hence at most $2D$ elements of $I$ are missed. At least $T/10-2D$ of its indices have a value ending in zero. At most $2D+1$ following values lie outside $I$. Taking $h=\ell(m)$ produces at least $T/10-4D-1\ge m$ queries equal to $h$. In particular $m$ has appeared by index $(h+1)T+1$.
+
+Shannon's published table lists the first $10{,}000$ terms \cite{table}. Its fixed points through index $7052$ are
+\[
+ 1,\ 2,\ 10,\ 11,\ 2863,\ 3164,\ 3545,\ 3947,\ 6835,\ 6947,\ 7052.
+\]
+The accompanying checker regenerates the table from the rule. For each query word it keeps the first integer still to test; an integer skipped earlier either lacked the word or had already appeared, so skipping it again preserves the least-unused rule. Whether there are infinitely many fixed points remains open.
+
+\paragraph{Contributions.} Scott R. Shannon introduced the sequence, posed the permutation conjecture and tabulated the fixed points. Olivier Roland initiated and directed this research. Codex (OpenAI), an AI system, contributed the mathematical co-discovery, proofs, computational checks and independent review passes.
+\begin{thebibliography}{9}
+\bibitem{shannon} S. R. Shannon, \emph{Smallest unused number containing the comma transform of the previous two terms}, OEIS Foundation Inc., \href{https://oeis.org/A369303}{A369303}, 19 January 2024.
+\bibitem{table} S. R. Shannon, \emph{Table of $n,a(n)$ for $n=1,\ldots,10000$}, \href{https://oeis.org/A369303/b369303.txt}{OEIS A369303 data file}.
+\bibitem{sb} T. Schmelzer and R. Baillie, \emph{Summing a Curious, Slowly Convergent Series}, Amer. Math. Monthly 115 (2008), 525--540. \href{https://doi.org/10.1080/00029890.2008.11920559}{Published article}. The \href{https://ora.ox.ac.uk/objects/uuid:c0d82eaf-1c4b-499d-a799-da4b39ac2713/files/m68c498d232d826ffa099aa1a18f50339}{Oxford preprint}, \emph{Summing Curious, Slowly Convergent, Harmonic Subseries}, gives the disjoint-block estimate in \S2, p.~2.
+\bibitem{transform} OEIS Foundation Inc., \emph{Comma transform of squares}, \href{https://oeis.org/A367360}{A367360}, including the arithmetic definition of the transform.
+\bibitem{angelini} E. Angelini, \emph{The comma sequence}, \href{https://oeis.org/A121805}{OEIS A121805}.
+\end{thebibliography}
+\end{document}
