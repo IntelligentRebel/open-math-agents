@@ -1,0 +1,11 @@
+{
+  "mass": 562949953421312,
+  "primes": 430,
+  "abundant": 79571461151278,
+  "safe": 474498978553217,
+  "interval_six_decimals": [
+    153008,
+    157171
+  ],
+  "strict": true
+}

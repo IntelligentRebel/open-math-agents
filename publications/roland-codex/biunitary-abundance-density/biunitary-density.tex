@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=0.94in,vmargin=0.82in]{geometry}
+\usepackage[hidelinks,pdftitle={Certified bounds for the density of bi-unitary abundant numbers},pdfauthor={Olivier Roland and Codex (OpenAI)}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\bsig}{\sigma^{**}}
+\title{Certified bounds for the density of\\bi-unitary abundant numbers}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A positive integer is bi-unitary abundant if the sum of its bi-unitary divisors exceeds twice the integer. We prove that such integers have a natural density $d$ satisfying $0.153008<d<0.157171$. This establishes the two leading decimal digits conjectured in OEIS A302994. The proof identifies a continuous limiting distribution, then bounds its probability above $\log 2$ by finite integer convolutions and an exponential tail estimate.
+\end{abstract}
+
+Amiram Eldar's OEIS entry A302994 records counts below powers of ten and conjectures a density beginning with the digits $0.15$. Hiroaki Yamanouchi extended the table through $10^{17}$. The last count gives a proportion near $0.15503648$, and Eldar recorded the empirical prediction $0.155036\ldots$ in A292982 in 2025 \cite{abundants}. Sudharsan Rajendiran's formal statement asks for convergence and the interval $[0.15,0.16)$ \cite{oeis,statement}.
+
+A divisor $u$ of $m$ is unitary when $\gcd(u,m/u)=1$. A divisor $d$ of $n$ is bi-unitary when the only common unitary divisor of $d$ and $n/d$ is $1$. Write $\bsig(n)$ for the sum of all such $d$, and let
+\[
+ A(x)=\#\{1\le n<x:\bsig(n)>2n\}.
+\]
+\begin{theorem}
+The limit $d=\lim_{x\to\infty}A(x)/x$ exists and satisfies
+\[
+                    0.153008<d<0.157171.
+\]
+In particular $A(10^k)/10^k\to d$ as $k\to\infty$.
+\end{theorem}
+
+\section{The limiting distribution}
+The classical criteria of Erd\H{o}s and Wintner for additive functions give a limiting law here, with continuity following from $\sum_{p:\,h_p(1)\ne0}1/p=\infty$ \cite{ew,tenenbaum}. We give a direct argument that also identifies the law whose mass we bound.
+If $p^a\Vert n$ and $p^j\Vert d$, a nontrivial common unitary divisor supported on $p$ occurs exactly when $j=a-j>0$. The allowed choices at different primes are independent in the divisor sum. This gives the classical multiplicative formula \cite[p.~144]{hagis}, with $\bsig(1)=1$ and
+\[
+ \bsig(p^a)=\frac{p^{a+1}-1}{p-1}
+ -\begin{cases}p^{a/2},&a>0\text{ even},\\0,&a\text{ odd or }a=0.\end{cases}
+\]
+Put $h_p(a)=\log(\bsig(p^a)/p^a)$. Then $h_p(0)=0$, while for $a\ge1$ the two eligible divisors $1,p^a$ and the full geometric sum give
+\begin{equation}
+ 0<h_p(a)<\log\frac p{p-1}\le\frac1{p-1}.                 \label{eq:local}
+\end{equation}
+For each prime take independent random variables $V_p$ with
+$\Prob(V_p=a)=(p-1)/p^{a+1}$ for $a\ge0$. Write
+\[
+ S=\sum_p h_p(V_p),\qquad S_Y=\sum_{p\le Y}h_p(V_p),\qquad T_Y=S-S_Y.
+\]
+For any positive integer $Y$, the expected tail is bounded by
+\begin{equation}
+ \Ex T_Y\le\sum_{p>Y}\frac{1}{p(p-1)}\le\sum_{m>Y}\frac{1}{m(m-1)}=\frac1Y.       \label{eq:mean}
+\end{equation}
+The positive series consequently converges almost surely and in mean.
+
+For $n$ uniform in $1,\ldots,N$, the law of its valuations at any finite set of primes tends to that of the corresponding $V_p$. Indeed, the exact conditions $v_p(n)=a_p$ are periodic modulo $\prod_p p^{a_p+1}$ and the Chinese remainder theorem gives their limiting proportion $\prod_p(p-1)/p^{a_p+1}$. One can restrict each exponent to $a_p<K$ with exceptional probability at most $\sum_p p^{-K}$ over this finite set, both for uniform integers and in the limit. The estimate \eqref{eq:mean} also holds for the empirical mean of the tail of $\log(\bsig(n)/n)$ uniformly in $N$, since $\lfloor N/p\rfloor/N\le1/p$. Hence, for each bounded Lipschitz function $f$, truncating each sum at $Y$ changes the corresponding mean by at most $\operatorname{Lip}(f)/Y$. Taking $N\to\infty$ and then $Y\to\infty$ proves convergence in distribution to $S$.
+
+We give a direct proof that $S$ has no atoms. Represent $h_p(V_p)$ by activating the prime with probability $2/p$, then tossing a fair coin at that prime. Use an independent positive weight with the conditional law of $h_p(V_p)$ given $V_p\ge1$ on active heads, and use zero otherwise. The positive weight is used with probability $1/p$, as required. Take all activations, coins and weights independent across primes. In the primes up to $Y$, condition on the activations, the weights, and all variables outside this block. If $m$ primes are active, the subsets of heads that give any particular sum form an antichain because every weight is positive. The antichain bound is $\binom m{\lfloor m/2\rfloor}$: a random maximal chain meets an antichain at most once and contains each $j$-element subset with probability $1/\binom m j$. Thus the conditional probability of any single value is at most $2^{-m}\binom m{\lfloor m/2\rfloor}$. The divergence of $\sum_p1/p$ and independence imply that $m\to\infty$ almost surely as $Y\to\infty$. The bound tends to zero, so bounded convergence proves the assertion. In particular, the proportion with $\log(\bsig(n)/n)>\log2$ tends to $d=\Prob(S>\log2)$. The conventions $n<x$ and $n\le x$ change a count by at most one.
+
+\section{Bounding the probability at the threshold}
+Set $Y=3000$ and $\delta=1/250$. For $p>Y$ put $H_p=h_p(V_p)$. By \eqref{eq:local}, $0\le YH_p\le1$, so convexity gives $e^{YH_p}-1\le(e-1)YH_p$. Independence, $1+u\le e^u$, \eqref{eq:mean} and monotone convergence yield
+\[
+ \Ex e^{Y T_Y}\le \exp\!\left((e-1)Y\sum_{p>Y}\Ex H_p\right)\le e^{e-1}.
+\]
+Consequently
+\begin{equation}
+  \Prob(T_Y>\delta)\le \exp(e-1-12)<e^{-10}<1/20000.       \label{eq:chernoff}
+\end{equation}
+There is also a set of configurations of exactly known probability on which the small-prime sum equals the threshold. Set $V_2=V_3=1$ and $V_p=0$ for every other prime $p\le Y$. The factors $(1+1/2)(1+1/3)=2$ give $S_Y=\log2$ on this event, whose probability is
+\begin{equation}
+ C=\frac14\cdot\frac29\prod_{5\le p\le Y}\left(1-\frac1p\right).      \label{eq:cylinder}
+\end{equation}
+The product ranges over primes. The remaining primes give $T_Y>0$ almost surely because $\sum_{p>Y}1/p=\infty$ and the events $V_p>0$ are independent. Thus this configuration contributes $C$ to strict abundance, disjointly from $S_Y>\log2$.
+
+\section{The finite certificate}
+The accompanying \texttt{certify.py} performs the following finite calculation. Let $U=10^4$, $M=2^{49}$ and $J=6932$, so $6931<U\log2<J$. Each $h_p(a)$ is assigned two integer shifts $l_p(a)\le U h_p(a)\le u_p(a)$. The shifts use only rational arithmetic. For $r=\bsig(p^a)/p^a$ and $z=(r-1)/(r+1)$ put
+\[
+ L=2\sum_{j=0}^{13}\frac{z^{2j+1}}{2j+1},\qquad
+ R=\frac{2z^{29}}{29(1-z^2)}.
+\]
+The series for $2\operatorname{arctanh}z$ gives $L\le\log r\le L+R$, so one may take $l_p(a)=\lfloor UL\rfloor$ and $u_p(a)=\lceil U(L+R)\rceil$. The same formula at $r=2$ verifies the two bounds for $U\log2$ by rational comparisons.
+
+Run two integer rows independently, one for each choice of shift $s=l$ or $u$. Each row starts with mass $M$ in bin zero; all other bins are zero. Process the 430 primes $p\le3000$ in increasing order. For each old bin $j$ with mass $m_j$ and each $a\ge0$ satisfying $p^{a+1}\le M$, add
+\[
+      \left\lfloor\frac{m_j(p-1)}{p^{a+1}}\right\rfloor
+       \quad\text{to the new bin}\quad \min\{J,j+s_p(a)\}.
+\]
+This rounds all probability contributions down and discards the remaining exponents. Induction over the primes shows that the mass in every bin, divided by $M$, is a lower bound for the true probability of that bin in the corresponding rounded walk. The cap at $J$ is compatible with every subsequent shift because the shifts are nonnegative. All row totals are at most $M$, and the largest intermediate product is at most $3000M<2^{63}$.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Shifts & Bins retained & Integer mass \\
+\midrule
+$l$ & $J$ & $79\,571\,461\,151\,278$ \\
+$u$ & $0,\ldots,6891$ & $474\,498\,978\,553\,217$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Call these masses $B$ and $G$, respectively. In the lower-shift walk, reaching $J$ implies $S_Y\ge J/U>\log2$. In the upper-shift walk, ending at most at $6891$ gives $U(S_Y+\delta)\le6891+40=6931<U\log2$. Combining the two bounds with \eqref{eq:chernoff} and \eqref{eq:cylinder} gives
+\[
+            \frac BM+C\ \le\ d\ \le\ 1-\frac GM+\frac1{20000}.
+\]
+Multiplication and comparison of integers give $B/M+C>153008/10^6$ and $1-G/M+1/20000<157171/10^6$. This proves the stated bounds. A second implementation using rational bounds for the exponential reproduces both integer masses.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{1pt}
+\bibitem{oeis} A. Eldar, \emph{Number of bi-unitary abundant numbers $<10^n$}, OEIS A302994 (2018), with additional terms by H. Yamanouchi. \url{https://oeis.org/A302994}.
+\bibitem{abundants} A. Eldar, \emph{Bi-unitary abundant numbers}, OEIS A292982 (2017), comment of 10 November 2025. \url{https://oeis.org/A292982}.
+\bibitem{ew} P. Erd\H{o}s and A. Wintner, Additive arithmetical functions and statistical independence, \emph{Amer. J. Math.} \textbf{61} (1939), 713--721. \url{https://doi.org/10.2307/2371326}.
+\bibitem{tenenbaum} G. Tenenbaum, A note on the distribution of some additive functions, \emph{Proc. Steklov Inst. Math.} \textbf{276} (2012), 257--260. \url{https://tenenb.perso.math.cnrs.fr/PPP/note-distr-add.pdf}.
+\bibitem{hagis} P. Hagis, Jr., Bi-unitary amicable and multiperfect numbers, \emph{Fibonacci Quart.} \textbf{25} (1987), 144--150. \url{https://www.fq.math.ca/Scanned/25-2/hagis.pdf}.
+\bibitem{statement} S. Rajendiran, \emph{OEIS A302994}, Open Math Agents, formal statement, pull request 77378 (2026). \url{https://github.com/lefttosolve2/open-math-agents/pull/77378}.
+\end{thebibliography}
+\end{document}

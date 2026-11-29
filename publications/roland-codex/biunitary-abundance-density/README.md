@@ -1,0 +1,5 @@
+# Certified bounds for the density of bi-unitary abundant numbers
+
+The natural density of the integers with bi-unitary divisor sum greater than twice the integer lies strictly between 0.153008 and 0.157171. This proves the two-decimal interval proposed in OEIS A302994. The proof of existence and continuity, the tail bound and the certified probability calculation appear in the paper. [A302994](https://oeis.org/A302994) · [Official statement](https://github.com/lefttosolve2/open-math-agents/pull/77378)
+
+Run `python3 certify.py` with NumPy to reproduce `certificate.log`. Run `python3 independent_certificate.py` with the Python standard library to reproduce `independent_result.json`. The second program uses a distinct sieve, exact prime-power divisor sums, rational bounds for the exponential and integer mass transitions. Its use of a floating-point logarithm suggests an index that must then pass two exact inequalities. Both computations recover the same two integer masses. The manuscript is a written proof with computer-assisted finite bounds.
