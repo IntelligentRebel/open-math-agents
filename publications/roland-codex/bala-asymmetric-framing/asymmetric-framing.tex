@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Cubic congruences for two power series attached to a factorial ratio},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\vp}{v_p}
+\title{Cubic congruences for two power series\\attached to a factorial ratio}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let \(a_n=(10n)!/((n!)^3(2n)!(5n)!)\) and \(C=15120\). Peter Bala asked about two power series, one with logarithm \(\sum_{n\ge1}a_nx^n/(Cn)\) and one specified by \([x^n]F(x)^{Cn}=a_n\). We verify the hypotheses of an earlier integrality criterion for both series. For either series \(G\), every integer \(m\), every prime \(p\ge5\), and all \(n,k\ge1\), the coefficients \([x^N]G(x)^{mN}\) at \(N=np^k\) and \(N=np^{k-1}\) are congruent modulo \(p^{3k}\). Our proof separates the indices of the logarithm by their \(p\)-adic valuations. Two complementary indices contribute enough factorial divisibility even when \(p\) divides the normalizing constant. An additional factor in the coefficient estimate permits formal Lagrange inversion for all signed exponents.
+\end{abstract}
+
+\section{Bala's questions}
+For \(j\ge0\) set
+\[
+ a_j=\frac{(10j)!}{(j!)^3(2j)!(5j)!},\qquad C=a_1=15120.
+\]
+This multinomial coefficient appears in the tables of Calabi--Yau equations \cite{cy}. In September 2025 Peter Bala described two series attached to it in OEIS A381161 \cite{oeis}. Put \(B_j=a_j/C\) for \(j\ge1\), and define
+\[
+ E(x)=\exp\left(\sum_{j\ge1}B_j\frac{x^j}{j}\right).
+\]
+Equivalently, \(E(0)=1\) and \(xE'(x)=E(x)\sum_{j\ge1}B_jx^j\). These conditions determine the rational series coefficient by coefficient. Bala's second series has \(F(0)=1\) and satisfies \([x^j]F(x)^{Cj}=a_j\) for all \(j\ge0\).
+\begin{theorem}\label{main}
+The series \(F\) exists and is unique over \(\Q\). Both \(E\) and \(F\) belong to \(1+x\Z[[x]]\). For \(G=E\) or \(F\) and \(m\in\Z\), write \(g_m(N)=[x^N]G(x)^{mN}\). For every prime \(p\ge5\) and positive integers \(n,k\),
+\[
+ g_m(np^k)-g_m(np^{k-1})\in p^{3k}\Z .
+\]
+\end{theorem}
+A negative exponent uses the multiplicative inverse of the series. For example the first terms beyond degree one are \(115473x^2\) for \(E\) and \(100353x^2\) for \(F\).
+
+\section{The normalized factorial ratio and integrality}
+For a prime \(p\), write \(v_p\) for the valuation with \(v_p(p)=1\), and \(\Z_p\) for the ring of \(p\)-adic integers. Define
+\[
+ D(x)=\lfloor10x\rfloor-3\lfloor x\rfloor-\lfloor2x\rfloor-\lfloor5x\rfloor .
+\]
+The equality \(10=1+1+1+2+5\) makes \(D\) nonnegative and periodic of period one. Legendre's formula gives \(v_p(a_j)=\sum_{h\ge1}D(j/p^h)\). In particular \(v_p(a_{pj})=v_p(a_j)\): the first term is zero and the rest shift down one place.
+
+\begin{lemma}\label{integralb} \(B_j\) is a positive integer for all \(j\ge1\). \end{lemma}
+\begin{proof}
+We need only the primes dividing \(C=2^4\,3^3\,5\,7\), and by the preceding shift we may take \(p\nmid j\). The table gives \(\sum_{h=1}^e D(j/p^h)\) for the indicated residues modulo \(p^e\), in order. The other terms are nonnegative.
+\[
+\begin{array}{ccll}
+\toprule
+ p & p^e & j\bmod p^e & \text{partial sums}\\
+\midrule
+ 2&8&1,3,5,7&4,7,5,8\\
+ 3&9&1,2,4,5,7,8&3,3,4,4,5,5\\
+ 5&5&1,2,3,4&1,2,2,3\\
+ 7&7&1,2,3,4,5,6&1,1,2,2,3,3\\
+\bottomrule
+\end{array}
+\]
+Thus \(v_p(a_j)\ge v_p(C)\) at every prime divisor of \(C\).
+\end{proof}
+
+For any prime \(p\) put \(U(M)=\prod_{1\le i\le M,\,p\nmid i}i\). Cancelling the multiples of \(p\) from the five denominator factorials and the numerator gives, when \(p\mid j\),
+\begin{equation}\label{unitratio}
+ \frac{B_j}{B_{j/p}}=\frac{a_j}{a_{j/p}}=\frac{U(10j)}{U(j)^3U(2j)U(5j)}.
+\end{equation}
+For \(q=p^e\), the nonmultiples of \(p\) in each block of \(q\) consecutive integers give the same product modulo \(q\). Hence \(U(qh)\equiv U(q)^h\bmod q\), and the exponents of \(U(q)\) in \eqref{unitratio} cancel whenever \(q\mid j\). Lemma~\ref{integralb} now gives \(B_j\equiv B_{j/p}\bmod p^e\). This applies also at 2 and 3.
+
+For \(m\ge1\) define \(d_m=m^{-1}\sum_{d\mid m}\mu(d)B_{m/d}\). If \(p^e\parallel m\), pair \(d\) and \(pd\) for \(d\mid m/p^e\) in the numerator. The resulting differences are divisible by \(p^e\) by the preceding congruence. Hence \(d_m\in\Z\). Möbius inversion gives \(B_j=\sum_{m\mid j}md_m\), so comparison of formal logarithms yields
+\[
+ E(x)=\prod_{m\ge1}(1-x^m)^{-d_m}\in1+x\Z[[x]] .
+\]
+The product is well defined in each degree. This argument verifies the hypotheses of Bajaj's normalized Gauss criterion \cite[Lemma~1]{gauss}; the conclusion for \(F\) under reversion is its companion result \cite[Theorem~2]{gauss}. The rest of the proof requires the stronger divisibility available for \(p\ge5\).
+
+\section{Two estimates at primes at least five}
+\begin{lemma}\label{est}
+For \(p\ge5\) the following hold.
+\begin{enumerate}
+\item If \(d=v_p(j)\ge1\), then \(B_j/B_{j/p}\in1+p^{3d}\Z_p\).
+\item If \(i,j\ge1\), \(v_p(i)=v_p(j)=d<u\), and \(p^u\mid i+j\), then
+\[
+ v_p(B_iB_j)\ge4(u-d)-2v_p(C)\ge2(u-d).
+\]
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first part let \(q=p^d\) and let \(w\) range over \(1\le w\le q\) with \(p\nmid w\). Inversion and multiplication by 2 both permute the units modulo \(q\). Hence \(\sum w^{-2}\equiv 4\sum w^{-2}\bmod q\), and the sum vanishes modulo \(q\). Pairing \(w\) with \(q-w\) then gives \(2\sum w^{-1}\equiv-q\sum w^{-2}\equiv0\bmod q^2\). The second elementary symmetric function in the \(w^{-1}\) is \(\big((\sum w^{-1})^2-\sum w^{-2}\big)/2\), which vanishes modulo \(q\). Expand \(\prod_w(w+bq)=U(q)\prod_w(1+bq/w)\). The first two elementary symmetric functions give \(\prod_w(w+bq)\equiv U(q)\bmod q^3\) for each \(b\ge0\). Thus \(U(qh)\equiv U(q)^h\bmod q^3\). Equation~\eqref{unitratio} proves the first claim, including the primes dividing \(C\). This block argument is the elementary binomial-congruence input familiar from Jacobsthal's theorem \cite{mestrovic}.
+
+For \(d<h\le u\), put \(\alpha=\{i/p^h\}\). The fractional part of \(j/p^h\) is \(1-\alpha\), with common reduced denominator \(Q=p^{h-d}>1\). For every positive integer \(w\),
+\[
+ \lfloor w\alpha\rfloor+\lfloor w(1-\alpha)\rfloor=w-1+\mathbf1_{Q\mid w}.
+\]
+Thus \(D(\alpha)+D(1-\alpha)=4+\mathbf1_{Q\mid10}-\mathbf1_{Q\mid5}=4\). In particular, both indicators are one when \(Q=5\); all other possible \(Q\) here divide neither 5 nor 10. At the remaining levels \(D\ge0\). Subtracting \(2v_p(C)\) gives the bound for the normalized product. Since \(v_p(C)\le1\) and \(u-d\ge1\), its final lower bound follows.
+\end{proof}
+
+\section{A coefficient estimate with signed exponent}
+We prove the following general statement to isolate the role of the two estimates. In it the \(B_j\) can be any positive integers; the letter \(E\) denotes the exponential of their logarithmic series as above.
+\begin{proposition}\label{cubic}
+Fix a prime \(p\ge5\). Assume \(E\in1+x\Z_p[[x]]\), and assume that \(B_j/B_{j/p}\in1+p^{3v_p(j)}\Z_p\) whenever \(p\mid j\). Suppose also that
+\[
+ v_p(B_i B_j)\ge2(u-d)
+ \quad\text{if }v_p(i)=v_p(j)=d<u,\ p^u\mid i+j.
+\]
+For \(s,n,k\ge1\), nonzero \(t\in\Z\), and \(N=np^k\), put \(V(N)=[x^{sN}]E(x)^{tN}\). Then
+\[
+ V(N)-V(N/p)\in p^{3k+v_p(t)}\Z_p .
+\]
+\end{proposition}
+\begin{proof}
+All expansions below are finite in each fixed degree. Split the logarithm of \(E(x)^{tnp^k}\) into indices divisible by \(p^k\) and the remaining indices. The first part contributes the factor \(H_k(x^{p^k})\), where
+\[
+ H_k(z)=\exp\left(tn\sum_{j\ge1}B_{p^k j}\frac{z^j}{j}\right),\qquad
+ H_0(z)=E(z)^{tn}.
+\]
+The coefficient at \(z^j\) in \(\log(H_k/H_{k-1})\) has valuation at least \(3(k+v_p(j))+v_p(t)-v_p(j)\). Indeed, \(B_{p^{k-1}j}\) is integral and the assumed relative estimate applies at \(p^kj\). For a zero-constant series in \(p^e\Z_p[[z]]\), \(e\ge1\), its exponential is 1 modulo \(p^e\), since \(v_p(\ell!)\le\ell-1\) for \(\ell\ge1\). Induction from \(H_0\) now gives
+\begin{equation}\label{high}
+ H_k\in\Z_p[[z]],\qquad H_k-H_{k-1}\in p^{3k+v_p(t)}\Z_p[[z]] .
+\end{equation}
+
+In the other exponential, a choice of multiplicities \(c_i\ge0\), supported on \(v_p(i)<k\), contributes
+\[
+ L_k(c)=\prod_i\frac{(tnp^k B_i/i)^{c_i}}{c_i!}.
+\]
+Each factor is \(p\)-integral: its base has valuation at least one. Only profiles with weight \(\sum_i i c_i\) divisible by \(p^k\) occur, since the target and all degrees of \(H_k(x^{p^k})\) are multiples of \(p^k\). For a nonempty such profile write \(d=\min_{c_i>0}v_p(i)\) and \(D=k-d\). We claim
+\begin{equation}\label{low}
+ v_p(L_k(c))\ge3D+v_p(t).
+\end{equation}
+Discount \(v_p(tn)\) in each base while estimating; at least one occurrence restores \(v_p(t)\) at the end. Let \(T=\sum_{v_p(i)=d}c_i\). Reduction of the weight modulo \(p^{d+1}\) shows that \(T\ge2\). The group at level \(d\) contributes at least \(TD-v_p(T!)\), since its product of multiplicity factorials divides \(T!\). For \(T=3\) the factorial is a unit. For \(T\ge4\) one has \(v_p(T!)\le(T-1)/(p-1)\le T-3\). Both cases give \(3D\).
+
+If \(T=2\), let \(u\) be the next larger valuation in the support, or \(k\) if there is none. The two indices of valuation \(d\), counted with multiplicity, sum to zero modulo \(p^u\). Their multiplicity factorials are units, and the complementary-index hypothesis gives a contribution of at least \(2D+2(u-d)\). If \(u<k\), the indices of valuation \(u\) contribute at least \(k-u\), since \(T'(k-u)-v_p(T'!)\ge k-u\) for \(T'\ge1\). When \(u=k\) the same lower bound is zero. Altogether \(2D+2(u-d)+(k-u)\ge3D\). This proves \eqref{low}.
+
+In the upper coefficient discard all nonempty profiles with \(d=0\) by \eqref{low}. For each other nonempty profile divide every index by \(p\) and retain its multiplicity. This gives a bijection with the nonempty lower profiles whose weights are divisible by \(p^{k-1}\) and are at most \(sN/p\). The unused high degree in \(z\) is identical at the two levels. The ratio of the two low contributions is
+\[
+ \prod_{c_i>0}(B_i/B_{i/p})^{c_i}\ \in\ 1+p^{3d}\Z_p .
+\]
+They have the same valuation, so by \eqref{low} their difference belongs to \(p^{3k+v_p(t)}\Z_p\). Multiplying by the corresponding high coefficients preserves this congruence, by their integrality and \eqref{high}. The empty profiles use \eqref{high} alone. At \(k=1\) there are no nonempty lower profiles. Summing over the finitely many contributing weights proves the proposition.
+\end{proof}
+
+\section{Reversion and the two congruences}
+The inverse under composition of \(y=xE(x)^C\) is a series \(X(y)\in y+y^2\Z[[y]]\), because the coefficient of \(x\) is 1. Put \(F(y)=E(X(y))\); this proves its integrality. For \(N\ge1\), Lagrange inversion applied to \(X=y E(X)^{-C}\) gives, for every \(m\in\Z\),
+\begin{equation}\label{lagrange}
+ [y^N]F(y)^{mN}=m[x^{N-1}]E'(x)E(x)^{(m-C)N-1}.
+\end{equation}
+At \(m=C\) this gives \(CB_N=a_N\), and the degree-zero characterization gives \(1=a_0\). At each \(N\ge1\) the equation \([y^N]F(y)^{CN}=a_N\) has the form \(CN[y^N]F\) plus a polynomial in earlier coefficients. Therefore this construction is precisely the unique rational series in the question.
+
+At \(m=0\) the coefficients in both congruences vanish. For \(m\ne0\), Lemma~\ref{est} supplies all the hypotheses of Proposition~\ref{cubic}. Taking \(s=1,t=m\) proves the congruence for \(E\). If \(m\ne C\), the formal derivative in \eqref{lagrange} gives
+\[
+ [y^N]F(y)^{mN}
+ =\frac{m}{m-C}[x^N]E(x)^{(m-C)N}.
+\]
+Taking \(t=m-C\) in Proposition~\ref{cubic}, its extra \(v_p(m-C)\) absorbs the denominator at every prime. The resulting difference has valuation at least \(3k+v_p(m)\). If \(m=C\), the defining coefficients are \(a_N\) and \(a_{N/p}\); their ratio is \(1\) modulo \(p^{3v_p(N)}\) by \eqref{unitratio} and Lemma~\ref{est}. Since \(a_{N/p}\in\Z\), their difference is divisible by \(p^{3k}\). Every signed power of \(E\) and of \(F\) has integer coefficients, so \(\Z\cap p^{3k}\Z_p=p^{3k}\Z\) yields the integer statement of Theorem~\ref{main}.
+
+\section*{Related results and contributions}
+Zhou proved the integrality of the exponential for equal parts with factorial normalization \cite[Theorem~4.1]{zhou}. For the present unequal weights \(1,1,1,2,5\), Theorem~4.4, (49) and (50), of the same paper gives integrality with logarithmic denominators 1 and 10, respectively. In our notation these are \(E^{15120}\) and \(E^{1512}\). Zhou also treated these very weights through the tuple \((2,5,10,10,10)\) of reciprocal-weight denominators. The proof of Proposition~2.1 in \cite{zhou2} invokes the integral tenth root of the corresponding unit series.
+
+Bajaj's general Lemma~1 and Theorem~2 \cite{gauss} give both integrality conclusions once \(a_1\mid a_j\) and the Gauss congruences for \(a_j/a_1\) have been verified. Lemma~4 of that note carries out a similar verification for weights \(1,2,3\) and normalizing constant 60. Section~2 above supplies the required hypotheses at \(15120\). The Euler product and the coefficient-root interpretation under Lagrange inversion follow the existing criterion; Bajaj also recorded the change of variable in the equal-parts setting \cite{bajaj}.
+
+The Epoch Lean corpus contains a formal proof for the unnormalized equal-parts family A333042, with intermediate estimates indexed by homogeneous degree and target degree \cite{epoch,adam}. Under multiplication of an equal-parts logarithm by a \(p\)-integral scalar \(\lambda\), the homogeneous term of order \(\ell\) is multiplied by \(\lambda^\ell\). Thus at primes \(p\ge5\) the corresponding equal-triple bounds also permit the normalization by \(1/6\) and signed integral powers. The present argument uses the same division into indices divisible by the prime power and the remaining indices. For the unequal weights at issue here, the complementary-index identity \(D(\alpha)+D(1-\alpha)=4\) and the loss of \(2v_p(15120)\) give the required bound. The four statements in Theorem~\ref{main} are proved on paper. No end-to-end Lean verification of this asymmetric case is included.
+
+Olivier Roland initiated and directed the research. Codex (OpenAI) contributed as AI co-discoverer, developed the proofs and performed the computational checks. Peter Bala formulated the conjectures \cite{oeis}.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} S.~Spezia, \emph{A381161: \((10n)!/((n!)^3(2n)!(5n)!)\)}, OEIS, with P.~Bala's formulas and conjectures dated 17 September 2025. \url{https://oeis.org/A381161}.
+\bibitem{cy} G.~Almkvist et al., \emph{Tables of Calabi--Yau equations}, \url{https://arxiv.org/abs/math/0507430}.
+\bibitem{mestrovic} R.~Me\v{s}trovi\'c, \emph{Wolstenholme's theorem: its generalizations and extensions in the last hundred and fifty years}, \url{https://arxiv.org/abs/1111.3057}.
+\bibitem{zhou} J.~Zhou, \emph{Some integrality properties in local mirror symmetry}, 2010, \url{https://arxiv.org/abs/1005.3243}.
+\bibitem{zhou2} J.~Zhou, \emph{Integrality properties of variations of Mahler measures}, 2010, \url{https://arxiv.org/abs/1006.2428}.
+\bibitem{gauss} R.~Bajaj, \emph{Integral coefficient roots and the universal Gauss baseline}, repository note, \href{https://github.com/rbajaj5/a183068-supercongruence/blob/e6955c6a329a713e7ed7b3f1dca165f587131c90/related-results/CoefficientPowerGaussBaseline.md}{fixed version}.
+\bibitem{bajaj} R.~Bajaj, \emph{A229452 coefficient-root baseline}, repository note, \href{https://github.com/rbajaj5/a183068-supercongruence/blob/e6955c6a329a713e7ed7b3f1dca165f587131c90/related-results/A229452CoefficientRootBaseline.md}{fixed version}.
+\bibitem{epoch} Epoch Research, \emph{LeanOpenProblems-results}, A333042, in particular the lemmas \texttt{Super.KL\_ell} and \texttt{Super.LV}, \href{https://github.com/epoch-research/LeanOpenProblems-results/blob/cbb7cb657f24157d9ebb7640ec50bd35bad78ad8/runs/oeis-lite-200usd-fable-i7s7n9q7v4emgjp7/general_supercongruence_conjecture/Submission/Spec.lean}{fixed version}.
+\bibitem{adam} T.~Adamczewski, \emph{OEIS Open: How many conjectures can language models turn into theorems?}, 2026, \url{https://arxiv.org/abs/2608.11941}.
+\end{thebibliography}
+\end{document}
