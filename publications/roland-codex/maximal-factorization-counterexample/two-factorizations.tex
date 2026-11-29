@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two maximal factorizations of PSU(4,3) with no cross factorization},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newcommand{\PSU}{\operatorname{PSU}}
+\newcommand{\PSL}{\operatorname{PSL}}
+\newcommand{\SU}{\operatorname{SU}}
+\title{Two maximal factorizations of $\PSU(4,3)$\\with no cross factorization}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The finite simple group $\PSU(4,3)$ admits maximal factorizations with
+subgroup indices $(540,112)$ and $(280,162)$, while none of the four
+cross pairs factorizes the group. This answers a question of MathOverflow
+user \texttt{cryptomaniac}. We give a proof using unitary geometry and
+the published maximal-subgroup lists, together with two finite
+computations using the GAP table of marks and the ATLAS permutation representations.
+\end{abstract}
+
+\texttt{cryptomaniac} asked whether $M_1M_2=G=M_3M_4$ forces at least
+one mixed product $M_iM_j=G$ ($i\in\{1,2\}$, $j\in\{3,4\}$) when
+$G$ is finite simple and the four subgroups are pairwise nonconjugate
+and maximal \cite{mo}. The question reports checks for groups of order
+below $600{,}000$. Comments by \texttt{testaccount} and Sean Eberhard
+point to the maximal-factorization classification of Liebeck, Praeger
+and Saxl \cite{lps}; Eberhard discusses the alternating groups. Here
+the example is unitary, of order $3{,}265{,}920$. The two positive
+factor types occur in Li and Xia's classification tables
+\cite[Appendix A, Table A.3, rows 1 and 9]{lx}. These tables concern
+almost simple groups. In particular, a factorization for an outer
+extension need not hold in the simple socle
+\cite[Lemma~5.4]{lwx}. The calculations below are in the socle itself.
+The related Math Stack Exchange question asks about connectivity after
+isolated vertices are removed \cite{mse}. That question permits paths
+through additional subgroup classes and remains separate.
+
+\begin{theorem}
+Let $G=\PSU(4,3)$ on a nondegenerate four-dimensional Hermitian space
+over $\mathbb F_9$. Choose the following subgroups, in order:
+the stabilizer of a nonsingular one-space, the stabilizer of a totally
+isotropic two-space, the stabilizer of an isotropic one-space, and a
+maximal subgroup isomorphic to $\PSL(3,4)$. These are four pairwise
+nonconjugate maximals. Exactly the pairs $(1,2)$ and $(3,4)$ give $G$
+as a product.
+\end{theorem}
+
+\begin{proof}
+The projective special unitary group at these parameters is simple, and
+\[
+ |G|=3^6(3^2-1)(3^3+1)(3^4-1)/4=3{,}265{,}920.
+\]
+The respective indices and orders are as follows \cite{atlas,ctbl}.
+\begin{center}
+\begin{tabular}{crrl}
+\toprule
+Subgroup & Index & Order & Description\\
+\midrule
+$M_1$ & 540 & 6,048 & $\PSU(3,3)$\\
+$M_2$ & 112 & 29,160 & isotropic two-space stabilizer\\
+$M_3$ & 280 & 11,664 & isotropic one-space stabilizer\\
+$M_4$ & 162 & 20,160 & $\PSL(3,4)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Either of the two maximal-subgroup classes of index 162 may be used.
+For the geometric counts, let $s_d$ count all vectors of norm zero for a
+diagonal Hermitian form in dimension $d$. Thus $s_d$ counts the solutions of
+$\sum x_i^4=0$. Since a nonzero norm has four preimages,
+$s_0=1$ and $s_{d+1}=s_d+4(9^d-s_d)$. Thus $s_4=2241$, giving
+$2240/8=280$ isotropic one-spaces. The remaining
+$(9^4-1)/8-280=540$ one-spaces are nonsingular. For an isotropic
+one-space $t$, the Hermitian plane $t^\perp/t$ has four isotropic
+one-spaces, so four totally isotropic two-spaces pass through $t$.
+Each contains ten one-spaces, giving $280\cdot4/10=112$ two-spaces.
+Witt's lemma gives transitivity of the unitary group on each type.
+The special unitary group has the same orbits: stabilizers realize every
+norm-one determinant. For an isotropic subspace choose a hyperbolic
+pair adapted to it and scale the pair by $\lambda,\lambda^{-3}$,
+$\lambda\in\mathbb F_9^\times$; for a nonsingular one-space scale its
+generator by a norm-one scalar. Passing to the projective image retains
+these actions.
+The ATLAS lists no maximal subgroup of index below 540 apart from
+indices $112,126,162,280$. None of the three geometric indices has
+a smaller maximal index as a divisor. This proves the required
+maximalities; the distinct indices exclude conjugacy.
+
+For $H,K\le G$, $HK=G$ precisely when $H$ is transitive on $G/K$.
+To prove the first factorization, fix a nonsingular vector $v$ and put
+$W=v^\perp$. Every totally isotropic two-space meets $W$ in an
+isotropic one-space $t$, since the nondegenerate three-space $W$ has
+Witt index one. The group $\SU(W)$, acting identically on $v$, is
+transitive on the possible $t$. Fix one $t$ and a Witt basis
+$(e,u,f)$ of $W$ with $t=\langle e\rangle$, where $u$ is nonsingular
+and orthogonal to the hyperbolic pair. The diagonal maps with entries
+$(\lambda,\lambda^2,\lambda^{-3})$ lie in $\SU(W)$ for
+$\lambda\in\mathbb F_9^\times$. On $t^\perp/t$ in the full four-space
+they fix $v$ and scale $u$ by $\lambda^2$. The isotropic lines in this
+plane are represented by $v+cu$ with $c$ of one fixed nonzero norm.
+The squares $\lambda^2$ run over all four norm-one scalars and act
+transitively on these choices. Thus $M_1$ is transitive on the
+112 two-spaces, proving $M_1M_2=G$.
+
+For the second factorization, consider $M_4$ on the 280 isotropic
+one-spaces. Any point stabilizer has order dividing
+$\gcd(20{,}160,11{,}664)=144$. The maximal-subgroup orders in
+$\PSL(3,4)$ are $960,360,168,72$, and the subgroups of order $360$
+in this list are isomorphic to $A_6$ \cite{l3}. None of those orders
+is divisible by 144. The stabilizer therefore has order at most 72,
+so every orbit has size at least $20{,}160/72=280$. This proves
+transitivity and gives $M_4M_3=G$, hence $M_3M_4=G$ by inversion.
+
+If $M_iM_j=G$, then $M_i\cap M_j$ must have order
+$|G|/([G:M_i][G:M_j])$. For the pairs $(1,3)$, $(1,4)$ and $(2,3)$ this gives, respectively, $108/5$, $112/3$ and $729/7$. For $(2,4)$ the
+required order is 180. Any subgroup of that order in $M_4$ would
+lie in a maximal subgroup of order divisible by 180. The list above
+leaves only $A_6$, where an index-two subgroup is impossible by simplicity.
+This rules out all four cross products.
+\end{proof}
+
+\section*{Independent checks}
+Diagonal $G$-orbits on $G/H\times G/K$ correspond to the double cosets
+$H\backslash G/K$. The following are the sizes of these orbits from
+the ATLAS permutation representations \cite{atlas}, also obtained by
+decomposing products of rows in the GAP table of marks \cite{tom}.
+\begin{center}
+\begin{tabular}{lr@{\quad}lr}
+\toprule
+Indices & Orbit sizes & Indices & Orbit sizes\\
+\midrule
+540, 112 & 60,480 & 540, 280 & 15,120 and 136,080\\
+280, 162 & 45,360 & 540, 162 & 19,440 and 68,040\\
+112, 280 & 1,120 and 30,240 & 112, 162 & 9,072 and 9,072\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the table of marks, the four classes in the theorem are
+$374,380,375,376$, respectively. Marks count fixed points, so the
+coordinatewise product of the two mark rows is the mark vector of the
+product action. Decomposing this vector in the basis of transitive rows
+gives the orbit multiplicities and sizes.
+
+For the permutation verification, take the same standard generators of
+the extension $E=\mathrm U_4(3){:}D_8$ on its published sets of sizes
+$540,112,280,324$. Here $D_8$ is the dihedral group of order eight.
+The perfect simple normal subgroup $G$ equals $E''$: it lies in $E''$
+and the quotient has trivial second derived group. On the last set $G$
+has two orbits of size 162; use the one containing the first point.
+The four selected actions are primitive. Restricting the action on a
+second set to a point stabilizer from the first gives the diagonal
+orbits after multiplying its orbit sizes by the size of the first set.
+The accompanying native GAP and Python programs implement the two
+checks independently.
+
+\paragraph{Contributions.}
+Olivier Roland initiated and directed the research. Codex (OpenAI)
+contributed to the mathematical co-discovery, proof and verification.
+
+\begin{thebibliography}{9}
+\bibitem{mo} \texttt{cryptomaniac}, \emph{A query about factorizable simple groups},
+MathOverflow 509580 (2026).
+\url{https://mathoverflow.net/questions/509580}.
+\bibitem{mse} \texttt{cryptomaniac}, related question and discussion on the factorization graph, Mathematics Stack Exchange 5129673.
+\url{https://math.stackexchange.com/questions/5129673}.
+\bibitem{lps} M. W. Liebeck, C. E. Praeger and J. Saxl,
+\emph{The maximal factorizations of the finite simple groups and their
+automorphism groups}, Mem. Amer. Math. Soc. 86 (1990), no.~432.
+\url{https://doi.org/10.1090/memo/0432}.
+\bibitem{lx} C. H. Li and B. Xia, \emph{Factorizations of almost simple groups with a solvable factor, and Cayley graphs of solvable groups}, Appendix A. \url{https://arxiv.org/abs/1408.0350}.
+\bibitem{lwx} C. H. Li, L. Wang and B. Xia, \emph{Factorizations of almost simple unitary groups}. \url{https://arxiv.org/abs/2106.04278}.
+\bibitem{atlas} J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker and
+R. A. Wilson, \emph{Atlas of Finite Groups}, Oxford, 1985.
+R. A. Wilson et al., online ATLAS of Finite Group Representations,
+\href{https://brauer.maths.qmul.ac.uk/Atlas/clas/U43/U43.html}{unitary group $\mathrm U_4(3)$ and its standard permutation representations}.
+\bibitem{ctbl} T. Breuer, GAP Character Table Library,
+\href{https://www.math.rwth-aachen.de/~Thomas.Breuer/ctbllib/ctbltoc/data/U4(3).html}{ATLAS maximal subgroups of $\mathrm U_4(3)$}.
+\bibitem{l3} T. Breuer, GAP Character Table Library,
+\href{https://www.math.rwth-aachen.de/~Thomas.Breuer/ctbllib/ctbltoc/data/L3(4).html}{ATLAS maximal subgroups of $\mathrm L_3(4)$}.
+\bibitem{tom} T. Merkwitz, RWTH Aachen, GAP Tables of Marks Library, \texttt{U4(3)} in
+\href{https://github.com/gap-packages/tomlib/blob/b47e974088d0a351fe0c15f37af0aa3ee4af5751/data/tmunit.tom}{\texttt{tmunit.tom}, revision \texttt{b47e9740}}.
+\end{thebibliography}
+\end{document}
