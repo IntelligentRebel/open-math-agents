@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\dens}{\overline{\mathrm{dens}}}
+\title{Decimal digit powers preserve irrationality for a density-one set of even exponents}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Replace every digit $d$ in a decimal expansion by the ordinary decimal word for $d^k$.
+Mathlove asked if this operation sends every irrational expansion to an irrational expansion for every even $k\ge4$.
+We prove this for a set of relative natural density one among the even exponents. Up to exponent $2X$, at most $O(X^{\log_{10}4})$ indices fail our sufficient decoding condition, uniformly for all input expansions.
+We also prove Hagen von Eitzen's subordinate conjecture that one digit power can end in another, at an exponent $k\ge3$, only when the digits coincide or the shorter power is $1$.
+\end{abstract}
+
+\section{The encoding}
+For $k\ge1$ write $f_k(d)$ for the decimal representation of $d^k$ with no leading zeros, with $f_k(0)=0$, a word of length one. Extend $f_k$ to finite or infinite strings by concatenation. Say the code is \emph{uniquely decipherable} if $f_k(U)=f_k(V)$ for finite digit strings implies $U=V$.
+Mathlove gave a counterexample at $k=2$, observed the affirmative answer for odd $k\ge3$, and posed the case of even $k\ge4$ \cite{mo,mse}. Von Eitzen proved the cases $4,6,8$ via a sufficient suffix condition called Property~X and distinguished two conjectures \cite{hve}. Our first theorem concerns the original rationality question.
+\begin{theorem}\label{main}
+For a set of positive integers $n$ of natural density one, $f_{2n}$ is uniquely decipherable. For every such $n$ and every infinite decimal digit string $a$, if $0.f_{2n}(a)$ is rational then $0.a$ is rational.
+\end{theorem}
+Natural density is computed on the exponent index $n$, before any digit string is chosen. The theorem leaves open whether there are any exceptional even exponents $k\ge4$.
+
+For a finite word on decimal digits, call a digit \emph{binary} if it is 0 or 1. For each $d=2,\ldots,9$ trim the maximal string of terminal binary digits from $f_k(d)$. Call the remaining word $P_d$.
+\begin{lemma}\label{dec}
+If the eight $P_d$ are nonempty and no $P_d$ is a suffix of $P_e$ for distinct $d,e$ (equality included), then $f_k$ is uniquely decipherable.
+\end{lemma}
+\begin{proof}
+In a finite encoded word which contains a nonbinary digit, ignore the terminal run of binary digits. The truncated word ends with $P_d$, where $d$ is the last token other than $0,1$. Suffix incomparability determines $d$ uniquely. Its original removed tail consumes a known initial part of the ignored run; the rest consists of uniquely determined singleton tokens. This determines the boundary before $d$. Repeat on the preceding word. A residual word consisting only of binary digits decodes entirely into singletons since every $P_d$ is nonempty.
+\end{proof}
+
+\section{Bounding the exceptional set}
+Let $E(X)$ count $1\le n\le X$ for which the condition of Lemma~\ref{dec} fails at $k=2n$. We prove
+\begin{equation}\label{bound}
+E(X)=O\bigl(X^{\log_{10}4}\bigr).
+\end{equation}
+Write $v_5$ for the exponent of 5 in a nonzero integer. For each $d\in\{2,3,4,6,7,8,9\}$ put $c_d=v_5(d^4-1)$. For $T>c_d$, the order of $d^2$ modulo $5^T$ is at least $5^{T-c_d}$. Indeed, if $d^{2j}\equiv1\pmod{5^T}$ then $v_5(d^{4j}-1)=c_d+v_5(j)$ by odd-prime lifting of the exponent. This elementary identity follows by factoring the difference of powers for multipliers prime to 5, and then using the binomial expansion of $(1+5^i t)^5$ for $5\nmid t$, $i\ge1$.
+
+Work in an interval $Y<n\le 2Y$ and take $T=\lfloor\log_{10}Y\rfloor$ and $L=\lfloor Y/10\rfloor$. Throughout the argument $Y$ is sufficiently large, which discards only an absolute initial interval. At least $T$ trailing binary digits in $d^{2n}$ restrict its residue modulo $5^T$ to at most $2^T$ possibilities. Each residue occurs at most once per period. Thus at most
+\[
+ O\bigl(Y(2/5)^T+2^T\bigr)
+\]
+indices have a tail this long for any digit. The omitted digit $5$ ends in $5$ and contributes none.
+
+Now fix distinct digits $d,e\ge2$ and fix two terminal binary strings of lengths $r,s<T$, with numerical values $a,b$ (allow empty strings). Consider indices with these actual tails at which the trimmed words are suffix-comparable. Write
+\[
+ d^{2n}=10^rD+a,\qquad e^{2n}=10^sE+b.
+\]
+For $Y$ sufficiently large all eight trimmed words with tails this short have length at least $L$, since even the shortest original word has more than $2Y\log_{10}2$ digits. Thus suffix comparability forces $D\equiv E\pmod{10^L}$ and in particular
+\begin{equation}\label{mod}
+ A u^n-B v^n\equiv C\pmod {5^L},\qquad
+ u=d^2,\quad v=e^2,\quad A=10^s,\quad B=10^r,\quad C=Aa-Bb .
+\end{equation}
+Relabel the digits if necessary so that $5\nmid u$. We show that for fixed tails the number of these indices in $(Y,2Y]$ is bounded by an absolute constant, independently of the tails and $Y$.
+
+When $5\nmid v$, suppose three distinct indices $n_1<n_2<n_3$ satisfy \eqref{mod} in a subinterval of length at most $Y/200$. Let $M$ have the three rows $(1,u^{n_i},v^{n_i})$. Multiplying the second column by $A$ and using the congruence shows $5^L\mid A\det M$. Remove the unit factors $u^{n_1}$ and $v^{n_1}$ from the last two columns. The resulting integer determinant $D_0$ is still divisible by $5^{L-s}$. It is nonzero: the three points $(u^{n_i-n_1},v^{n_i-n_1})$ lie on $t\mapsto t^{\log(v)/\log(u)}$, which is strictly convex or strictly concave because $u,v>1$ are distinct. They therefore cannot be collinear. On the other hand
+\[
+  |D_0|\le6(uv)^{Y/200}\le 6(81^2)^{Y/200}<5^{L-s}
+\]
+for all sufficiently large $Y$, uniformly in $s<T$. The last inequality follows from $\log(81^2)/200<\log(5)/10$ and $s=O(\log Y)$. This contradicts divisibility. Partitioning $(Y,2Y]$ into 200 subintervals of length $Y/200$ bounds the number of such indices by 400.
+
+In the other case $v=25$. The term $v^n$ vanishes modulo $5^L$. Two distinct qualifying indices $n,m$ would give $5^{L-s}\mid u^{|n-m|}-1$. Yet $v_5(u^{|n-m|}-1)\le c_d+v_5(|n-m|)$, by squaring and using the lifting identity above, and $c_d+\log_5(2Y)<L-s$ for large $Y$. Thus each pattern in this case contributes at most one index.
+
+There are fewer than $2^T$ strings of length less than $T$ over the two symbols, so the short-tail patterns for all pairs contribute $O(4^T)$ indices. With our choice of $T$, the total in $(Y,2Y]$ is $O(Y^{\log_{10}4})$, since $Y(2/5)^T\le(5/2)Y^{\log_{10}4}$. Summing over dyadic intervals proves \eqref{bound}. Its exponent is strictly less than one, proving the finite-word part of Theorem~\ref{main}.
+
+The number of congruence zeros in a short interval is an instance of the classical recurrence-zero method. See van der Poorten and Shparlinski \cite[\S3, formula (7)]{vand}, citing Shparlinski \cite{shp}. We include the special-case determinant proof to make the uniform dependence on the variable tails explicit. For each \emph{fixed} pattern, Bugeaud and Evertse's $S$-part bound \cite[Theorem~1.1]{be} even implies that only finitely many indices give a collision: the nondegenerate recurrence $A u^n-Bv^n-C$ has distinct positive roots and at least one $5$-adic unit root (omit the constant root if $C=0$). It has at most finitely many zeros by dominance; its nonzero terms grow at most exponentially, whereas divisibility coming from a suffix collision gives $5$-adic valuation linear in $n$ for fixed tails. For the decimal question the trailing strings change with the exponent. The determinant estimate above is uniform over these strings.
+
+The implication from finite decipherability to periodicity reflection is classical; it is part of the characterization in Devolder, Latteux, Litovsky and Staiger \cite[Theorem~1.8]{dlls}. For completeness, suppose the output is eventually periodic with period $p$. Beyond the preperiod, one residue class of token boundaries modulo $p$ occurs infinitely often. Split the input at consecutive visits to that phase. The images of the intervening nonempty words are powers of the same cyclically shifted period word, so any two of their images commute. Unique decipherability implies the two input words commute. Commuting nonempty finite words are powers of a common primitive word (the classical commutation lemma for words \cite{lothaire}). In particular, starting with the first interval, all interval words are powers of its primitive root. The input is eventually periodic. A decimal string represents a rational number exactly when it is eventually periodic, including either representation of a terminating decimal. This proves Theorem~\ref{main}.
+
+\section{The direct suffix conjecture}
+\begin{theorem}
+For all integers $k\ge3$ and all decimal digits $a,b$, if $f_k(a)$ is a suffix of $f_k(b)$, then $a=b$ or $a=1$.
+\end{theorem}
+This is Conjecture~2 of von Eitzen \cite{hve}, who reported a finite bound exceeding $10^{51}$. It concerns a single pair of codewords. His stronger Conjecture~1 on Property~X remains separate.
+\begin{proof}
+For unequal digits in a suffix relation we must have $a<b$: the lengths are nondecreasing, and equal lengths would force equality of the powers. The digit 0 cannot occur as the last digit of any nonzero digit power. The case $a=1$ is allowed. Equality of last digits forces equal parity, and also excludes pairs with exactly one digit divisible by 5. The remaining pairs $a,b$ satisfy
+\[
+ v_5(b^4-a^4)=1\quad\text{for }(2,4),(2,6),(2,8),(3,7),(3,9),(4,6),(4,8),(7,9),
+ \quad v_5(8^4-6^4)=2 .
+\]
+These values follow by direct subtraction. Put $m=\lfloor k\log_{10} a\rfloor+1$. A suffix forces $5^m\mid b^k-a^k$, and thus $5^m\mid b^{4k}-a^{4k}$. Lifting the exponent gives $m\le 2+v_5(k)\le 2+\log_5 k$. But $m>k\log_{10}2>0.3k$ and $0.3k>2+\log_5 k$ for $k\ge20$ (check at 20, and compare derivatives thereafter). For $3\le k<20$ subtracting the powers for the nine listed pairs and reducing modulo $10^m$ gives no zero. The accompanying short Python program reproduces the finite check.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{mo} mathlove, question on rationality of concatenated decimal digit powers, MO 151131, 2013. \url{https://mathoverflow.net/q/151131}.
+\bibitem{mse} mathlove, original Mathematics Stack Exchange discussion, 2013. \url{https://math.stackexchange.com/q/585537}.
+\bibitem{hve} Hagen von Eitzen, answer to Mathematics Stack Exchange 585537, 2016. \url{https://math.stackexchange.com/a/1940692}.
+\bibitem{dlls} J. Devolder, M. Latteux, I. Litovsky and L. Staiger, \emph{Codes and infinite words}, Acta Cybernetica 11 (1994), 241--256. \url{https://acta.bibl.u-szeged.hu/12532/}.
+\bibitem{lothaire} M. Lothaire, \emph{Combinatorics on Words}, Cambridge University Press, Chapter~1.
+\bibitem{vand} A. J. van der Poorten and I. E. Shparlinski, \emph{On the number of zeros of exponential polynomials and related questions}, Bull. Austral. Math. Soc. 46 (1992), 401--412. \url{https://doi.org/10.1017/S0004972700012065}.
+\bibitem{shp} I. E. Shparlinski, \emph{Number of different prime divisors of recurrence sequences}, Math. Notes 42 (1987), 773--780. \url{https://doi.org/10.1007/BF01138309}.
+\bibitem{be} Y. Bugeaud and J.-H. Evertse, \emph{$S$-parts of terms of integer linear recurrence sequences}, \url{https://arxiv.org/abs/1611.00485}.
+\end{thebibliography}
+\noindent\small Olivier Roland initiated and directed the research. Codex (OpenAI) contributed the mathematical discovery, proofs and computational checks. These are written proofs.
+\end{document}
