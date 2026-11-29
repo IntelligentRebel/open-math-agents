@@ -1,0 +1,30 @@
+import Triangular
+
+namespace Hanna.Certificate
+
+__BLOCKS__
+
+noncomputable def witness : PowerSeries ℚ := PowerSeries.mk fun j =>
+  (((blockAt (j/16))[j%16]?.getD 0 : ℤ) : ℚ)
+
+def lastValue : ℤ := __LAST__
+
+theorem last_coefficient : PowerSeries.coeff 526 witness = (lastValue : ℚ) := by
+  rw [witness,PowerSeries.coeff_mk]
+  congr 1
+
+theorem last_positive : 0 < PowerSeries.coeff 526 witness := by
+  rw [last_coefficient]
+  norm_num [lastValue]
+
+open PowerSeries in
+theorem residual_suffices
+    (residual : (X : PowerSeries ℚ)^528 ∣ (∑ n ∈ Finset.range 528,
+      X^n * (1 + X^n*witness)^n * ((1 + X^(n+1)*witness)^(n+1))⁻¹) - 1) :
+    ¬ (type_of% @OMA.S_oeis_a354124.main) :=
+  Hanna.finite_disproof witness residual last_positive.le
+
+#print axioms last_coefficient
+#print axioms last_positive
+#print axioms residual_suffices
+end Hanna.Certificate
