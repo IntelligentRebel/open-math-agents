@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Prime order and a density bound for the Funnel sequence},pdfauthor={Olivier Roland and Codex (AI system by OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\pred}{\operatorname{pred}}
+\title{Prime order and a density bound for the Funnel sequence}
+\author{Olivier Roland \and Codex (AI system by OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+The Funnel sequence, OEIS A372368, uses two rules to select unused integers. Its authors asked whether it is a permutation and observed that its prime terms appear in increasing order, even though either rule can introduce a prime. We prove the order assertion and show that every integer whose largest prime factor is at least its square root occurs. In particular, all primes and all products of two primes occur, and the range has lower natural density at least $\log 2$. Surjectivity remains open.
+\end{abstract}
+
+\section{The two selection rules}
+David James Sycamore and Michael De Vlieger introduced A372368 in 2024 \cite{OEIS}; De Vlieger called it the Funnel sequence \cite{notes}. Begin with $a(1)=1$. Write $\rad(1)=1$, take $1$ as the empty primorial, and let $P(t)$ denote the largest prime factor of $t>1$. At each stage apply one of the following rules to the previous term $t$.
+\begin{itemize}
+\item[(A)] If $\rad(t)$ is a primorial, take the least prime that has not yet appeared as a term.
+\item[(B)] Otherwise put $q=\pred(P(t))$, the prime immediately below $P(t)$, and take the least positive multiple of $q$ that has not yet appeared as a term. We call $q$ the selected prime of that B-step.
+\end{itemize}
+The predecessor in (B) exists because a power of $2$ has primorial radical. Both rules have infinitely many candidates before deletion of the finite prefix, so the sequence exists and has distinct positive terms. Write $\mathcal R$ for its range. The prime term in (A) is distinguished from a prime factor of a composite term.
+
+\begin{theorem}\label{main}
+Every prime occurs in the Funnel sequence, and its prime terms are strictly increasing. For every prime $r$ and every integer $1\le k\le r$, one has $rk\in\mathcal R$. Consequently $\mathcal R$ contains every semiprime, including prime squares, and
+\[
+\liminf_{x\to\infty}\frac{|\mathcal R\cap[1,x]|}{x}\ \ge\ \log 2.
+\]
+\end{theorem}
+
+\section{Why larger primes cannot arrive first}
+
+\begin{lemma}\label{barrier}
+Let $s\ge3$ be a prime and let $u,v$ be the next two primes after $s$. In every prefix that omits $s$ as a term, every prime factor of every term is less than $v$.
+\end{lemma}
+\begin{proof}
+Suppose there is a first offending term in such a prefix. Rule (A) would choose a prime at most $s$. Under (B) its selected prime $q$ is at most $s$, because the largest prime factor of the preceding term is less than $v$. If $q=s$, the least unused positive multiple of $s$ is $s$ itself. Thus the offending term must be $qm$ with $q<s$, and $m\ge v$ since it has a prime factor at least $v$. Since $qu<qm$, the multiple $qu$ has already occurred. Its radical has just the two prime divisors $q,u$ with $u\ge5$, so it is not a primorial. Its next term was therefore selected by (B) with prime $s$, and was $s$ because the prefix omitted $s$. This contradiction proves the lemma.
+\end{proof}
+
+The sequence begins $1,2,3$. For a missing prime $s\ge3$, (A) cannot produce a prime greater than $s$. If (B) produced such a prime $r$, its selected prime would have to equal $r$, and the preceding term would have a prime factor at least the prime immediately after $r$. This would be at least the second prime after $s$, contrary to Lemma~\ref{barrier}. Thus no prime term precedes a smaller missing prime. The existence of every prime term follows below. Lagarias, Rains and Sloane establish a prime-order property for the distinct greedy rule defining the EKG sequence \cite[Lemma 2]{EKG}.
+
+\section{A descending argument for coverage}
+
+For a prime $r\ge5$ and $1\le k\le r$, the number $rk$ has largest prime factor $r$ and its radical is not primorial. Indeed, put $D=\prod_{\ell<r,\,\ell\text{ prime}}\ell$. Since $D-1>1$ has no prime factor below $r$, we have $D>r$. A primorial radical for $rk$ would require $D\mid k$. Thus each term $rk$ in this range, once present, is immediately followed by a B-step selecting $\pred(r)$.
+
+If a prime $q$ is selected by at least $h$ B-steps, then $q,2q,\ldots,hq$ all occur. Otherwise a missing multiple $jq$ with $j\le h$ would keep each of the $h$ distinct chosen multiples below $jq$, whereas there are only $j-1$ such positive multiples. It follows that whenever the entire segment $r,2r,\ldots,r^2$ is present for a prime $r\ge5$, the first $r$ multiples of $\pred(r)$ are present. In particular the same segment property holds at $\pred(r)$.
+
+There are infinitely many B-steps: a tail consisting only of A-steps would contain a prime greater than $2$, which forces a B-step immediately afterward. Denote the successive B-selected primes by $b_1,b_2,\ldots$. We show that the segment property holds for arbitrarily large primes.
+
+If a prime $q$ occurs infinitely often among the $b_i$, then all its multiples occur. For each prime $r>\max(q,3)$, all the terms $qr^j$, $j\ge1$, occur. They have largest prime factor $r$ and two distinct prime factors, the larger at least $5$, so they force infinitely many selections of $\pred(r)$. Hence all multiples of $\pred(r)$ occur for arbitrarily large $r$.
+
+Otherwise $b_i\to\infty$, since only finitely many primes lie below any given bound. Choose a position $i$ at which $q=b_i$ is the minimum of its tail. Such minima exist arbitrarily far out and their values are unbounded. Take $q\ge5$ and write $qm$ for the actual value at this B-step. If $m\le q$, the observation above would force the immediately following step to be a B-step selecting $\pred(q)<q$. This would contradict the choice of $i$. Thus $m>q$, and minimality of $qm$ among new multiples implies that $q,2q,\ldots,q^2$ have all already occurred.
+
+Descending from an arbitrarily large such prime gives the segment property for every $r\ge5$ and for $r=3$. For completeness, the cases $r=2,3$ also follow directly: the first ten terms are $1,2,3,4,5,6,7,10,9,8$. Every prime now occurs. For $t>1$ with $P(t)\ge\sqrt{t}$, take $r=P(t)$ and $k=t/r\le r$.
+
+Finally, for every prime $\sqrt{x}<r\le x$, all $\lfloor x/r\rfloor$ positive multiples of $r$ up to $x$ lie in $\mathcal R$. These sets are disjoint as a product of two primes greater than $\sqrt{x}$ exceeds $x$. Mertens' estimate \cite{M} $\sum_{p\le x}1/p=\log\log x+C+o(1)$ gives
+\[
+ |\mathcal R\cap[1,x]|\ \ge\sum_{\substack{\sqrt{x}<r\le x\\r\text{ prime}}}\!\lfloor x/r\rfloor
+ \ \ge\ x\bigl(\log 2+o(1)\bigr)-\pi(x).
+\]
+Since $\pi(x)=o(x)$, this proves the density bound in Theorem~\ref{main}. This density concerns the set of attained values, regardless of how late each value first appears.
+
+\paragraph{Contributions.} Olivier Roland initiated and directed the research. Codex, an AI system by OpenAI, contributed as co-discoverer and developed the proofs.
+
+\begin{thebibliography}{9}
+\bibitem{OEIS} D. J. Sycamore and M. De Vlieger, entry A372368, \emph{The On-Line Encyclopedia of Integer Sequences}, 28 April 2024. \href{https://oeis.org/A372368}{oeis.org/A372368}.
+\bibitem{notes} M. De Vlieger, \emph{Notes on this sequence}, supplement to A372368. \href{https://oeis.org/A372368/a372368.txt}{OEIS author's notes}.
+\bibitem{EKG} J. C. Lagarias, E. M. Rains and N. J. A. Sloane, \emph{The EKG sequence}, Experimental Mathematics \textbf{11} (2002), 437--446. \href{https://arxiv.org/abs/math/0204011}{arXiv:math/0204011}.
+\bibitem{M} F. Mertens, \emph{Ein Beitrag zur analytischen Zahlentheorie}, Journal f\"ur die reine und angewandte Mathematik \textbf{78} (1874), 46--62.
+\end{thebibliography}
+\end{document}
