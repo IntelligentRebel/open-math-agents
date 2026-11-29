@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=.94in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{A uniform dominant pole for Kimberling's signed floor series}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}\maketitle
+\begin{abstract}
+In 2017 Clark Kimberling conjectured that the successive coefficient ratios of an inverse floor series converge for every real slope in $[3/2,5/3)$ and that their limit tends to the square of the plastic number at the right endpoint. We prove both assertions. Four initial floor increments and a classical zero bound for bounded-coefficient series isolate a single simple positive pole throughout the interval. We give an alternative certificate using eight polynomials with integer coefficients.
+\end{abstract}
+Put $S_r(z)=\sum_{j\ge0}\lfloor(j+1)r\rfloor(-z)^j$ and write $1/S_r(z)=\sum_{j\ge0}c_j(r)z^j$ near zero. All power series used before inversion converge on the open unit disk.
+\begin{theorem}
+For every $3/2\le r<5/3$ the ratios $c_{j+1}(r)/c_j(r)$ are eventually defined and have a limit $L(r)>0$. As $r\uparrow5/3$, $L(r)$ tends to the unique positive solution $\Phi$ of $1/\Phi=(\Phi-1)^2$.
+\end{theorem}
+Let $R=2/3$ and $b_j(r)=\lfloor(j+1)r\rfloor-\lfloor jr\rfloor$. Each $b_j$ equals 1 or 2. Multiplying $S_r$ by $1+z$ gives $B_r(z)=\sum_{j\ge0} b_j(r)(-z)^j$. \paragraph{Four increments and Jensen's bound.}
+For every admissible $r$, $b_0,b_1,b_2,b_3=1,2,1,2$. For $0<x<1$, bounding all later even increments by 2 and odd increments from below by 1 gives
+\[
+ B_r(x)\le 1-2x+x^2-2x^3+ x^4\frac{2-x}{1-x^2}
+ =\frac{1-2x+x^4+x^5}{1-x^2}.
+\]
+At $x=13/21$ the majorant equals $-1331/2518992$. Hence $B_r$ has a positive zero below $13/21$. Now $F_r=(1+z)B_r$ has constant coefficient 1 and every other coefficient has modulus at most 1, because it is a signed difference of two increments. For such series the classical two-zero bound of Beaucoup, Borwein, Boyd and Pinner forbids two zeros, counting multiplicity, in the open disk of radius $d=\sqrt{2}/3^{3/4}$. To recall the argument, at $0<t<1$ Parseval bounds the mean square on $|z|=t$ by $(1-t^2)^{-1}$. Jensen's formula and the arithmetic-geometric mean inequality give $\prod_{|a|<t}t/|a|\le (1-t^2)^{-1/2}$ over zeros $a$ with multiplicity, by continuity if a boundary zero occurs. At $t=\sqrt{2/3}$ two zeros of modulus strictly below $d$ would violate the bound. Since $27\cdot13^4<4\cdot21^4$, we have $13/21<d$. The positive zero is therefore simple and separated from every other zero. This gives the desired pole isolation directly, with $13/21$ in place of the radius $R$ used in the coefficient estimate below.
+
+\paragraph{Independent finite certificate at the larger radius $R$.}
+If $P$ is the truncation of $B_r$ at $j=11$, the closed disk of radius $R$ has $|B_r-P|\le 6R^{12}$. Each floor up to $\lfloor12r\rfloor$ is right-continuous and can change only at a fraction of denominator at most 12. Enumerating these fractions yields exactly the eight left endpoints in the table. Each row applies up to, and excluding, the next endpoint, with $5/3$ excluded from the final row.
+\begin{center}\small
+\begin{tabular}{r l r r}
+Left endpoint & Twelve increments & Disk zeros & Lower bound $m$\\\hline
+$3/2$ & 121212121212 & 1 & 11056601097\\
+$17/11$ & 121212121221 & 1 & 10002812937\\
+$14/9$ & 121212122121 & 1 & 7823482377\\
+$11/7$ & 121212212121 & 1 & 3890433417\\
+$19/12$ & 121212212122 & 1 & 4152302985\\
+$8/5$ & 121221212212 & 1 & 137867625\\
+$13/8$ & 121221221212 & 1 & 931261545\\
+$18/11$ & 121221221221 & 1 & 633922665
+\end{tabular}\end{center}
+Here $m$ bounds $3^{22}(|P(z)|^2-(6R^{12})^2)$ from below on $|z|=R$. We give the exact integer and rational operations defining the table. The accompanying short Python script reproduces every entry using only the standard library.
+
+For the zero count, set $Q(w)=3^{11}P(Rw)$ and $Q^*(w)=w^dQ(1/w)$, $d=\deg Q$. With $a=Q(0)$ and $b$ its leading coefficient, replace $Q$ by $aQ-bQ^*$ if $|a|>|b|$ and by $(bQ-aQ^*)/w$ if $|a|<|b|$. Divide by the coefficient gcd and repeat to constant degree. All comparisons are strict here. The number of second replacements is the disk count. Indeed a boundary zero would survive every replacement, which the terminal nonzero constant excludes. On the unit circle $|Q|=|Q^*|$, and Rouch\'e's theorem preserves the zero count before the division by $w$ in the second replacement. In each case the term with larger multiplier is the multiple of $Q$.
+
+For the margin, use $w_j=b_j(-2)^j3^{11-j}$ and let $x=(1+\cos\theta)/2$. Form the polynomial
+\[
+D(x)=\sum_j w_j^2-2^{26}
++2\sum_{k=1}^{11}T_k(2x-1)\sum_{j=0}^{11-k}w_jw_{j+k}.
+\]
+This equals $3^{22}(|P(Re^{i\theta})|^2-(6R^{12})^2)$, since $3^{11}6R^{12}=2^{13}$. If $D(x)=\sum d_jx^j$, its degree-eleven Bernstein coefficients are $u_k=\sum_{j=0}^k d_j\binom{k}{j}/\binom{11}{j}$. Bisect twice by de Casteljau midpoint subdivision. The smallest coefficient on the four quarters is the $m$ displayed. Positivity follows since Bernstein basis functions are nonnegative and sum to one.
+
+Rouch\'e's theorem now gives $B_r$ exactly one zero in the disk, counted with multiplicity, and no zero on the circle. The zero $s(r)$ is real by complex conjugation and positive since $B_r(x)>0$ for $-R\le x\le 0$. It is simple. The numerator of $1/S_r=(1+z)/B_r$ is nonzero at $s(r)$. Subtract the principal pole in the form $K_r/(1-z/s(r))$, where $K_r\ne0$. The remainder is analytic on a neighborhood of the closed disk, so Cauchy's estimate gives $c_j(r)=K_rs(r)^{-j}+O_r(R^{-j})$. This proves the ratio assertion and $L(r)=1/s(r)$.
+
+For the one-sided limit define $f_0=0$, $f_j=\lceil5j/3\rceil-1$ for $j\ge1$. Every fixed $\lfloor jr\rfloor$ eventually equals $f_j$ as $r\uparrow5/3$. The geometric tail bound for the increments proves uniform convergence of $B_r$ on $|z|\le R$ to the series $B_-$ obtained from the increments of $f_j$. The first increment is 1 and the subsequent increments repeat $2,1,2$. Hence
+\[
+ B_-(z)=\frac{1-2z+z^2-z^3}{1+z^3}.
+\]
+The numerator is strictly decreasing on the real axis and has opposite signs at $0$ and $R$. Its root $s\in(0,R)$ is the unique possible accumulation point of the positive numbers $s(r)$ in $[0,R]$, by uniform convergence. Thus $s(r)\to s$ and $L(r)\to1/s$. The cubic in $s$ yields the stated equation. At $r=5/3$ itself the rational series differs, as in Kimberling's earlier A279676.
+
+\paragraph{Sources and credits.} Clark Kimberling proposed these two assertions in \href{https://oeis.org/A109134}{OEIS A109134} on 11 July 2017. The endpoint series appears in \href{https://oeis.org/A279676}{A279676} (2016). The official formulation appears in \href{https://github.com/lefttosolve2/open-math-agents/pull/79873}{Left to Solve \#79873}. A companion July 2017 entry is \href{https://oeis.org/A078140}{A078140}. In the \href{https://mathoverflow.net/questions/259821}{January 2017 MathOverflow discussion}, K. Buzzard discussed dominant poles and the slope $8/5$, R. Stanley simplified its polynomial, and T. Amdeberhan identified a pattern in Fibonacci slopes. H. Palmgren's linked \href{https://github.com/lefttosolve2/open-math-agents/pull/11805}{November 2026 proof} establishes positivity and growth of the coefficients uniformly in this range. His \href{https://github.com/lefttosolve2/open-math-agents/pull/12278}{golden-slope proof} also predates the merged proof of that special case. The \href{https://github.com/sourabhsoni0104/kimberling-conjecture}{Kimberling project by S. Soni} provides finite interval computations and a separate Thue--Morse result. In the official project the \href{https://github.com/lefttosolve2/open-math-agents/pull/17527}{golden-ratio case} has already been formally verified, and \href{https://github.com/lefttosolve2/open-math-agents/pull/13978}{work on $\pi/2$} uses the second floor difference. The general disk bound is from F. Beaucoup, P. Borwein, D. W. Boyd and C. Pinner, \emph{Power series with restricted coefficients and a root on a given ray}, Math. Comp. 67 (1998), 715--736, \href{https://doi.org/10.1090/S0025-5718-98-00960-0}{section 5}. The novelty claimed here is the application to all admissible slopes and their one-sided limit at $5/3$. Olivier Roland initiated and directed the research. Codex (OpenAI) contributed the proofs and exact computations. This is a written proof with an independently replayed rational certificate.
+\end{document}
