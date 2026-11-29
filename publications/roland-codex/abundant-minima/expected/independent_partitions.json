@@ -1,0 +1,142 @@
+[
+  {
+    "p": 2,
+    "min_support": 2,
+    "max_support": 3,
+    "visited": 2,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 3,
+    "min_support": 3,
+    "max_support": 5,
+    "visited": 4,
+    "abundant_cube_vectors_below_cubefree_bound": [
+      [
+        3,
+        [
+          2
+        ]
+      ]
+    ]
+  },
+  {
+    "p": 5,
+    "min_support": 7,
+    "max_support": 9,
+    "visited": 5,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 7,
+    "min_support": 15,
+    "max_support": 18,
+    "visited": 10,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 11,
+    "min_support": 27,
+    "max_support": 31,
+    "visited": 27,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 13,
+    "min_support": 41,
+    "max_support": 46,
+    "visited": 74,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 17,
+    "min_support": 62,
+    "max_support": 67,
+    "visited": 51,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 19,
+    "min_support": 85,
+    "max_support": 91,
+    "visited": 126,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 23,
+    "min_support": 115,
+    "max_support": 122,
+    "visited": 274,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 29,
+    "min_support": 150,
+    "max_support": 158,
+    "visited": 407,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 31,
+    "min_support": 186,
+    "max_support": 194,
+    "visited": 567,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 37,
+    "min_support": 229,
+    "max_support": 238,
+    "visited": 1079,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 41,
+    "min_support": 274,
+    "max_support": 284,
+    "visited": 1549,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 43,
+    "min_support": 323,
+    "max_support": 334,
+    "visited": 3073,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 47,
+    "min_support": 380,
+    "max_support": 392,
+    "visited": 5359,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 53,
+    "min_support": 443,
+    "max_support": 456,
+    "visited": 6810,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 61,
+    "min_support": 577,
+    "max_support": 591,
+    "visited": 11732,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 73,
+    "min_support": 818,
+    "max_support": 835,
+    "visited": 34863,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  },
+  {
+    "p": 101,
+    "min_support": 1331,
+    "max_support": 1352,
+    "visited": 206982,
+    "abundant_cube_vectors_below_cubefree_bound": []
+  }
+]

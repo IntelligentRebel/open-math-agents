@@ -1,0 +1,272 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{amsmath,amsthm,amssymb,booktabs,geometry}
+\geometry{margin=1in}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem*{corollary}{Corollary}
+\newcommand{\Hh}{H}
+\newcommand{\setR}{\mathcal R}
+\title{Prime exponents in the least abundant integer\protect\\with restricted prime factors}
+\author{Olivier Roland \and Codex (AI system by OpenAI)}
+\hypersetup{pdftitle={Prime exponents in the least abundant integer with restricted prime factors},
+pdfauthor={Olivier Roland and Codex (AI system by OpenAI)}}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For each prime $p$, let $A(p)$ be the smallest strictly abundant integer with
+no prime factor less than $p$. We prove that $A(p)$ is cubefree for all $p$
+except $p=3$, when $A(3)=945$. For a separate question of Erd\H{o}s we show
+that among the minima with prescribed least prime divisor $p$ and
+$\sigma(m)/m\ge c$, as $(p,c)$ ranges over primes and real $c\ge2$,
+the only squarefree value is 6, attained precisely at $(2,2)$. We make
+two exchanges of Erd\H{o}s effective, using explicit estimates of Dusart.
+The residual finite computations use integer comparisons.
+\end{abstract}
+
+\section{The two minima}
+Write $H(m)=\sigma(m)/m$ and let $P^-(m)$ be the least prime factor of
+$m>1$. For each prime $p$ and each real $c\ge2$, set
+\[
+ A(p)=\min\{m>1:P^-(m)\ge p,\ H(m)>2\},\quad
+ M(p,c)=\min\{m>1:P^-(m)=p,\ H(m)\ge c\}.
+\]
+The products $\prod_{p\le q\le x}(1+1/q)$ over primes diverge as
+$x\to\infty$, so both minima exist.
+\begin{theorem}\label{thm:A}
+$A(p)$ is cubefree if and only if $p\ne3$. The exception is $A(3)=3^3\cdot5\cdot7=945$.
+\end{theorem}
+If $p_1=2,p_2=3,\ldots$ are the consecutive primes, OEIS A047802$(n)$
+equals $A(p_{n+1})$, including $n=0$. Thus Theorem~\ref{thm:A} establishes
+the conjecture recorded by Jianing Song in 2021 \cite{oeis}.
+\begin{theorem}\label{thm:M}
+$M(p,c)$ is squarefree exactly when $p=2$ and $c=2$. In that case $M(p,c)=6$.
+\end{theorem}
+Erd\H{o}s posed an eventual nonsquarefreeness problem in 1971 \cite{original}.
+Van Lint's printed solution \cite{vanlint} squares the five smallest primes
+and removes the three largest in a putative squarefree minimizer.
+The problem editor also recorded a solution by Erd\H{o}s.
+Erd\H{o}s subsequently proved eventual cubefreeness of $M(p,2)$ and gave asymptotics for
+its prime exponents \cite[Theorems 1--2]{erdos}. In the same paper he credited
+van Lint with an argument implying finiteness of the squarefree values of
+$M(p,c)$ over $p$ and $c\ge2$, and asked whether 6 was the only one.
+For the strict minimum, Iannucci \cite[p.~39]{iannucci} attributes the
+$p=5$ candidate $5\,391\,411\,025$ and a general algorithmic question to
+Whalen and Miller \cite{whalen}. Iannucci gave an algorithm, an asymptotic
+estimate and the first seven positive-index values of A047802.
+A public Lean development also treats the single case $p=5$ \cite{p5}. Perfect numbers meet the condition
+defining $M(p,2)$, so we work with each inequality directly.
+
+\section{Two exchanges}
+Both minima have consecutive prime divisors starting with $p$ and
+nonincreasing positive exponents. Indeed, replacing a larger occurring
+prime power $w^a$ by $v^a$ for a smaller missing allowed prime $v$
+lowers the integer and increases $H$. A missing $p$ is treated the same
+way for $A(p)$. If two exponents are inverted, interchange them. This
+also lowers the integer and increases $H$ since for every $a\ge1$,
+\begin{equation}\label{eq:marg}
+ \frac{H(v^a)}{H(v^{a-1})}=1+\frac1{v+v^2+\cdots+v^a},
+\end{equation}
+which decreases with $v$. In particular, a cube in $A(p)$ forces $p^3\mid A(p)$.
+
+Suppose the two largest primes of the support are at least $L$. Choose
+three primes $p<y<z<t<L$. For a cubeful $A(p)$ also suppose its first
+missing prime $Q$ is at most $U$. Consider the following inequalities.
+\begin{align}
+ U&<py, &1+1/U&>(1+p^{-3})(1+y^{-2}),\label{eq:first}\\
+ yzt&<L^2, &\prod_{v\in\{y,z,t\}}\left(1+\frac1{v^2+v}\right)&>(1+1/L)^2.
+ \label{eq:second}
+\end{align}
+If $y^2\mid A(p)$, multiply by $Q/(py)$. The size decreases by
+\eqref{eq:first}. The two losses in \eqref{eq:marg} have product below the
+gain $1+1/Q$. Otherwise $y,z,t$ all occur to exponent one. Multiply by
+$yzt$ and remove one copy of each of the two largest primes. The three
+gains exceed the two losses by \eqref{eq:second}, and the new integer is
+smaller. This contradicts minimality in both cases. The second exchange
+alone excludes a squarefree $M(p,c)$ whenever it satisfies the lower
+support bound and \eqref{eq:second}. All exchanges preserve the least prime.
+
+\section{Effective bounds for the support}
+Suppose $p\ge10372$, put $\ell=\log p$, $L=0.90p^2$ and $U=1.08p^2$.
+Here and below all logarithms are natural. We use two explicit estimates
+of Dusart \cite[Proposition 6.8 and Theorem 6.10]{dusart}. For
+$S(x)=\sum_{q\le x,\ q\text{ prime}}1/q$ and the prime Mertens constant $B_1$,
+\[
+ |S(x)-\log\log x-B_1|\le E(x)
+ =\frac1{10\log^2x}+\frac4{15\log^3x}\qquad(x\ge10372).
+\]
+For $x\ge396738$, the interval $(x,x(1+1/(25\log^2x))]$ contains a prime.
+
+If $X=L$ or $U$, then $\ell>9$, $\log X>1.9\ell$ and substitution gives
+$E(X)+E(p)<0.17/\ell^2$. Also $3/p<0.03/\ell^2$, since $(\log p)^2/p$ is
+decreasing here. For any $m$ with prime divisors at least $p$, assume at
+most one of them exceeds $L$. The inequality
+$-\log(1-1/q)\le1/q+1/(q(q-1))$ and telescoping over integers give
+\[
+ \log H(m)\le S(L)-S(p)+1/p+1/(p-1)+1/(L-1)
+ <\log(\log L/\ell)+0.20/\ell^2 .
+\]
+But $\log2-\log(\log L/\ell)=-\log(1+\log(0.90)/(2\ell))>0.05/\ell$.
+Thus every admissible $m$ with $H(m)\ge2$ has two support primes above $L$.
+On the other hand, for the squarefree prime product $D_U$ on $[p,U]$,
+$\log(1+1/q)\ge1/q-1/(2q^2)$ gives
+\[
+ \log H(D_U)\ge S(U)-S(p)+1/p-1/(2(p-1))
+ >\log(\log U/\ell)-0.17/\ell^2>\log2.
+\]
+Indeed $\log(\log U/\ell)-\log2=\log(1+\log(1.08)/(2\ell))>0.035/\ell$,
+using $\log(1+a)\ge a/(1+a)$ for $a\ge0$. If a cubeful $A(p)$ had
+$Q>U$, then $D_U$ would be a strictly abundant proper divisor. Hence $Q\le U$.
+
+For $p\ge400000$, apply Dusart's interval estimate at $1.09p,1.10p,1.11p$.
+The relative interval widths are below $0.001$, so the disjoint intervals
+give three primes in $(1.09p,1.14p]$. A sieve checks this same condition for
+all 32588 primes $10372\le p<400000$. Choose any such $y<z<t$.
+The size inequalities follow from $1.08p^2<py$ and
+$(1.14p)^3<(0.90p^2)^2$. In \eqref{eq:first}, after subtracting one and
+multiplying by $p^2$, the right side is bounded by
+$1/p+1/1.09^2+1/(1.09^2p^3)<0.85<1/1.08$. In \eqref{eq:second}, with
+the same scaling, the left side exceeds $3/(1.14^2+1.14/p)>2.30$ and
+the right side is at most $2/0.90+1/(0.90^2p^2)<2.23$.
+
+\section{A certificate for the remaining ranges}
+For the 1272 primes $p<10372$ use all primes up to $120000000$ and set
+$D=10^{12}$. The integers $\lfloor D/(q+1)\rfloor$ and $\lceil
+D/(q-1)\rceil$ bound $D\log(1+1/q)$ from below and $-D\log(1-1/q)$
+from above respectively. Let $l=693147180559$ and $u=l+1$. Then
+$l<D\log 2<u$, as follows from the first 16 terms of
+$2\sum_{j\ge0}1/((2j+1)3^{2j+1})$ and a remainder of at most
+$9/(4\cdot33\cdot3^{33})$.
+Use for $L$ the largest prime for which the upper sum from $p$ through
+$L$ is below $l$, when such a prime exists. Ordered support and $H\ge2$
+force the largest prime above $L$ and the second largest at least $L$.
+Take for $U$ the first prime for which the lower sum on $[p,U]$ exceeds $u$.
+Again a cubeful minimum must have $Q\le U$.
+
+The following deterministic comparisons specify the sieve certificate.
+Try successive primes $y>\max(p,U/p)$, with $z,t$ the following two primes.
+Stop with failure if $t\ge L$ or $y^3\ge L^2$. At the first $y$ satisfying
+the gain test in \eqref{eq:first}, test \eqref{eq:second} by clearing
+denominators. Success supplies all four required inequalities.
+The 19 inputs without a certificate are
+\begin{equation}\label{eq:R}
+ \setR=\{2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,61,73,101\}.
+\end{equation}
+Thus both theorems hold outside $\setR$.
+
+For $p\in\setR$ list consecutive primes $q_1=p,q_2,\ldots$ and form
+$Q_s=\prod_{i\le s}q_i$, $S_s=\prod_{i\le s}(q_i+1)$ and
+$T_s=\prod_{i\le s}(q_i-1)$, with $Q_0=S_0=T_0=1$.
+Let $s_0$ be the first $s$ with $Q_s>2T_s$ and $s_1$ the first $s$ with
+$S_s>2Q_s$. These cutoffs are equivalent to Iannucci\textquotesingle s prime-product bounds \cite[Section 2]{iannucci}. An abundant minimum has at least $s_0$ support primes because
+$H(m)<Q_s/T_s$ at support length $s$. It has at most $s_1$ since $Q_{s_1}$
+is already abundant. Compute the smallest abundant cubefree competitor
+$B=Q_sQ_j$ by considering $s_0\le s\le s_1$ and $0\le j\le s$.
+Its abundancy is $(S_s/Q_s)\prod_{i\le j}(1+1/(q_i^2+q_i))$.
+
+At each $s$, a smaller cubeful competitor with $h\ge1$ nonsingleton
+exponents must satisfy $Q_sQ_hp<B$. Let $J$ be the largest integer $j\le s$
+with $Q_sQ_jp<B$, skipping the row if no positive $j$ works. Replacing the
+first $J$ prime exponents by their limiting infinite Euler factors gives
+\begin{equation}\label{eq:sat}
+ H(m)<(S_s/Q_s)Q_J^2/(S_JT_J).
+\end{equation}
+Table~\ref{tab:witness} specifies all 19 finite ranges and the minimizing
+cubefree prefixes. The rational upper bound in \eqref{eq:sat} is at most
+two in every row of the enumeration except $(p,s,J)=(3,3,1),(7,16,1)$.
+In each exception $Q_sp^2<B\le Q_sp^3$, so $Q_sp^2$ alone remains.
+The candidate is abundant for $p=3$, where it equals 945, and deficient
+for $p=7$. This proves Theorem~\ref{thm:A}.
+
+\begin{corollary}
+The weak minimum $M(p,2)$ is cubefree exactly when $p\ne3$, and $M(3,2)=945$.
+\end{corollary}
+\begin{proof}
+A strictly abundant smaller divisor still contradicts weak minimality.
+Hence the support and exchange bounds work unchanged. At the residual
+primes the same strict upper bound \eqref{eq:sat} rules out equality
+whenever its right side is at most two, and $M(p,2)\le B$. For the
+exceptional $p=7$ candidate, $2m-\sigma(m)=6380249827128493471694>0$.
+For $p=3$, the exhaustive cubeful comparison leaves only 945. A cubefree
+competitor below 945 has at most three primes since $3\cdot5\cdot7\cdot11>945$.
+At support length at most two its limiting abundancy is at most $15/8$.
+With three primes the only ordered cubefree possibilities below 945 are
+105 and 315, with divisor sums 192 and 624. Both are deficient.
+\end{proof}
+
+\begin{table}[ht]
+\centering\small
+\caption{Cubefree competitor $B=Q_sQ_j$ on the residual ranges.}\label{tab:witness}
+\begin{tabular}{rrrrr@{\hspace{2.5em}}rrrrr}
+\toprule
+$p$&$s_0$&$s_1$&$s$&$j$&$p$&$s_0$&$s_1$&$s$&$j$\\\midrule
+2&2&3&2&1 &31&186&194&191&3\\
+3&3&5&3&2 &37&229&238&235&3\\
+5&7&9&8&1 &41&274&284&280&4\\
+7&15&18&16&2 &43&323&334&329&6\\
+11&27&31&29&2 &47&380&392&387&6\\
+13&41&46&44&2 &53&443&456&451&5\\
+17&62&67&64&3 &61&577&591&586&5\\
+19&85&91&88&3 &73&818&835&827&9\\
+23&115&122&119&3 &101&1331&1352&1344&9\\
+29&150&158&154&4 &&&&&\\\bottomrule
+\end{tabular}
+\end{table}
+
+For Theorem~\ref{thm:M} let $q$ be the largest prime in a squarefree minimum.
+If $q>p(p+1)$, replace $q$ by a further copy of $p$. Formula~\eqref{eq:marg}
+shows that the gain $1+1/(p(p+1))$ exceeds the loss $1+1/q$.
+Thus $q\le p(p+1)$. For each $p\in\setR$ run over the primes $q$ from
+$p$ through $p(p+1)$, multiplying a running numerator by $q+1$ and a
+denominator by $q$. A numerator at least twice the denominator occurs
+only at $(p,q)=(2,3),(2,5)$, giving 6 and 30. Now
+$H(24)=5/2>H(30)=12/5$, while $H(6)=2$ and $H(2),H(4)<2$. This
+establishes the stated equivalence.
+
+\subsection*{Verification, sources and contributions}
+The accompanying code implements the exact tests in Section~4.
+A second implementation checks the sieve, and a separate enumeration of
+partitions of excess exponents verifies the residual strict-abundance
+calculations. The Lean files certify the finite comparisons, the value
+945, the residual squarefree bounds and the one-prime exchange. The
+complete arguments use the analytic bounds and paper reductions above.
+
+Our literature search through 29 November 2026 located the stated
+eventual theorems and finite cases. We consulted the 1971 question, the
+1973 solution and the 1974 article directly. Our account of Whalen and
+Miller relies on Iannucci's description. We have not examined the
+original 1990 article and leave historical priority open.
+
+Olivier Roland initiated and directed the research. Codex, an AI system
+by OpenAI, contributed as co-discoverer and developed the proofs,
+computations and partial Lean formalizations.
+
+\begin{thebibliography}{9}
+\bibitem{original} P. Erd\H{o}s, Problem 188, Canad. Math. Bull.
+\textbf{14} (1971), 597. \href{https://books.google.com/books?id=KnPDv4fW3jwC&pg=PA597}{Original problem page}.
+\bibitem{vanlint} J. H. van Lint, Solution to Problem 188, Canad. Math.
+Bull. \textbf{16} (1973), 144.
+\href{https://books.google.com/books?id=IbLC1pzt8dMC&pg=PA144}{Original solution page}.
+\bibitem{whalen} M. T. Whalen and C. L. Miller, \emph{Odd abundant numbers:
+some interesting observations}, J. Recreational Math. \textbf{22} (1990),
+257--261. Cited through \cite[p.~39]{iannucci}.
+\bibitem{p5} Lean Genius contributors, formalization concerning the
+$p=5$ case, \href{https://github.com/rjwalters/lean-genius/pull/32981}{lean-genius, pull request 32981}.
+\bibitem{erdos} P. Erd\H{o}s, \emph{On abundant-like numbers}, Canad. Math.
+Bull. \textbf{17} (1974), 599--602.
+\href{https://doi.org/10.4153/CMB-1974-108-5}{doi:10.4153/CMB-1974-108-5}.
+\bibitem{iannucci} D. E. Iannucci, \emph{On the smallest abundant number
+not divisible by the first $k$ primes}, Bull. Belg. Math. Soc. Simon Stevin
+\textbf{12} (2005), 39--44.
+\href{https://doi.org/10.36045/bbms/1113318127}{doi:10.36045/bbms/1113318127}.
+\bibitem{dusart} P. Dusart, \emph{Estimates of some functions over primes
+without R.H.}, 2010. \href{https://arxiv.org/abs/1002.0442v1}{arXiv:1002.0442v1}.
+\bibitem{oeis} OEIS Foundation, \emph{A047802}, entry and internal
+annotations, accessed 29 November 2026.
+\url{https://oeis.org/A047802}.
+\end{thebibliography}
+\end{document}

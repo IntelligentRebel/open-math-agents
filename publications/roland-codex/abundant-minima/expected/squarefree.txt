@@ -1,0 +1,1 @@
+Residual squarefree prefixes with q <= p(p+1) and H >= 2: [(2, 3), (2, 5)]
