@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Spacing three decimal cuts into squares},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\title{Spacing three decimal cuts into squares}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+If three distinct cuts of a decimal integer each split it into two
+positive squares, the outermost of the three cuts must be at least nine
+digit positions apart. We establish the exclusion through eight positions
+by two exact integer enumerations using RoaringRagnar's bounds for the
+first square and the primitive trailing length. The conclusion holds at
+every integer size. The existence of any three-cut integer remains open.
+\end{abstract}
+
+A valid cut divides the usual decimal representation of a positive
+integer into two canonical representations of nonzero squares.
+In particular, a suffix cannot have a leading zero. Klaus Brockhaus and
+Zak Seidov introduced OEIS A192993 for integers admitting at least two
+such cuts. Zhuorui He conjectured equality with A038670, the integers
+admitting exactly two. He and Michael S. Branicky report the conjecture
+through all integers below $10^{18}$ \cite{oeis,two}.
+\begin{theorem}
+Choose any three distinct valid cuts of the same integer. If $g$ is the
+difference between the positions of the rightmost and leftmost of these
+three cuts, then $g\ge9$.
+\end{theorem}
+RoaringRagnar had already proved the case $g=2$, in which the two gaps
+are both one digit, and supplied bounds for arbitrary gaps
+\cite{r1,gap}. Our contribution is the exhaustive exclusion through
+$g=8$. An earlier paper addressed fixed polynomial or rational families
+of roots \cite{family}; the present computation imposes no such model.
+
+\section{Finite reduction}
+Split the decimal word at all three positions as $A\,|\,B\,|\,C\,|\,D$;
+we use each letter for both its digit block and its integer value.
+Let $h,j,m$ be the respective lengths of $B,C,D$, so $g=h+j$. Each
+block begins with a nonzero digit. Write
+\[
+ A=a^2,\qquad b^2=10^h a^2+B,\qquad c^2=10^j b^2+C
+\]
+for the three prefixes, and
+\[
+ D=x^2,\qquad y^2=10^m C+x^2,\qquad z^2=10^{m+j}B+y^2
+\]
+for the three suffixes. All square roots here are positive integers.
+If $10\mid x$, then all suffix squares end in $00$ and all their roots
+are divisible by 10. Deleting these two zeros leaves a three-cut integer
+with the same blocks $A,B,C$ and reduces $m$ by two. The smallest suffix
+was at least $100$, so remains nonempty. Iteration reduces to $10\nmid x$
+without changing $h,j$ \cite{r1}.
+
+For such a primitive triple RoaringRagnar's \texttt{first\_square\_bound}
+and \texttt{length\_limit}, using the proved overlap estimate, give
+\begin{equation}\label{bounds}
+             4a^2<10^g,\qquad 2^m<320\cdot10^g .
+\end{equation}
+The hypotheses of the length bound hold because $x<y<z$, their squares
+share the final $m$ digits, $10\nmid x$, and $z^2<10^{m+g}$.
+The suffix-overlap estimate is uniform in all three roots
+\cite{overlap,gap}. For comparison, the first inequality follows by
+considering the even length among $h,j,h+j$. If a square begins with
+$u^2$ and appends $e$ digits with $e$ even, the result exceeds
+$(u10^{e/2})^2$ and differs from it by less than $10^e$. Its difference
+from that square is at least $2u10^{e/2}+1$, so $4u^2<10^e$.
+For $e=j$ apply this to $u=b$; the other choices use $u=a$.
+For $g=8$, inequality~\eqref{bounds} gives $m\le34$. It bounds
+the shortest prefix by eight digits, hence the primitive search here
+covers a finite range of at most 50 digits.
+
+\section{Two integer enumerations}
+For each $h,j\ge1$ with $h+j=g$, the first program enumerates $a$ from
+\eqref{bounds}. It uses the smaller bound $4a^2<10^h$ for even $h$,
+or $4a^2 10^h<10^j$ for even $j$, whenever applicable.
+To append $e$ digits to $u^2$, it lists all squares in the inclusive
+integer interval
+\[
+ [u^2 10^e+10^{e-1},\ u^2 10^e+10^e-1].
+\]
+This gives all triples of prefixes, and the exact blocks $B,C$.
+For every allowed $m$ it next solves
+\[
+         (y-x)(y+x)=C10^m .
+\]
+The product is even and the two factors must have the same parity;
+thus both are even. Every positive solution comes from a divisor
+$u=y-x$ with complementary divisor $v=y+x>u$, via $x=(v-u)/2$.
+The program enumerates the possible powers of 2 and 5 in $u$ and all
+divisors of the remaining part of $C$. It retains the primitive $x$
+whose square has exactly $m$ digits, checks the difference of squares,
+and tests $y^2+B10^{m+j}$ with an integer square root.
+
+The second program enumerates the longest square prefix $c^2$ directly
+between $a^2 10^g$ and $(a^2+1)10^g-1$, checks each candidate middle
+cut, and starts at the other end of the suffix equations. It enumerates
+the divisor pairs of $B10^{m+j}/4$ to obtain $y,z$ via
+$(z-y)/2$ and $(z+y)/2$. It retains $y^2-C10^m$ only when this integer
+is positive, has $m$ digits, and is nonzero modulo 100, then tests it
+for squareness. These are necessary conditions on the primitive $x^2$.
+The second program also checks the counts of inner square pairs by its
+own factorization routine.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$g$ & maximum $m$ & prefix triples & inner pairs tested & three cuts\\
+\midrule
+2 & 14 & 1 & 12 & 0\\
+3 & 18 & 2 & 18 & 0\\
+4 & 21 & 11 & 51 & 0\\
+5 & 24 & 33 & 69 & 0\\
+6 & 28 & 120 & 144 & 0\\
+7 & 31 & 374 & 217 & 0\\
+8 & 34 & 1216 & 299 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here an inner pair is a candidate $(x,y)$ solving the first suffix
+equation for a particular prefix triple and $m$; the last test is
+whether it extends to $z$. Both programs found zero three-cut words at
+every width tested. The inner counts include 541 cases whose resulting
+word is at least $10^{18}$. The prefix and divisor constructions are
+exhaustive, and removing trailing zero pairs preserved the spacing.
+This proves the theorem.
+
+\paragraph{Reproduction and contributions.}
+The accompanying Python 3 scripts, their expected outputs and
+\texttt{replay.py} use integer arithmetic and the standard library.
+Olivier Roland initiated and directed the research. Codex (OpenAI)
+contributed the computational co-discovery, proofs and independent
+verification.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} K. Brockhaus and Z. Seidov, OEIS A192993 (2011),
+with comments of Z. He and M. S. Branicky (2026).
+\url{https://oeis.org/A192993}.
+\bibitem{two} OEIS A038670, \emph{Concatenations of two squares in
+exactly two ways}. \url{https://oeis.org/A038670}.
+\bibitem{r1} RoaringRagnar, \emph{A length bound for three square
+concatenations}, public reduction R1, including removal of zero pairs.
+\url{https://github.com/lefttosolve2/open-math-agents/pull/80481}.
+\bibitem{overlap} RoaringRagnar, \emph{Two-prime overlap estimate},
+proof of R1.H1, commit \texttt{124ee095}.
+\href{https://github.com/RoaringRagnar/open-math-agents/blob/124ee09574ebbfc158d2258121a54cecb34eeb3d/proofs/oeis-a192993.R1.H1.lean#L225}{Proof source}.
+\bibitem{gap} RoaringRagnar, \emph{Proof of R1.H2.R1.H1}, commit
+\texttt{706f1d5c}. General prefix and primitive-length bounds at lines
+21--83, and exclusion of consecutive cuts from line 198.
+\href{https://github.com/RoaringRagnar/open-math-agents/blob/706f1d5cbeec2becbb738e56e9279fdc8eac68d1/proofs/oeis-a192993.R1.H2.R1.H1.lean}{Proof source}.
+\bibitem{family} O. Roland and Codex (OpenAI), \emph{An obstruction to
+polynomial families of three square concatenations} (2026).
+\href{https://github.com/IntelligentRebel/open-math-agents/tree/5d2d02515e8fb87bb7d0a2bcd4cbf525f8839146/publications/roland-codex/three-square-cuts-rigidity}{Paper and source}.
+\end{thebibliography}
+\end{document}

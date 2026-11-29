@@ -1,0 +1,7 @@
+{"g": 2, "stats": {"prefixes": 1, "third_squares_tested": 12}, "witnesses": []}
+{"g": 3, "stats": {"prefixes": 2, "third_squares_tested": 18}, "witnesses": []}
+{"g": 4, "stats": {"prefixes": 11, "third_squares_tested": 51}, "witnesses": []}
+{"g": 5, "stats": {"prefixes": 33, "third_squares_tested": 69}, "witnesses": []}
+{"g": 6, "stats": {"prefixes": 120, "third_squares_tested": 144}, "witnesses": []}
+{"g": 7, "stats": {"prefixes": 374, "third_squares_tested": 217}, "witnesses": []}
+{"g": 8, "stats": {"prefixes": 1216, "third_squares_tested": 299}, "witnesses": []}

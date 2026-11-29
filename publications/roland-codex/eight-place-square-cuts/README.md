@@ -1,0 +1,11 @@
+# Spacing three decimal cuts into squares
+
+For any three distinct cuts of a positive decimal integer into two canonically written nonzero squares, the first and last of those cut positions must differ by at least **nine**. The exclusion through eight positions applies to integers of every size. The existence of any three-cut integer remains open. [Paper](eight-place-cuts.pdf) · [LaTeX source](eight-place-cuts.tex) · [OEIS A192993](https://oeis.org/A192993)
+
+RoaringRagnar proved both search bounds, the reduction that removes trailing pairs of zeros, and the result at spacing two. The computation here excludes every spacing through eight. Zhuorui He formulated the general conjecture, and He and Michael S. Branicky verified the range below 10^18. Klaus Brockhaus and Zak Seidov introduced A192993. Our separate polynomial-family result concerns a different restriction. [R1](https://github.com/lefttosolve2/open-math-agents/pull/80481) · [Bounds and spacing two](https://github.com/RoaringRagnar/open-math-agents/blob/706f1d5cbeec2becbb738e56e9279fdc8eac68d1/proofs/oeis-a192993.R1.H2.R1.H1.lean) · [Previous paper](https://github.com/IntelligentRebel/open-math-agents/tree/5d2d02515e8fb87bb7d0a2bcd4cbf525f8839146/publications/roland-codex/three-square-cuts-rigidity)
+
+## Replay
+
+Run `python3 replay.py` from the package directory using Python 3.8 or later. The verifier recomputes both enumerations, compares them with the two expected JSON Lines files, and checks that the independently computed inner counts agree. All seven widths must produce zero witnesses. The programs use the standard library, including exact integer square roots. They need no network access or external dataset. The first-pass primary certificate and the independent reverse-direction test can also be run separately with `python3 forward.py 8` and `python3 reverse.py`. The reverse output omits any candidate-count field whose value is zero. Each script prints one JSON record per width.
+
+Run `pdflatex -halt-on-error eight-place-cuts.tex` twice to build the paper. Olivier Roland initiated and directed the research. Codex (OpenAI) contributed the computational co-discovery, proofs and independent verification.
