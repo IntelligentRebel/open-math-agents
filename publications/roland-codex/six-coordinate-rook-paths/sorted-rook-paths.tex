@@ -4,14 +4,15 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}{Lemma}
 \newcommand{\D}{\Delta}
-\title{Sorted rook paths from one corner of a cube to the other}
+\title{Sorted rook paths from one corner of a cube to the other:\\ an independent verification}
 \author{Olivier Roland and Codex (OpenAI)}
 \date{30 November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-In each step a rook increases one of $d$ coordinates by an arbitrary positive integer. How many paths from the origin to $(n,\dots,n)$ maintain weak coordinate order? We give a rational diagonal for their number and evaluate the leading asymptotic constant. For $d=6$ this proves the equivalent conjectured by V\'aclav Kote\v{s}ovec for OEIS A227597.
+An unsigned report in the ProveIt repository, dated 2 October 2026, already proves the precise asymptotic for weakly ordered rook paths in every fixed dimension, including V\'aclav Kote\v{s}ovec's conjecture for A227597, and its expansion to all fixed orders. We independently verify its leading term by a killed geometric-walk kernel and a Gaussian integral. We credit the earlier rational diagonal and the full fixed-dimension result to that report.
 \end{abstract}
+\paragraph{Priority correction, 30 November 2026.} The first public version of this note overlooked \emph{Ordered Long Jump Rook Paths} \cite{prior}. Its Proposition 2.2 gives exactly the rational diagonal below, and its Theorem 1.1 proves a stronger expansion, for precisely the same moves and order convention. No new six-coordinate or family-level result is claimed here. The earlier report has an empty author line.
 \section{Enumeration}
 Write $a_d(n)$ for the path count, $D=d(d-1)/2$, $f(z)=z/(1-z)$, and $\D(z)=\prod_{i<j}(z_j-z_i)$. Reversing time gives the decreasing paths of the original question. Checking the order at the two endpoints of a step suffices, since the intermediate unit moves affect the same coordinate.
 \begin{theorem}\label{exact}
@@ -79,6 +80,7 @@ Alois P. Heinz recorded the six-coordinate path sequence, and Kote\v{s}ovec prop
 
 \paragraph{Credits.} Olivier Roland initiated and directed the project. Codex contributed the mathematical derivation, verification and exposition.
 \begin{thebibliography}{9}
+\bibitem{prior} \emph{Ordered Long Jump Rook Paths: Exact coefficient identities and fixed dimension asymptotics}, unsigned report in the ProveIt repository, 2 October 2026. \href{https://github.com/VladimirReshetnikov/ProveIt/blob/0dfa029e030c3dbdd6aee85fa0e7c507e1e97ab0/SetTheory/Cardinals/docs/reports/generating-functions-and-asymptotics/oeis-sequence-asymptotics/a227578-ordered-rook-paths/article.pdf}{Dated manuscript, Theorem 1.1 and Proposition 2.2}.
 \bibitem{a} OEIS Foundation, \href{https://oeis.org/A227597}{A227597} and \href{https://oeis.org/A227578}{A227578}.
 \bibitem{df} D. Denisov and W. FitzGerald, \emph{Ordered exponential random walks}, ALEA 20 (2023), 1211--1246. \href{https://arxiv.org/abs/2205.02556}{arXiv:2205.02556}.
 \bibitem{pieri} C. Lenart, \emph{Combinatorial aspects of the K-theory of Grassmannians}, Ann. Comb. 4 (2000), Theorem 3.2. See also A. S. Buch and V. Ravikumar, \href{https://sites.math.rutgers.edu/~asbuch/papers/kpieri.pdf}{\emph{Pieri rules for the K-theory of cominuscule Grassmannians}}, \S3.
