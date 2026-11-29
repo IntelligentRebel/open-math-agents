@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,vmargin=.88in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{pdftitle={The maximum effective weight with one gap at or above twice the multiplicity},pdfauthor={Olivier Roland and Codex (AI system by OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{corollary}{Corollary}
+\newcommand{\ewt}{\operatorname{ewt}}
+\newcommand{\ind}{\mathbf 1}
+\title{The maximum effective weight with one gap at or above twice the multiplicity}
+\author{Olivier Roland \and Codex (AI system by OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the maximum effective weight of a genus-$g$ numerical semigroup with exactly one gap at or above twice its multiplicity. The maximum is $1+\lfloor g^2/8\rfloor$ for $g\ge3$, with an additional $1$ in genera $6,9,12,15,18$. The proof counts minimal generators below the largest gap by means of a finite sumset. It gives an exact maximum for each admissible pair of genus and multiplicity and verifies Pflueger's upper bound in this class.
+\end{abstract}
+
+A numerical semigroup $S$ is an additive submonoid of $\mathbb Z_{\ge0}$ with finite complement. Its gaps are the missing integers, its genus $g$ is the number of gaps, and its multiplicity $m$ is its least positive element. A minimal generator is a positive element which is not a sum of two positive elements of $S$. Pflueger's effective weight $\ewt(S)$ counts pairs $(u,v)$ with $u$ a minimal generator and $v$ a gap greater than $u$.
+
+Pflueger conjectured that $\ewt(S)\le\lfloor (g+1)^2/8\rfloor$ for every numerical semigroup and constructed examples attaining this bound in every genus \cite[Conjecture 1.7 and Remark 1.8]{pflueger}. Spezia recorded the equivalent maximum in OEIS A130519 \cite{oeis}. Pflueger later established the bound for Castelnuovo semigroups \cite[Proposition 6.2]{castelnuovo}. We consider a different restriction. If the depth is defined as $\lceil(F+1)/m\rceil$, where $F$ is the largest gap, the semigroups in our theorem have depth three.
+
+\begin{theorem}\label{th:main}
+Let $W_g$ be the maximum of $\ewt(S)$ over genus-$g$ numerical semigroups having exactly one gap at or above $2m$. This class is nonempty exactly for $g\ge3$. In that range,
+\[
+W_g=1+\left\lfloor\frac{g^2}{8}\right\rfloor+
+\ind_{\{6,9,12,15,18\}}(g).
+\]
+In particular the unrestricted upper bound conjectured by Pflueger holds on this class.
+\end{theorem}
+
+Farish, Imathiu-Jones, Kaplan, Ramirez, Singhal and Wiest announced the depth-two case and progress at larger depths at the 2025 Joint Mathematics Meetings \cite{jmm}; Wiest also presented the project at the Nebraska Conference for Undergraduate Women in Mathematics \cite{ncuwm}. The UCI group's public research notes already describe depth-three semigroups by the numbers of entries $1,2,3$ in their Kunz coordinates, bound the corresponding Ap\'ery weight, and observe that two indices carrying a $1$ cannot sum to an index carrying a $3$. Their slides also study sorted Kunz coordinates \cite{notes}. Our hypothesis specifies exactly one coordinate equal to $3$ and allows it at any position. To compute the effective weight, we count the Ap\'ery elements which remain minimal generators at the relevant heights.
+
+\section{Two finite counts}
+
+Let $F$ be the unique gap at or above $2m$. We have $F=2m+j$ for some $1\le j<m$, since $2m\in S$ and $F\ge3m$ would force a second gap $F-m\ge2m$. Using integer intervals, write
+\[
+A=\{i\in[0,m-1]:m+i\in S\},\qquad a=|A|,\qquad h=m-a.
+\]
+Then $0\in A$, $j\notin A+A$ and in particular $j\notin A$. The genus is
+\[
+g=(m-1)+h+1=a+2h .
+\]
+In Zhao's parametrization of semigroups with $2m<F<3m$, the type here is $(A\cap[0,j];j)$ \cite[Definition 3.1 and Proposition 3.3]{zhao}. Specializing that construction to one gap above $2m$ gives the following description. Any such $A$ and $j$ define a semigroup by taking $0$, the set $m+A$, and all integers from $2m$ onward except $2m+j$. Any failure of addition closure would express $j$ as a sum of two elements of $A$. In the usual Kunz coordinates the number of entries equal to $1,2,3$ is respectively $a-1,h-1,1$.
+
+Let $E$ count the pairs $(i,t)$ with $i\in[0,m-1]\setminus A$, $t\in A$, and $i<t$. Let $d$ count the indices $0\le i<j$ outside $A+A$. Then
+\begin{equation}\label{eq:count}
+\ewt(S)=a(h+1)-E+d.
+\end{equation}
+Indeed, each $m+t$ for $t\in A$ is a minimal generator. These generators give $ah-E$ pairs with gaps in $[m,2m)$, and $a$ pairs with $F$. The remaining generators below $F$ are the $2m+i$ with $0\le i<j$ outside $A+A$, since any positive summands of $2m+i$ are less than $2m$. Each gives just one pair, with $F$.
+
+\begin{lemma}\label{lem:fixed}
+For positive integers $a,h$, the maximum in \eqref{eq:count} is
+\[
+\begin{cases}ah+h,&a\le h,\\ ah+1,&a\ge h+1.\end{cases}
+\]
+Both branches are attained.
+\end{lemma}
+\begin{proof}
+Each index counted by $d$ below $\max A$ is outside $A$ and gives a distinct pair in $E$ with $t=\max A$. If $\max A\le i<2a-1$, the $a$-element subsets $A$ and $i-A$ of $[0,i]$ intersect, so $i\in A+A$. Consequently
+\begin{equation}\label{eq:excess}
+d-E\le\max(0,j-2a+1)\le\max(0,h-a).
+\end{equation}
+For $a\le h$ this proves the first bound. Choose $A=[0,a-1]$ and $j=m-1$. Then $j\ge2a-1$, $E=0$ and $d=h-a$, giving equality.
+
+Suppose $a\ge h+1$. Inside $[0,j]$ let $l$ count the elements of $A$ and $b=j+1-l$ the holes. The map $t\mapsto j-t$ sends $A\cap[0,j]$ to $l$ of those holes because $j\notin A+A$. Hence $1\le l\le b\le h$. Every one of the $b$ holes precedes each of the $a-l$ elements of $A$ beyond $j$, and $d\le b-1$ because $j$ is excluded. Thus
+\[
+ E-d\ge b(a-l-1)+1\ge b(a-b-1)+1.
+\]
+If $b\le a-2$, the last expression exceeds or equals $a-1$, since the difference is $(b-1)(a-b-2)$. Otherwise $a=h+1$, $b=h$. If $l\le h-1$, the first expression is at least $h+1$. It remains to treat $l=b=h$, so $j=2h-1=m-2$ and the sole element of $A$ above $j$ is $m-1$. Remove it and put $A'=A\cap[0,j]$. The same $d$ counts the indices below $j$ outside $A'+A'$. Let $E'$ count inversions with upper element in $A'$, so $E=E'+h$. Applying the first inequality of \eqref{eq:excess} to the set $A'$ of size $h$ gives $d-E'\le\max(0,j-2h+1)=0$. Thus $E-d\ge h=a-1$ in this case as well.
+
+Equation~\eqref{eq:count} gives the upper bound $ah+1$. It is attained by $A=\{0\}\cup[2,a]$ and $j=1$, since $E=a-1$ and $d=0$.
+\end{proof}
+
+\section{Optimization by genus}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+The positive integers $a,h$ satisfy $g=a+2h$, so $g\ge3$. At $g=3$ the only option is $a=h=1$, giving $W_3=2$. For $g\ge4$, the maximum from the branch $a\ge h+1$ is $1+\lfloor g^2/8\rfloor$. Indeed
+\[
+ \frac{g^2}{8}-h(g-2h)=\frac{(g-4h)^2}{8}.
+\]
+Choose $h=\lfloor(g+1)/4\rfloor$. Then $|g-4h|\le2$ and $g\ge3h+1$ for $g\ge7$, the latter inequality also holding directly for $g=4,5,6$. This choice supplies an attaining semigroup by Lemma~\ref{lem:fixed}.
+
+In the first branch, $h\ge\lceil g/3\rceil$ and $a=g-2h\ge1$. The quadratic $h(g+1-2h)$ is decreasing from $g/3$ onward, since its real maximizer is $(g+1)/4\le g/3$. The branch is empty for $g=4$. For the remaining genera put $g=3t,3t+1,3t+2$ in turn. Substitution of the leftmost admissible $h=\lceil g/3\rceil$ gives respective branch maxima $J=t(t+1), t(t+1),(t+1)^2$. For $g\ge5$, $J$ improves on $1+\lfloor g^2/8\rfloor$ precisely when $g^2-8(J-1)<0$. The three polynomials to check are
+\[
+ t^2-8t+8,\qquad t^2-2t+9,\qquad (t-2)^2.
+\]
+Only the first is negative for positive integers $t$, exactly at $t=2,3,4,5,6$. There the maxima $J$ are $6,12,20,30,42$, respectively one above the other branch.
+
+Finally $(g+1)^2/8-(ah+h)=(2h-a-1)^2/8\ge0$. In the branch $a\ge h+1$ we have $g\ge4$, and $(g+1)^2/8-(ah+1)=((a-2h)^2+2g-7)/8>0$. Taking integer parts proves the asserted Pflueger bound.
+\end{proof}
+
+The maximizing construction $A=\{0\}\cup[2,a]$ includes $m$ and $m+2$ but omits $m+1$. These examples therefore fall outside the consecutive-generator family of \cite{castelnuovo}. The unrestricted conjecture, and the maximum across all semigroups of depth three, remain open in this analysis.
+
+\paragraph{Contributions.} Olivier Roland initiated and directed the research. Codex, an AI system by OpenAI, contributed as co-discoverer and developed the proof and its independent verification.
+
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{pflueger} N. Pflueger, On nonprimitive Weierstrass points, \emph{Algebra Number Theory} \textbf{12} (2018), 1923--1947. \href{https://doi.org/10.2140/ant.2018.12.1923}{doi:10.2140/ant.2018.12.1923}.
+\bibitem{oeis} OEIS Foundation, A130519, comment of S. Spezia, 4 January 2019. \url{https://oeis.org/A130519/internal}.
+\bibitem{castelnuovo} N. Pflueger, Weierstrass semigroups on Castelnuovo curves, \emph{J. Algebra} \textbf{582} (2021), 117--135. \href{https://doi.org/10.1016/j.jalgebra.2021.04.020}{doi:10.1016/j.jalgebra.2021.04.020}.
+\bibitem{jmm} I. R. Farish, E. Imathiu-Jones, N. Kaplan, F. Ramirez, D. Singhal and V. L. Wiest, Effective weights of numerical semigroups of small depths, \href{https://meetings.ams.org/math/jmm2025/meetingapp.cgi/Paper/45777}{2025 Joint Mathematics Meetings}, paper 1203-20-45777.
+\bibitem{ncuwm} V. Wiest, Effective weights of numerical semigroups of small depths, \href{https://math.unl.edu/sites/unl.edu.cas.math/files/media/file/NCUWMPoster2025\%5B1\%5D.pdf}{27th Nebraska Conference for Undergraduate Women in Mathematics}, poster abstracts (2025), 23.
+\bibitem{zhao} Y. Zhao, Constructing numerical semigroups of a given genus, \emph{Semigroup Forum} \textbf{80} (2010), 242--254. \href{https://doi.org/10.1007/s00233-009-9190-9}{doi:10.1007/s00233-009-9190-9}.
+\bibitem{notes} UC Irvine numerical semigroups REU, research working notes, \emph{2024 Numerical Semigroups Megadoc}, revision \texttt{455c392d}. See the \href{https://github.com/blackgauss/2024-Numerical-Semigroups-Megadoc/blob/455c392d51e634a41261280eab071c5f1d7714ce/Pflueger_Weight_Ideas\%20(Nathan).tex\#L124-L157}{notes on Pflueger's weight, lines 124--157}, and the \href{https://github.com/blackgauss/2024-Numerical-Semigroups-Megadoc/blob/455c392d51e634a41261280eab071c5f1d7714ce/Victoria/JMM.tex\#L436-L451}{JMM slides, lines 436--451}.
+\end{thebibliography}
+\end{document}
