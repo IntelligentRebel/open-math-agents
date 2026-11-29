@@ -1,0 +1,17 @@
+20 independent direct word counts passed.
+Operator, boundary vectors and harmonic identities passed for k=5^1.
+Operator, boundary vectors and harmonic identities passed for k=7^1.
+Operator, boundary vectors and harmonic identities passed for k=11^1.
+Operator, boundary vectors and harmonic identities passed for k=13^1.
+Operator, boundary vectors and harmonic identities passed for k=5^2.
+Operator, boundary vectors and harmonic identities passed for k=7^2.
+Operator, boundary vectors and harmonic identities passed for k=5^3.
+p=5, m=1, r=1, modulus=125, widths 2..19: all widths by Cayley-Hamilton.
+p=5, m=1, r=2, modulus=15625, widths 2..91: all widths by Cayley-Hamilton.
+p=5, m=1, r=3, modulus=1953125, widths 2..451: all widths by Cayley-Hamilton.
+p=5, m=2, r=1, modulus=125, widths 2..37: all widths by Cayley-Hamilton.
+p=5, m=2, r=2, modulus=15625, widths 2..181: all widths by Cayley-Hamilton.
+p=7, m=1, r=1, modulus=343, widths 2..25: all widths by Cayley-Hamilton.
+p=7, m=1, r=2, modulus=117649, widths 2..169: all widths by Cayley-Hamilton.
+p=11, m=1, r=1, modulus=1331, widths 2..37: all widths by Cayley-Hamilton.
+p=13, m=1, r=1, modulus=2197, widths 2..43: all widths by Cayley-Hamilton.

@@ -1,0 +1,134 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={A prime-power congruence for multiset words with adjacent differences at most one},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
+\newcommand{\Fp}{\mathbf F_p}
+\title{A prime-power congruence for multiset words\\with adjacent differences at most one}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $A(d,k)$ count words on $d$ consecutive integers, with each letter appearing $k$ times and adjacent letters differing by at most one. We prove that $A(d,p^s)\equiv2\pmod{p^3}$ for every $d\ge2$, prime $p\ge5$ and integer $s\ge1$. For $s=1$ this establishes the first prime-multiplicity case of a supercongruence conjectured by Peter Bala, simultaneously for every alphabet size. We encode the words by the last exits of a walk on a path. The resulting transfer matrix has cube equal to the identity over $\mathbf F_p$. Three finite harmonic sums then determine the second differences with respect to the alphabet size.
+\end{abstract}
+\section{The conjecture}
+Alois P. Heinz introduced the array $A(d,k)$ in OEIS A331562 in 2020 \cite{oeis}. Its words contain exactly $k$ copies of each letter in $\{1,\ldots,d\}$. Consecutive letters may agree, and unequal consecutive letters differ by one. Peter Bala conjectured in the entry that for each prime $p\ge5$ and all $d\ge0$, $m,r\ge1$,
+\[
+ A(d,mp^r)\equiv A(d,mp^{r-1})\pmod{p^{3r}}.
+\]
+Bala had stated this conjecture for a specified family of rows in 2020 \cite{four}. For $d=2$ the word count is the central binomial coefficient. Bala's 2024 entry also reports the supercongruences for $d=3,4$. The row-three formulas involve the Apéry numbers for $\zeta(2)$ \cite{three,straub}; the row-four entry discusses an identification with the Apéry numbers for $\zeta(3)$ and its recurrence hypothesis \cite{four}. Andrew Howroyd supplied a constant-coefficient recurrence bound in $d$ and an enumeration algorithm for each fixed $k$ \cite{oeis}. Kauers and Koutschan obtained a recurrence for the five-letter count as a function of multiplicity \cite[\S3.1]{kk}. A subsequent repository note represents the word counts as a rational diagonal for each alphabet size and states a remaining coefficient estimate \cite{diag}.
+
+\begin{theorem}\label{thm:prime}
+For every $d\ge2$ and prime $p\ge5$,
+\[
+ A(d,p)\equiv 2\pmod {p^3}.
+\]
+\end{theorem}
+There are exactly two words when $k=1$ and $d\ge2$, the two monotone traversals of the path. For $d=0,1$ the count is 1 at every multiplicity. Thus Theorem~\ref{thm:prime} gives the $m=r=1$ case of Bala's conjecture at every alphabet size. Section~\ref{sec:powers} extends the result at the same modulus to an arbitrary power of $p$. A uniform modulus $p^4$ for the residue 2 already fails at $d=2,p=5$, since $A(2,5)-2=250$.
+
+\section{A transfer matrix from the last exits of a word}
+
+Let $k\ge2$, $N=k-1$. In this part all objects are integral. Put $W(L,R)=N!/(L!R!(N-L-R)!)$, zero if $L+R>N$. All its arguments below are nonnegative. The state of a cut is $(q,a)$, with $q=0,1,2$, $0\le a\le N$; for $q=0,2$ truncate to $a<N$. Write $L=a+[q=0]$. Define
+\[
+T_{(q,a),(h,b)}=\binom{2-q}{h-q}W(L,b+[h=2]),\qquad z_q(a)=\binom{N}{L},
+\]
+where the block vanishes for $h<q$. Define a nondegenerate symmetric bilinear form
+\[
+ B(s,t)=\sum_{a=0}^{N-1}(s_0(a)t_2(a)+s_2(a)t_0(a))+2\sum_{a=0}^Ns_1(a)t_1(a).
+\]
+Then, for $d\ge2$,
+\[
+ A(d,k)=B(z,T^{d-2}z).
+\]
+Moreover $T$ is self-adjoint for $B$. Indeed $\binom{2}{q}\binom{2-q}{h-q}=\binom{2}{h}\binom{h}{q}$ and $W$ is symmetric, so reflection $(q,h)\mapsto(2-h,2-q)$ gives the weighted transpose.
+
+Here is a direct count proving the formula. Choose endpoints for a word and write $s\le t$ for the sorted endpoints. Reversal gives the same count for either orientation if distinct. We count the orientation from $s$ to $t$ and give it weight 2 if the endpoints are distinct and weight 1 if they coincide. This equals the number of assignments of two distinguishable endpoint markers to their positions.
+
+Across internal cut $i$, between $i$ and $i+1$, the rightward and leftward transition counts have difference 1 on $s\le i<t$, and difference 0 off that interval. The cut is crossed at least once. Hence for a unique integer $a_i\ge0$ these counts are $(a_i+1,a_i)$ on the interval and $(a_i+1,a_i+1)$ off it. Put $q_i=[s\le i]+[t\le i]$. At every vertex different from $t$, the final exit must point along the path toward $t$: the last exits cannot form a directed cycle, since times of last exit would strictly increase along that cycle. Crossing counts and endpoints determine the number of loops from the required outdegree $k-[i=t]$. Discard that final exit at each nonterminal vertex. Each remaining list has length $N$. The adjusted number of transitions to the left at vertex $i$ is $a_{i-1}+[q_{i-1}=0]$; the adjusted number to the right is $a_i+[q_i=2]$. A missing boundary edge contributes 0. These formulas follow immediately from the two cut-count cases and the chosen direction of the discarded exit.
+
+Ordering the remaining $N$ transitions gives exactly $W(L,R)$ lists independently at a vertex. To see that every choice gives a complete word, append the prescribed final exit at every nonterminal vertex and consume these ordered lists starting at $s$. Balance of indegrees and outdegrees implies a partial walk can terminate only at $t$. If transitions remain at that instant, their directed multigraph is balanced. A vertex with remaining outgoing edges has its final exit still available, so its parent toward $t$ has a remaining incoming edge and hence a remaining outgoing edge. Iteration gives an available exit at $t$, a contradiction. The resulting word visits each vertex exactly $k$ times, by its outdegree and terminal marker. This proves bijectivity.
+
+From a cut with $q$ assigned markers to the next one with $h$, exactly $\binom{2-q}{h-q}$ choices place the new markers at the intervening vertex. A $q=0$ cut with $a=N$ has weight zero at the vertex to its right; a $q=2$ cut with $a=N$ has weight zero at its left. They can both be omitted. At the first vertex the boundary row is $\binom{2}{q}\binom{N}{a+[q=2]}$; at the last vertex the boundary column is $z$. The former is $B(z,\cdot)$. This proves the claim.
+
+\section{An order-three operator over the prime field}
+
+Set $k=p$, so $N=p-1$ is even. Identify each coefficient array $s_0,s_1,s_2$ with a polynomial in $x$ of degrees at most $N-1,N,N-1$, respectively. In $\mathbf F_p(x)$, write $u=-1/(1+x)$, $v=-1-1/x$. Substitution $x\mapsto u\mapsto v\mapsto x$ has order three. Define $F f=(1+x)^N f(u)$. For $b\le N$, the $b$-th column of $(W(a,b))_{0\le a,b\le N}$ has polynomial $\binom{N}{b}(1+x)^{N-b}$; since $\binom{N}{b}\equiv(-1)^b$, it is $F(x^b)$ modulo $p$. For blocks involving $b+1$, the input is $x s_2$. For the top output row take the coefficients starting at degree 1, which means subtracting the constant term and dividing by $x$. Thus over the prime field the action of $T$ is the following rational-map action with the $x^{-1}$ term in its first component discarded:
+\[
+\mathcal R s(x)=(1+x)^N M(x)s(u),\qquad
+ M(x)=\begin{pmatrix}1/x&2/x&u/x\\0&1&u\\0&0&u\end{pmatrix}.
+\]
+In particular bottom degree is at most $N-1$, since every term there comes from a positive input degree. The identity $M(x)M(u)M(v)=I$ follows by multiplication using $xuv=1$ and $1+u+ux=0$. The scalar product $(1+x)(1+u)(1+v)=-1$ has even $N$-th power 1. Hence $\mathcal R^3=I$.
+
+To justify the discarded term after successive steps, the subspace $E$ spanned by the first-component vectors $x^{-1}$ and $x^N$ is invariant under $\mathcal R$: its two images in the first component are $-(1+x)^p/x=-x^{-1}-x^N$ and $x^{-1}$, respectively. The polynomial triples above intersect $E$ trivially. Their sum with $E$ is invariant, by the first-step coefficient formula. On its quotient by $E$, the induced action equals precisely $T$. Therefore
+\[
+ T^3\equiv I\pmod p.
+\]
+
+\section{Endpoint differences and harmonic sums}
+
+Introduce the integral vector $e_q(a)=(-1)^{a+[q=0]}$. Exactly $Te=z$: for $h=0,1$, the alternating sum in $b$ of $W(L,b)$ has value $\binom{N}{L}[L=N]$, with an extra minus sign from $e_0$. For $h=2$ the shifted sum has value $\binom{N}{L}(1-[L=N])$; in the $q=2$ case $L=N$ is excluded. The block multiplicities give $\binom{N}{L}$ in each output. Truncating $h=0,b=N$ never removes a nonzero term because then $q=0,L>0$.
+
+Set $f_d=B(e,T^d e)$ for $d\ge0$. Thus $f_d=A(d,p)$ for $d\ge2$. Directly $f_0=-2N+2(N+1)=2$. For $f_1=B(e,z)$, the middle block sums to zero by $(1-1)^N=0$. The two outer sums are
+$-\sum_{a=0}^{N-1}(-1)^a\binom{N}{a}=1$ and $\sum_{a=0}^{N-1}(-1)^a\binom{N}{a+1}=1$, so $f_1=2$.
+
+Since $\binom{p-1}{L}\equiv(-1)^L\pmod p$, the vectors $g=(z-e)/p$ and $h=Tg=(Tz-z)/p$ are integral. Self-adjointness gives
+\[
+ (f_{d+2}-2f_{d+1}+f_d)/p^2=B(g,T^d g).
+\]
+Modulo $p$ the right hand side has period three. Its values for $d=0,1,2$ are $B(g,g),B(g,h),B(h,h)$, respectively. We evaluate them directly.
+
+Write $H_j=\sum_{i=1}^ji^{-1}\in\mathbf F_p$ for $0\le j\le N$. Binomial expansion gives
+\[
+ \binom{N}{L}=(-1)^L\prod_{i=1}^L(1-p/i)\equiv (-1)^L(1-pH_L)\pmod {p^2}.
+\]
+Vandermonde's identity gives
+\[
+ (Tz)_q(a)=\binom{N}{L}\binom{2p-q-L}{p}.
+\]
+Indeed before summation over $h$ the three sums divided by $\binom{N}{L}$ are $\binom{2N-L}{N-1},\binom{2N-L}{N},\binom{2N-L}{N+1}$. Combining them with the binomial block coefficients yields the displayed formula. In every retained state $1\le j=q+L\le p$. Thus $\binom{2p-j}{p}=\prod_{t=1}^{p-j}(1+p/t)\equiv1+pH_{p-j}\equiv1+pH_{j-1}\pmod{p^2}$. The last equality uses the involution $i\mapsto p-i$ and $H_N=0$.
+
+Consequently, in the order $q=0,1,2$, the components of $g$ and $h$ after division by $(-1)^a$ are
+\[
+ g=(H_{a+1},-H_a,-H_a),\qquad
+ h=(-H_a,H_a,H_{a+1}).
+\]
+Outer components are used through $a=N-1$ and middle components through $a=N$. Therefore $B(g,g)=B(h,h)=-2\sum_{j=1}^N H_{j-1}/j$, using $H_N=0$. This is zero since $2\sum_{j=1}^N H_{j-1}/j=H_N^2-\sum_{j=1}^N j^{-2}$, and the last sum is zero in $\mathbf F_p$ for $p\ge5$ because inversion permutes the nonzero elements and their squares sum to zero. Finally
+\[
+ B(g,h)=\sum_{a=0}^{N-1}(H_{a+1}^2+H_a^2)-2\sum_{a=0}^{N}H_a^2=0.
+\]
+It follows that the second differences of $f_d$ vanish mod $p^3$. The values at 0 and 1 give $f_d\equiv2\pmod {p^3}$ for all $d\ge0$, as claimed.
+
+\section{Prime-power multiplicities at a fixed modulus}\label{sec:powers}
+
+\begin{corollary}For every prime $p\ge5$, $s\ge1$ and $d\ge2$ one has $A(d,p^s)\equiv2\pmod{p^3}$.
+
+\end{corollary}
+
+Set $k=p^s$, $P=p^{s-1}$ and $N=k-1$. The transfer and the integral identities $Te=z$, $f_0=f_1=2$ are unchanged, since $N$ is positive and even. Over the prime field $(1+x)^k=1+x^k$, so $\binom{N}{b}\equiv(-1)^b$ and the same rational action and invariant subspace give $T^3=I$. Here $\mathcal R(x^{-1},0,0)=(-x^{-1}-x^N,0,0)$, using $N+1=k$.
+
+For $0\le a<k$ put $K_a=H_{\lfloor a/P\rfloor}$. In the product $\prod_{i=1}^L(1-k/i)$ taken in the localization at $p$, a factor differs from 1 modulo $p^2$ only if $P\mid i$. Therefore $\binom{k-1}{L}\equiv(-1)^L(1-pK_L)\pmod{p^2}$. Similarly $\binom{2k-j}{k}\equiv1+pH_{\lfloor(k-j)/P\rfloor}\equiv1+pK_{j-1}\pmod{p^2}$ for $1\le j\le k$, since $\lfloor(k-j)/P\rfloor=p-1-\lfloor(j-1)/P\rfloor$. The Vandermonde identity is the same with $k$ replacing $p$. The expressions for $g,h$ now use $K$ in place of $H$.
+
+One has $K_0=K_N=0$, and the mixed pairing again telescopes. Both diagonal pairings equal $-2\sum_{a=0}^{N-1}K_a(K_{a+1}-K_a)$. Only $a=jP-1$ contribute, $1\le j\le p-1$, and their sum without the factor $-2$ is $\sum_{j=1}^{p-1}H_{j-1}/j=0$. This proves the corollary. For $s>1$ it gives a fixed modulus and does not reach the conjectured lift modulo $p^{3s}$.
+
+
+\section*{Verification and contributions}
+The accompanying Python program checks the transfer independently against direct word counts for small inputs, and checks further fixed supercongruences by a finite application of Cayley--Hamilton. These computations are supplementary to the proof above. No complete Lean verification of the theorem accompanies this paper.
+
+Olivier Roland directed the research. Codex (OpenAI) contributed as AI co-discoverer and developed the proof and computational verification.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} A.~P. Heinz, \emph{Number of sequences with $k$ copies each of $1,2,\ldots,n$ avoiding absolute differences between adjacent elements larger than one}, OEIS A331562 (2020). Contributions by A.~Howroyd (16 May 2020) and P.~Bala (26 October 2024). \url{https://oeis.org/A331562}.
+\bibitem{three} OEIS Foundation Inc., A103882, including the formulas and comments by R.~H. Hardin, M.~van Hoeij and P.~Bala. \url{https://oeis.org/A103882}.
+\bibitem{four} R.~H. Hardin, \emph{Number of permutations of $n$ copies of $1$ through $4$ with all adjacent differences at most one}, OEIS A177316, including comments by P.~Bala (2020, 2022). \url{https://oeis.org/A177316}.
+\bibitem{straub} A.~Straub, \emph{Multivariate Apéry numbers and supercongruences of rational functions}, Algebra Number Theory \textbf{8} (2014), 1985--2007. \url{https://arxiv.org/abs/1401.0854}.
+\bibitem{kk} M.~Kauers and C.~Koutschan, \emph{Some D-finite and some possibly D-finite sequences in the OEIS} (2023), \S3.1. \url{https://arxiv.org/abs/2303.02793}.
+\bibitem{diag} rbajaj5, \emph{A331562 uniform rational diagonal}, repository note accompanying pull request 117. \url{https://github.com/rbajaj5/a183068-supercongruence/pull/117}. Immutable source file: \href{https://github.com/rbajaj5/a183068-supercongruence/blob/e6955c6a329a713e7ed7b3f1dca165f587131c90/related-results/A331562UniformRationalDiagonal.md}{repository snapshot}.
+\end{thebibliography}
+\end{document}
