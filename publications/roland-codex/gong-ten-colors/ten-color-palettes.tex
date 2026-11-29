@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[hmargin=1in,vmargin=.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\K}{\frac{23}{36}}
+\title{Four palettes in Gong's ten-color problem}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In Gong's problem on the number of vertices touched by one color in a
+colored complete bipartite graph, consider two cross-intersecting probability
+distributions on subsets of ten colors. We show that a value below $23/36$
+requires at least five distinct positive-mass palettes on each side. With
+exactly four on one side the value is strictly greater than $23/36$, and its
+infimum is $23/36$. The proof uses a reduction to 53 four-palette incidence
+profiles and rational certificates for their linear programs.
+\end{abstract}
+
+\section{The ten-color question}
+A \emph{palette} is a subset of $[10]$. Let $A,B$ be independent random
+palettes such that each positive-mass value of $A$ meets each positive-mass
+value of $B$. Write $p_i=\Pr(i\in A)$, $q_i=\Pr(i\in B)$, and
+$M=\max_i(p_i+q_i)$. Let $g^*(10)$ be the minimum of $M$, as in Gong's
+Definition~6~\cite{gong}. The palettes describe the colors available on
+each side of a complete bipartite graph. Section~3 of Gong's paper reduces the unrestricted problem to finitely many
+linear programs indexed by cross-intersecting supports. His Theorem~7 gives a
+construction with $M=23/36$, and Conjecture~3 predicts that this is optimal.
+
+An earlier unrestricted lower bound is $7/11$. Alon and Kleitman
+\cite[Theorem~4.2]{ak86} consider partitions of the unit square into $r$
+polygonal pieces, allowing disconnected unions of axis-parallel rectangles.
+They bound twice the maximum sum of the two projection lengths below by
+$4(2t+1)/(r+t(t+1))$, where $t=\lfloor\sqrt r\rfloor$.
+Partition each axis at the cumulative probabilities of the corresponding
+palettes. Color every product cell by a color in the intersection of its
+two palettes, disregarding null boundaries. Each color's two projection
+lengths are at most its two marginals. If fewer than ten colors occur,
+split pieces to reach ten without increasing either projection length.
+Taking $r=10$ and $t=3$ gives $M\ge7/11$.
+For partitions into actual rectangles, Alon and Kleitman later proved
+Anderson's strip construction optimal when $r=t^2\pm1$~\cite[Theorem~2]{ak92}.
+Its three strips at $r=10$ coincide with Gong's construction and give the
+optimal rectangular semiperimeter $23/36$;
+Gong's palette distributions also allow disconnected projections.
+
+\begin{theorem}\label{thm}
+If either distribution has at most four distinct positive-mass palettes,
+then $M\ge23/36$. If it has exactly four, then $M>23/36$, with infimum
+$23/36$ in this class.
+\end{theorem}
+
+\section{Reducing the support}
+Put $K=23/36$ and suppose $M\le K$. Independence and cross-intersection
+give $1\le\sum_i p_iq_i$. Since $q_i\le K-p_i$,
+\[
+ 1\le 10K^2/4-\sum_i(p_i-K/2)^2.
+\]
+Thus every marginal on either side is at most
+$H=(23+\sqrt{106})/72<1/2$, the one-coordinate estimate of
+Gong~\cite[Corollary~1]{gong}. All ten products $p_iq_i$ are positive,
+since nine contribute at most $9K^2/4<1$. Each positive palette has
+mass at most $H$ and size at least three, since the sum of the opposite
+marginals over its colors is at least one.
+
+There must therefore be at least three palettes on either side. If
+one side has exactly three with masses $x_j$ and sizes $d_j$, any two
+masses sum to more than $1/2$, so the palettes are disjoint. Each satisfies
+$M\ge x_j+1/d_j$. Since $\sum d_j\le10$, balancing the three sizes gives
+\[
+ 3M\ge1+\sum_{j=1}^3\frac1{d_j}
+ \ge 1+\frac13+\frac13+\frac14=3K .
+\]
+Equality requires sizes $3,3,4$, partitioning all ten colors, and
+$x_j=K-1/d_j$. In each palette every opposite marginal is then at most
+$1/d_j$ and their sum is at least one. All are equal to $1/d_j$,
+so every color attains the maximum $K$.
+
+Now let one side have four distinct positive palettes, labeled $1,\ldots,4$.
+If one strictly contains another, transfer its entire mass to the smaller.
+This leaves three palettes and weakly decreases all costs. The preceding
+equality case forces all ten resulting costs to be $K$. Restoring the
+mass increases the cost of a color in the set difference, a contradiction.
+Hence the four palettes form an antichain. A color appears in at most two
+of them, since any three masses sum to at least $1-H>H$. Its
+\emph{type} $e$ is the nonempty singleton or pair of row labels containing it.
+Any two occupied pair types meet: disjoint pairs would each carry
+row mass at most $H$ and their masses sum to one. A pairwise-intersecting
+family of edges of $K_4$ lies in a star or a triangle. Indeed, if two
+edges $ij,ik$ occur, an edge missing $i$ must be $jk$, and no additional
+edge can meet all three edges of that triangle.
+
+\section{Exact certificates for four palettes}
+Let $n_e$ be the number of colors of type $e$, and restrict the index $e$
+to occupied types. A set $C$ of types \emph{covers} the rows when their
+union is $[4]$. Write $\mathcal C$ for all inclusion-minimal covers.
+An opposite palette contains a color of each type from some $C\in\mathcal C$.
+For any nonnegative type weights $w_e$ summing to one, assign weight
+$w_e/n_e$ to each of the $n_e$ colors of that type. Their weighted mean
+combined marginal gives
+\begin{equation}\label{eq:dual}
+ M\ \ge\ \sum_j x_j u_j+v,\quad
+ u_j=\sum_{e\ni j}w_e,\qquad
+ v=\min_{C\in\mathcal C}\sum_{e\in C}w_e/n_e .
+\end{equation}
+In particular $\min_j u_j+v$ is a lower bound even when zero row
+masses are allowed. For a matching upper certificate one chooses row
+probabilities $x_j$ and probabilities $y_C$ on the minimal covers.
+Given $C$, choose one color uniformly from each $e\in C$.
+The combined cost at every color of type $e$ is then
+$\sum_{j\in e}x_j+\sum_{C\ni e}y_C/n_e$.
+
+The accompanying rational certificate is checked by the following finite
+enumeration. Distribute ten colors among the four singleton types and the
+three pair slots of a star or triangle. Reject a row of size below three
+or a pair of comparable rows. Identify vectors by the $24$ permutations
+of the four rows. The alternative checker loops over every multiset of
+ten of the ten singleton or pair types, applies the same necessary
+conditions, and expands each certified profile into its full orbit.
+It evaluates \eqref{eq:dual} on ten individual colors by checking all
+$2^{10}-1$ nonempty opposite palettes.
+\[
+\begin{array}{lr}
+\toprule
+\text{Labeled multiplicity vectors before restrictions}&92\,378\\
+\text{Labeled multiplicity vectors retained}&862\\
+\text{Profiles up to row permutations}&53\\
+\text{Profiles of closed optimum }K&13\\
+\text{Profiles of closed optimum at least }31/48&40\\
+\bottomrule
+\end{array}
+\]
+For each of the $53$ profiles the certified upper value agrees exactly
+with $\min_j u_j+v$. In each of the $13$ cases with value $K$, exactly
+three of the four $u_j$ attain their minimum. The remaining one exceeds
+it by at least $1/36$. All four $x_j$ are positive in Theorem~\ref{thm},
+so \eqref{eq:dual} gives $M>K$ also for those profiles.
+
+Finally, start with Gong's three disjoint palettes of sizes $3,3,4$.
+Move a mass $\varepsilon>0$ smaller than its initial mass from one palette
+to its union with a color in another palette, keeping the opposite
+distribution fixed. This creates a fourth positive palette and raises
+only the added color's cost, by $\varepsilon$. Thus the four-palette
+infimum is $K$. Symmetry interchanges the two sides, which proves the
+theorem. The remaining ten-color case allows at least five positive
+palettes on each side.
+
+\paragraph{Reproduction.} The file \texttt{four\_certificates.json}
+contains the rational probabilities. Run \texttt{python four\_profiles.py}
+and \texttt{python audit\_four.py} in the same directory with Python~3.
+Both checks use its standard library, including exact fractions. The
+optional \texttt{--generate} mode of the first script uses SciPy to suggest
+certificates; the two checks use only their recorded rational values.
+
+\begin{thebibliography}{9}
+\bibitem{ak86} N.~Alon and D.~J. Kleitman, Covering a square by small
+perimeter rectangles, \emph{Discrete Comput. Geom.} \textbf{1} (1986),
+1--7. \href{https://doi.org/10.1007/BF02187679}{doi:10.1007/BF02187679}.
+\bibitem{ak92} N.~Alon and D.~J. Kleitman, Partitioning a rectangle into
+small perimeter rectangles, \emph{Discrete Math.} \textbf{103} (1992),
+111--119. \href{https://doi.org/10.1016/0012-365X(92)90261-D}{doi:10.1016/0012-365X(92)90261-D}.
+\bibitem{gong} C.~Gong, Minimizing monochromatic subgraphs of $K_{n,n}$,
+\href{https://arxiv.org/abs/2410.19076v2}{arXiv:2410.19076v2}, 2026.
+\end{thebibliography}
+\end{document}
