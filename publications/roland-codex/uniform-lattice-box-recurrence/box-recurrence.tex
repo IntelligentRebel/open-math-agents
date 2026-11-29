@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\hypersetup{pdftitle={Dimension-free recurrence for uniform lattice-box shifts},pdfauthor={Olivier Roland and Codex}}
+\title{Dimension-free recurrence for uniform lattice-box shifts}
+\author{Olivier Roland \and Codex (AI system by OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let a probability-preserving $\mathbb Z^d$-action act on a set of measure $\delta$. Its mean self-intersection over all displacements in $\{-M,\ldots,M\}^d$ is at least $\delta^{(11+3\sqrt7)/2}$ for every $M,d\ge1$. We represent one uniform interval displacement as the difference of two random variables whose joint law dominates $2/9$ times the product of their common marginal. A reverse hypercontractive inequality of Mossel, Oleszkiewicz and Sen then gives the estimate in every dimension. In particular both the finite-box question and its measure-theoretic variant posed by Sa\'ul RM have negative answers.
+\end{abstract}
+
+\begin{theorem}\label{action}
+Suppose $(X,\mathcal B,\lambda)$ is a probability space, $(T_u)_{u\in\Z^d}$ is a measure-preserving action, and $A\in\mathcal B$ has measure $\delta$. For $F=\{-M,\ldots,M\}^d$ with $M,d\ge1$,
+\[
+ \frac1{|F|}\sum_{u\in F}\lambda(A\cap T_u^{-1}A)
+ \ \ge\ \delta^\gamma,
+ \qquad \gamma=\frac{11+3\sqrt7}{2}<10.
+\]
+\end{theorem}
+
+Sa\'ul RM asked whether a set of density greater than $1/10$ in a sufficiently large integer cube might have density below $10^{-10}$ in the $F$-neighbourhood of every one of its points, for $M=1000$ and $d=10^{10}$ \cite{mo}. The same post asks whether the mean correlation in Theorem~\ref{action} can be below $10^{-10}$ in a measure-preserving system. The theorem rules this out as soon as $\delta>1/10$. We treat the finite boundary explicitly below.
+
+\begin{lemma}\label{coupling}
+For every $M\ge1$ there is a symmetric probability distribution $J$ on $S^2$, $S=\{0,\ldots,M\}$, with common marginal $\mu$, such that $V-U$ is uniform on $\{-M,\ldots,M\}$ for $(U,V)\sim J$ and
+\[
+ J(a,b)\ge\tfrac29\mu(a)\mu(b)\qquad (a,b\in S).
+\]
+\end{lemma}
+
+\begin{proof}
+Write $n=M+1$ and $h=2n-1$. Start with mass $1/(2n^2)$ on each ordered pair $(a,b)\in S^2$. This uses half the total mass. For each integer $u$ with $|u|\le M$, we must still allocate
+\[
+ r_u=\frac1h-\frac{n-|u|}{2n^2}
+\]
+to pairs with $b-a=u$. These masses are nonnegative since $1/h>1/(2n)$. Put $t_u=(M-u)/2$. If $t_u$ is an integer, give all of $r_u$ to $(t_u,t_u+u)$. Otherwise split it equally between the two such pairs having first coordinate $\lfloor t_u\rfloor$ and $\lceil t_u\rceil$. Both coordinates belong to $S$. Exchanging the coordinates sends each assigned pair for $u$ to one for $-u$ with the same weight. This defines the symmetric law $J$, and its difference has exactly the prescribed mass $1/h$ at each $u$.
+
+A given first coordinate $a$ receives residual mass only for $t_u=a$ or $a\pm1/2$, with respective weights $1$, $1/2$, $1/2$ of the corresponding $r_u$. Since $r_u\le 1/h-1/(2n^2)$,
+\[
+ \mu(a)\le\frac1{2n}+\frac2{2n-1}-\frac1{n^2}
+          \le\frac3{2n}.
+\]
+The last inequality is $2n^2\le(n+1)(2n-1)$. The initial mass $1/(2n^2)$ therefore dominates $(2/9)\mu(a)\mu(b)$ for all pairs.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{action}]
+We use the following result of Mossel, Oleszkiewicz and Sen \cite[Lemma~8.3]{mos}. Suppose $(U_i,V_i)$, $1\le i\le d$, are independent copies of a pair on a finite space whose joint masses dominate $\alpha$ times the product of its marginals, where $0<\alpha<1$. If two sets of vectors have respective marginal probabilities at least $s$, the probability that $U=(U_i)$ belongs to the first and $V=(V_i)$ belongs to the second is at least
+\[
+ s^{(2-\sqrt{1-\alpha})/(1-\sqrt{1-\alpha})}.
+\]
+Apply this with the pair of Lemma~\ref{coupling} and $\alpha=2/9$. Its exponent is $1+1/(1-\sqrt7/3)=\gamma$. For a rational check of the bound needed in the question, Corollary~8.2 of the same article allows $p=q=1/5$ since $1-\alpha=7/9\le 4(1-p)^2/(2-p)^2=64/81$. This gives the slightly weaker lower bound $s^{2/p}=s^{10}$. For each $z\in X$ take the same set of vectors on both sides,
+\[
+ B_z=\{v\in S^d:T_vz\in A\},\qquad b(z)=\mu^{\otimes d}(B_z).
+\]
+The conditional joint probability is at least $b(z)^\gamma$. Integrating, Jensen's inequality and measure preservation give
+\[
+ \int_X \Prob\{T_Uz\in A,\ T_Vz\in A\}\,d\lambda(z)
+ \ \ge\ \left(\int_X b(z)\,d\lambda(z)\right)^\gamma
+ =\delta^\gamma .
+\]
+For fixed vectors $U,V$, the integral on the left before averaging the vectors is $\lambda(A\cap T_{V-U}^{-1}A)$. Independence across coordinates makes $V-U$ exactly uniform on $F$. This proves the result.
+\end{proof}
+
+\begin{corollary}\label{finite}
+For a nonempty $A\subseteq\{1,\ldots,L\}^d$, some $a\in A$ satisfies
+\[
+ \frac{|(a+F)\cap A|}{|F|}
+ \ \ge\ \left(\frac{|A|}{(L+M)^d}\right)^{\gamma-1}.
+\]
+In particular for $d=10^{10}$, $M=1000$, $L>10^{100}$ and $|A|>L^d/10$, some point of $A$ has local density greater than $10^{-10}$.
+\end{corollary}
+
+\begin{proof}
+Put $A$ in the torus $(\Z/(L+M)\Z)^d$ by reduction of its coordinates. For $a,b\in A$ and $u\in F$, if $b-a\equiv u\pmod{L+M}$ then $b-a=u$: each coordinate of $b-a-u$ has absolute value at most $L-1+M$. Thus periodic correlation on this torus counts precisely the pairs in the question. Let $s=|A|/(L+M)^d$. The left side of Theorem~\ref{action} on the torus is $s$ times the mean, over $a\in A$, of the local density in the corollary. At least one term is therefore at least $s^{\gamma-1}$.
+
+At the indicated numerical parameters, Bernoulli's inequality gives
+\[
+ \left(\frac L{L+M}\right)^d\ge1-\frac{dM}{L+M}>\frac{10}{11},
+ \qquad s>\frac1{11}.
+\]
+Since $\gamma-1<9$ and $11^9=2357947691<10^{10}$, the asserted bound follows.
+\end{proof}
+
+\paragraph{Contributions.} Olivier Roland initiated and directed the research. Codex, an AI system by OpenAI, contributed as co-discoverer and developed and checked the proof.
+
+\begin{thebibliography}{9}
+\bibitem{mo} Sa\'ul RM, \emph{Positive density set whose elements are far from each other}, MathOverflow, 2025. \url{https://mathoverflow.net/q/491105}.
+\bibitem{mos} E. Mossel, K. Oleszkiewicz and A. Sen, \emph{On reverse hypercontractivity}, Geom. Funct. Anal. \textbf{23} (2013), 1062--1097. \href{https://doi.org/10.1007/s00039-013-0229-4}{doi:10.1007/s00039-013-0229-4}. \href{https://arxiv.org/abs/1108.1210}{arXiv:1108.1210}.
+\end{thebibliography}
+\end{document}
