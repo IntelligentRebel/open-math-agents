@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\D}{\Delta}
+\title{Sorted rook paths from one corner of a cube to the other}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+In each step a rook increases one of $d$ coordinates by an arbitrary positive integer. How many paths from the origin to $(n,\dots,n)$ maintain weak coordinate order? We give a rational diagonal for their number and evaluate the leading asymptotic constant. For $d=6$ this proves the equivalent conjectured by V\'aclav Kote\v{s}ovec for OEIS A227597.
+\end{abstract}
+\section{Enumeration}
+Write $a_d(n)$ for the path count, $D=d(d-1)/2$, $f(z)=z/(1-z)$, and $\D(z)=\prod_{i<j}(z_j-z_i)$. Reversing time gives the decreasing paths of the original question. Checking the order at the two endpoints of a step suffices, since the intermediate unit moves affect the same coordinate.
+\begin{theorem}\label{exact}
+For every $d\ge2$,
+\[
+ a_d(n)=[z_1^n\cdots z_d^n]\,
+ \frac{(-1)^D\D(z)^2}
+ {d!\prod_j[z_j(1-z_j)]^{d-1}}\,
+ \frac{1}{1-\sum_j f(z_j)}.
+\]
+\end{theorem}
+Choose each coordinate with probability $1/d$ and jump $s\ge1$ with conditional probability $d/(d+1)^s$. Put $t(z)=dz/(d+1-z)$. Kill this walk at its first violation of weak order. For two ordered tuples $x,y$ its $k$-step transition probability is
+\begin{equation}\label{kernel}
+[z^y]\det\!\left[z_j^{x_i}t(z_j)^{i-j}\right]_{i,j=1}^d
+\left(\frac1d\sum_j t(z_j)\right)^k .
+\end{equation}
+To check the initial value, the identity permutation gives $\mathbf1_{x=y}$. For any other permutation $\sigma$, there is a cut $r$ with $i\le r<\ell$ and $\sigma(\ell)\le r<\sigma(i)$. In row $i$ the negative power of $t$ has exponents at most zero, so a contribution would require $y_{\sigma(i)}\le x_i$. Row $\ell$ has a positive power and requires $y_{\sigma(\ell)}>x_\ell$. The two orders contradict these conditions.
+
+For the backward recurrence, a free jump in row $i$ multiplies each permutation term by $t(z_{\sigma(i)})$. Their average over $i$ gives the multiplier in \eqref{kernel}. If a jump in row $i<d$ crosses its upper neighbor, its landing point conditional on crossing has the law of $x_{i+1}+S$, where $S$ has the original jump law. Averaging row $i$ conditional on this event gives exactly row $i+1$, since its power of $t$ increases by one. Hence the forbidden expectation vanishes. This proves \eqref{kernel} by induction. All coefficient extractions can be taken on small nonzero circles, where the jump series converge absolutely.
+
+Every path to $(n,\ldots,n)$ has probability $(d+1)^{-dn}$. Different hitting times are disjoint. Sum \eqref{kernel} over $k$ with $x=0$ and rescale each variable by $d+1$. The resulting denominator is $1-\sum_j f(z_j)$. Before symmetrization, the numerator is $\D(t)\prod_jt_j^{1-j}$, with $t_j=d f(z_j)$. Permuting coordinates leaves both the desired diagonal and its denominator invariant. Averaging the numerator gives
+\[
+\frac{\D(t)}{d!}\det[t_j^{1-i}]
+ =\frac{(-1)^D\D(t)^2}{d!\prod_j t_j^{d-1}} .
+\]
+Substitution gives Theorem~\ref{exact}.
+
+\section{Asymptotics}
+Put $r=1/(d+1)$, $A=rf'(r)=(d+1)/d^2$ and $c=1+rf''(r)/f'(r)=(d+2)/d$.
+\begin{theorem}
+For fixed $d\ge2$, as $n\to\infty$,
+\[
+a_d(n)\sim
+\frac{\prod_{j=1}^{d-1}j!}{A\sqrt d\,(2\pi)^{(d-1)/2}}
+(1-r)^{-2D}c^{-(d^2-1)/2}
+\frac{(d+1)^{dn}}{n^{(d^2-1)/2}} .
+\]
+For six coordinates this is $5\cdot 7^{6n+29}/(2^{58}3^8\pi^{5/2}n^{35/2})$.
+\end{theorem}
+For one coordinate and $n\ge1$, paths are compositions of $n$, giving $2^{n-1}$ and positive leading constant $1/2$. In all dimensions each step decreases the sum of the coordinates by at least one in the reversed convention, so the $dn$-step fuel in the array definition counts every path.
+\begin{proof}
+Hold $|z_j|=r$ for $j<d$, put $S=\sum_{j<d}f(z_j)$ and write $w=z_d$. The simple pole of the last factor in Theorem~\ref{exact} is
+$g=(1-S)/(2-S)$. Since $|S|\le(d-1)/d$, $g$ is nonzero and $|g|<1$. Moreover $|g|\ge r$, and equality requires every $z_j$ and $g$ to equal $r$: equality in the triangle bound for $1=\sum f(z_j)$ forces all first and second powers with nonzero coefficients to have the same phase. Start the $w$ contour below $r$ and move it to a fixed radius $\rho$ strictly between $\max|g|$ and $1$. The new integral is $O((r^{d-1}\rho)^{-n})$. The remaining integral evaluates the numerator at $w=g$ and includes the factor $1/(g f'(g))$. Outside any neighborhood of the positive point the residue is also exponentially smaller than $r^{-dn}$.
+
+Use $z_j=r e^{i\theta_j}$ for $j<d$, and set $\theta_d=-\sum_{j<d}\theta_j$. From $f(r e^s)=f(r)+As+Ac s^2/2+O(s^3)$ and the pole equation, on the local branch of the logarithm
+\[
+\log\frac{z_1\cdots z_{d-1}g}{r^d}
+ = \frac c2\sum_{j=1}^d\theta_j^2 + O(\|\theta'\|^3),
+\qquad \theta'=(\theta_1,\ldots,\theta_{d-1}).
+\]
+The leading Taylor polynomial of the numerator there is
+$\D(\theta)^2/(d!(1-r)^{2D})$ of degree $2D$. Indeed
+$g=r(1+i\theta_d+O(\|\theta'\|^2))$ and $i^{2D}=(-1)^D$.
+Rescale the $d-1$ angles by $n^{-1/2}$. Positive definiteness of the quadratic form bounds the scaled integrand by a polynomial times a Gaussian. Dominated convergence gives the factor $n^{-(d-1)/2-D}$. The residue factor tends to $1/A$.
+
+For unit precision the remaining Gaussian integral is
+\[
+\int_{\mathbb R^{d-1}}e^{-\sum_{j=1}^d\theta_j^2/2}\D(\theta)^2\,d\theta'
+=\frac{(2\pi)^{(d-1)/2}}{\sqrt d}\prod_{j=1}^d j! .
+\]
+To see this on $\mathbb R^d$, replace the monomials in the Vandermonde determinant by monic probabilists' Hermite polynomials. Expanding both determinants and using their Gaussian squared norms $\sqrt{2\pi}\,j!$ gives $(2\pi)^{d/2}\prod_{j=1}^d j!$. Integrating out the orthogonal mean direction contributes $\sqrt{2\pi}$, and the trace-zero chart used here has surface Jacobian $\sqrt d$. Precision $c$ adds $c^{-(d^2-1)/2}$. Including the torus measure $(2\pi)^{-(d-1)}$, the residue, and the numerator proves the formula.
+\end{proof}
+\paragraph{Sources and scope.}
+Alois P. Heinz recorded the six-coordinate path sequence, and Kote\v{s}ovec proposed its precise asymptotic in 2016. His earlier conjecture for A227578 gives the base and the power of $n$ in each dimension. The exact enumeration also follows from earlier symmetric-function identities. In the stable Grothendieck basis, Lenart's Pieri rule \cite{pieri} summed over single-row factors gives precisely one contribution for adding a strip in a single row. For a strip of size $s$ occupying $h$ rows the sum of its signed coefficients is $\sum_{b=0}^{h-1}(-1)^b\binom{h-1}{b}=\mathbf1_{h=1}$. The summed factor is $H=\sum_{i}z_i/(1-z_i)$ by the hook Schur expansion of the single-row functions. The rectangular dual identity $g_{(n^d)}(X)=s_{(n^d)}(X,1^{d-1})$ \cite[Lemma 3.4]{yeli} and the rectangular Schur coefficient formula then give the same rational diagonal. We use the transition kernel to give a direct derivation and evaluate the leading constant. For two coordinates earlier work gives an algebraic generating function \cite{oeistwo}. Denisov and FitzGerald treat simultaneous exponential walks and describe a geometric-increment version of their harmonic function \cite{df}. The walk here changes one coordinate per step. The proof of the six-coordinate asymptotic is on paper.
+
+\paragraph{Credits.} Olivier Roland initiated and directed the project. Codex contributed the mathematical derivation, verification and exposition.
+\begin{thebibliography}{9}
+\bibitem{a} OEIS Foundation, \href{https://oeis.org/A227597}{A227597} and \href{https://oeis.org/A227578}{A227578}.
+\bibitem{df} D. Denisov and W. FitzGerald, \emph{Ordered exponential random walks}, ALEA 20 (2023), 1211--1246. \href{https://arxiv.org/abs/2205.02556}{arXiv:2205.02556}.
+\bibitem{pieri} C. Lenart, \emph{Combinatorial aspects of the K-theory of Grassmannians}, Ann. Comb. 4 (2000), Theorem 3.2. See also A. S. Buch and V. Ravikumar, \href{https://sites.math.rutgers.edu/~asbuch/papers/kpieri.pdf}{\emph{Pieri rules for the K-theory of cominuscule Grassmannians}}, \S3.
+\bibitem{yeli} D. Yeliussizov, \emph{Random plane partitions and corner distributions}, Algebraic Combinatorics 4 (2021), \href{https://doi.org/10.5802/alco.171}{doi:10.5802/alco.171}.
+\bibitem{oeistwo} OEIS Foundation, \href{https://oeis.org/A059231}{A059231}, including references for the two-coordinate case.
+\end{thebibliography}
+\end{document}
