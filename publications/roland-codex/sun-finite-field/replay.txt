@@ -1,0 +1,13 @@
+Lean (version 4.33.1, x86_64-unknown-linux-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+'SunQuadratic.central_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunQuadratic.apery_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunQuadratic.franel_double_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunQuadratic.apery_double_extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunQuadratic.middle_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+CentralQuadratic passed leanchecker.
+'SunQuadratic.apery_at_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunQuadratic.truncated_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunQuadratic.franel_special_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SunQuadratic.apery_special_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+TruncatedMoments passed leanchecker.
