@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=0.91in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,urlcolor=blue!55!black,linkcolor=black,citecolor=black]{hyperref}
+\hypersetup{pdftitle={The sign of generalized harmonic Hankel determinants},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem*{theorem}{Theorem}
+\title{The sign of generalized harmonic Hankel determinants}
+\author{Olivier Roland \and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For $s>0$, let $H_k^{(s)}=\sum_{j=1}^k j^{-s}$, with $H_0^{(s)}=0$. We prove that $(H_{i+j}^{(s)})_{0\leq i,j\leq n}$ has one positive and $n$ negative eigenvalues for every $n\geq1$. In particular its determinant has sign $(-1)^n$, establishing the sign prediction of Zhi-Wei Sun for positive integer orders and extending it to positive real orders. A change to first differences reduces the result to positivity of a moment matrix on the unit interval.
+\end{abstract}
+
+On 17 August 2013 Sun conjectured the sign formula for all positive integers $n$ and $s$ \cite[Conjecture 3.9(i), eq.~(3.18)]{sun}. For $s=1$, Cigler proved a stronger explicit determinant evaluation \cite{cigler}. Petrov also pointed out the integral representation in the ordinary harmonic case in the associated MathOverflow discussion \cite{mo}. Our proof uses a measure for the second differences. The underlying moment representation for completely alternating sequences is classical \cite[Theorem 1.6]{gp}. Its connection with conditionally negative definite kernels on additive semigroups is treated in \cite{bcr,corradini}; the related one-positive-eigenvalue criterion appears in \cite{ag}. For this particular sequence, strictness follows from the positive density computed below.
+
+\begin{theorem}
+Let $s>0$ be real and $n\geq1$ be an integer. Put $G=(H_{i+j}^{(s)})_{0\leq i,j\leq n}$. Define the $n$-vector $v$ and $n\times n$ matrix $D$ by
+\[
+ v_i=(i+1)^{-s},\qquad
+ D_{ij}=(i+j+1)^{-s}-(i+j+2)^{-s},\qquad 0\leq i,j<n.
+\]
+Then $D$ is positive definite and
+\[
+             (-1)^n \det G=\det(D)\,v^{T}D^{-1}v>0 .
+\]
+The matrix $G$ has one positive and $n$ negative eigenvalues.
+\end{theorem}
+\begin{proof}
+For $j\geq1$, the substitution $t=e^{-u}$ and the gamma integral give
+\[
+ \int_0^1 t^{j-1}(-\log t)^{s-1}\,dt
+ =\int_0^\infty e^{-ju}u^{s-1}\,du=j^{-s}\Gamma(s).
+\]
+Taking the difference at two successive integers yields
+\[
+ D_{ij}=\int_0^1 t^{i+j}\,(1-t)\frac{(-\log t)^{s-1}}{\Gamma(s)}\,dt .
+\]
+The weight is integrable and strictly positive on $(0,1)$. The quadratic form of $D$ on a vector $x$ is the integral of $(\sum_{i=0}^{n-1}x_i t^i)^2$ against this weight. A nonzero real polynomial has finitely many roots, so this integral is positive for $x\ne0$.
+
+For $G$ use the basis $e_0,e_1-e_0,\ldots,e_n-e_{n-1}$. Its change-of-basis determinant is one. The new first row consists of $0$ followed by $v^T$. The remaining block has entries
+\[
+ H_{i+j+2}^{(s)}-2H_{i+j+1}^{(s)}+H_{i+j}^{(s)}=-D_{ij}.
+\]
+For a vector $(u,y)$ in this basis the quadratic form is
+\[
+ 2u v^Ty-y^TDy
+  =u^2v^TD^{-1}v-(y-uD^{-1}v)^TD(y-uD^{-1}v).
+\]
+The substitution on the right has determinant one. Since $v_0=1$, $v^TD^{-1}v>0$. The block diagonal form gives both conclusions.
+\end{proof}
+
+\paragraph{An algebraic reduction for integer orders.}
+For positive integral $s$ put $A_{ij}=1/(i+j+1)$ and $B_{ij}=1/(i+j+2)$. These are positive definite Gram matrices for monomials on $[0,1]$ with weights $1$ and $t$. Their entrywise difference is the entrywise product $A\circ B$. Factoring the difference of $s$th powers entrywise gives
+\[
+ D=\sum_{r=0}^{s-1}A^{\circ(s-r)}\circ B^{\circ(r+1)} .
+\]
+Each summand is positive definite by the Schur product theorem. Indeed, an entrywise product of positive definite matrices is a principal submatrix of their positive definite tensor product. The block argument above then proves the integer-order assertion directly.
+
+\paragraph{Source history.}
+Sun's homepage links a version-5 manuscript under \emph{My Conjectures on Determinants} \cite{homepage}. The sign appears again in version 10, Conjecture 4.7(i), equation (4.6). Versions 11 through 14 omit this family. Version 6, Remark 3.9, attributes the separate modular assertion of version 5, Conjecture 3.9(ii), to Christian Krattenthaler \cite{later}.
+
+\paragraph{Contributions.}
+Olivier Roland initiated and directed the research. Codex (OpenAI) contributed to the co-discovery of the proofs and produced the exact arithmetic checks.
+
+\begingroup\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{sun} Z.-W. Sun, \emph{On some determinants with Legendre symbol entries}, 2013, \href{https://arxiv.org/pdf/1308.2900v5}{arXiv:1308.2900v5}, p.~15.
+\bibitem{cigler} J. Cigler, \emph{Hankel determinants of harmonic numbers and related topics}, \href{https://homepage.univie.ac.at/johann.cigler/preprints/harmonic.pdf}{author's manuscript}, 2017.
+\bibitem{mo} J. Cigler, F. Petrov and contributors, \emph{Hankel determinants of harmonic numbers}, 2017, \href{https://mathoverflow.net/questions/262177}{MathOverflow 262177}.
+\bibitem{bcr} C. Berg, J. P. R. Christensen and P. Ressel, \emph{Harmonic Analysis on Semigroups}, Graduate Texts in Mathematics 100, Springer, 1984.
+\bibitem{gp} A. Gnedin and J. Pitman, \emph{Moments of convex distribution functions and completely alternating sequences}, IMS Collections 2 (2008), 30--41. \href{https://arxiv.org/abs/math/0602091}{arXiv:math/0602091}.
+\bibitem{ag} D. Al-Saafin and J. Garloff, \emph{Sufficient conditions for symmetric matrices to have exactly one positive eigenvalue}, Special Matrices 8 (2020), 98--103. \href{https://doi.org/10.1515/spma-2020-0009}{doi:10.1515/spma-2020-0009}.
+\bibitem{corradini} M. Corradini, \emph{Stochastic ordering and sparse approximation of multivariate extremal dependence}, Cardiff University doctoral thesis (2024), Appendix A, Theorem/Definition A.0.6. \href{https://orca.cardiff.ac.uk/id/eprint/177916/1/Thesis_Corradini.pdf}{University archive}.
+\bibitem{homepage} Z.-W. Sun, \href{http://maths.nju.edu.cn/~zwsun/}{personal homepage} and \href{http://maths.nju.edu.cn/~zwsun/ConjDet.pdf}{linked determinant conjectures}.
+\bibitem{later} Z.-W. Sun, \emph{On some determinants with Legendre symbol entries}, \href{https://arxiv.org/pdf/1308.2900v6}{version 6}, \href{https://arxiv.org/pdf/1308.2900v10}{version 10}, \href{https://arxiv.org/pdf/1308.2900v14}{final version}.
+\end{thebibliography}\endgroup
+\end{document}
