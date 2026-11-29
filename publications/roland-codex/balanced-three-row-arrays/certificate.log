@@ -1,0 +1,5 @@
+Rational components, numerator/denominator degrees: [(2, 2), (3, 3), (5, 5), (6, 6), (11, 10)]
+Differentiated all five components through order 13.
+Nonrational components vanish: [True, True, True, True]
+Residual polynomial degree: 7
+Residual coefficients, increasing degree: [0, -43192977408, -35300966400, 39003007680, -41677977600, -956410882560, -3673279991808, -12494327811840]

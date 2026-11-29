@@ -1,0 +1,34 @@
+\section{The leading constant}
+Metzger-Fleetwood proved Kot\v{e}\v{s}ovec's asymptotic on 27 November 2026 by Fourier inversion for three independent rows \cite{dawson}. We give the argument here for completeness. His proof obtains the quadratic form by expanding a characteristic polynomial. The calculation below obtains it from the covariances at successive lags. It is an instance of the matrix local limit method of E. A. Bender, L. B. Richmond and S. G. Williamson, \emph{Central and local limit theorems applied to asymptotic enumeration III: Matrix recursions}, J. Combin. Theory Ser. A 35 (1983), 263--278.
+
+Temporarily distinguish all three symbols by name. Generate each row independently, starting uniformly among the three symbols and at each step moving uniformly to either other symbol. Every labeled array of three rows without equal horizontal neighbors has probability $(3\,2^{n-1})^{-3}$. Let $S$ count the total occurrences of the first two symbols, as a vector in $\mathbb Z^2$. The balance event is $S=(n,n)$, since there are $3n$ entries in all. On this event all three symbols occur, so each orbit of relabelings has size six. Exactly one representative introduces new values in increasing order. Thus
+\[
+  a(n)=\frac{(3\,2^{n-1})^3}{6}\,\mathbb P\{S=(n,n)\}.
+\]
+
+Let $P$ be the transition matrix with zero diagonal and all other entries $1/2$, and $D(t)=\operatorname{diag}(e^{it_1},e^{it_2},1)$. For the two counts in one row the characteristic function is
+\[
+ \phi_n(t)=\tfrac13\mathbf 1^T D(t)(P D(t))^{n-1}\mathbf 1 .
+\]
+On the constant vectors $P$ has eigenvalue $1$, and on their orthogonal complement its eigenvalue is $-1/2$. If $PD(t)$ has an eigenvector of eigenvalue of modulus one, preservation of its Euclidean norm forces $D(t)$ times the vector to be constant. The eigenvector is then itself constant, and $D(t)$ is the identity. On the torus this occurs only at $t=0$. Compactness and the resolvent formula on a circle of radius below one consequently give exponential decay of $\phi_n$ uniformly off any neighborhood of zero.
+
+Near zero the simple eigenvalue has an analytic continuation $\lambda(t)$ with $\lambda(0)=1$. Its spectral projection gives $\phi_n(t)=A(t)\lambda(t)^n+O(\rho^n)$ with $A(0)=1$ and some $\rho<1$, uniformly on a smaller complex neighborhood. Write $\mu=(1/3,1/3)^T$. For the two indicator coordinates in one stationary step the covariance matrix is
+\[
+  C=\tfrac19\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.
+\]
+At lag $j$ it is $(-1/2)^j C$ because each centered indicator lies in the second eigenspace of $P$. Summing all lags, the covariance of one row divided by $n$ tends to $C(1+2\sum_{j\ge1}(-1/2)^j)=C/3$. The gradient and Hessian of $n^{-1}\log\phi_n$ at zero are $i\mu$ and minus this normalized covariance, respectively. The analytic projection formula permits passage to these derivatives by Cauchy's formula (shrink the neighborhood so $|\lambda|>\rho$ and $A$ stays nonzero). Thus
+\[
+ \log\lambda(t)=i\mu^T t-\tfrac16 t^T C t+O(\|t\|^3).
+\]
+The quadratic form is positive definite. On a small real neighborhood the modulus of $\lambda(t)^n$ is bounded by $e^{-c n\|t\|^2}$ for some $c>0$.
+
+The three independent rows have characteristic function $\phi_n(t)^3$. Fourier inversion at $(n,n)=3n\mu$, followed by $t=u/\sqrt n$, therefore gives
+\[
+ \lim_{n\to\infty} n\,\mathbb P\{S=(n,n)\}
+ =\frac{1}{(2\pi)^2}\int_{\mathbb R^2}e^{-u^T C u/2}\,du
+ =\frac{1}{2\pi\sqrt{\det C}}=\frac{3\sqrt3}{2\pi}.
+\]
+The Gaussian bound justifies dominated convergence near zero and the complementary integral decays exponentially. Substitution in the orbit count gives
+\[
+ a(n)\sim\frac{3^{7/2}2^{3n-5}}{\pi n}.
+\]

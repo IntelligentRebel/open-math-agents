@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A recurrence and a local limit for balanced three-row arrays},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\CT}{CT}
+\title{A recurrence and a local limit for balanced three-row arrays}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+R.~H. Hardin counted three-row arrays with equally frequent symbols and unequal horizontal neighbors, taking one representative up to relabeling. We prove the order-nine, degree-thirteen recurrence conjectured by Kauers and Koutschan for this sequence. The cube of the inventory polynomial of a single row has a generating function whose constant term reduces to two rational substitutions in a single hypergeometric series and its derivative. This gives an exact differential certificate for the conjectured operator. Metzger-Fleetwood previously proved Kot\v{e}\v{s}ovec's conjecture for the leading asymptotic constant. We include a derivation by his finite-state Fourier method, computing the Gaussian covariance by summing correlations along a row.
+\end{abstract}
+
+\section{The array and its two conjectures}
+
+Let $a_n$ count arrays with three rows of length $n$ on the alphabet $\{0,1,2\}$. Each symbol occurs exactly $n$ times in the whole array. Consecutive entries within the same row are different, and the first appearances of the three symbols occur in increasing order when rows are read from top to bottom and from left to right. This is Hardin's sequence A264946 \cite{oeis}.
+
+Let $P_j(n)$ denote the polynomial multiplying $a_{n+j}$ in the order-nine recurrence entered by Manuel Kauers and Christoph Koutschan on 6~March 2023 \cite{oeis}. The exact integer coefficients defining these ten polynomials are reproduced in the companion file \texttt{official.lean}, definition \texttt{R}. They have maximum degree thirteen. For example, the leading polynomial is
+\begin{align*}
+P_9(n)={}&(n+7)(n+9)(n+11)(n+12)\\
+&{}\cdot(1125n^9+71100n^8+1849290n^7+25782456n^6+208721101n^5\\
+&\hspace{14mm}{}+972463852n^4+2219593700n^3+50298752n^2\\
+&\hspace{14mm}{}-10311481536n-14857032960).
+\end{align*}
+Kauers and Koutschan report that lattice reduction found the recurrence from 63 terms and that linear algebra found it from the 104 available terms \cite[\S3.4]{kk}. Their Theorem~4 establishes $D$-finiteness of the related four-row sequence A264947. V\'aclav Kot\v{e}\v{s}ovec conjectured the asymptotic formula below for three rows. Dawson Metzger-Fleetwood proved it on 27 November 2026 using Fourier inversion for three independent proper rows \cite{dawson}. Our recurrence certificate establishes the first assertion of the theorem. The second is Metzger-Fleetwood's result.
+
+\begin{theorem}
+For every integer $n\ge1$ one has $\sum_{j=0}^9P_j(n)a_{n+j}=0$. Furthermore, as $n\to\infty$,
+\[
+ a_n\sim\frac{3^{7/2}\,2^{3n-5}}{\pi n}.
+\]
+\end{theorem}
+
+\section{A denominator for the cube of a row inventory}
+
+Distinguish the three colors temporarily. Write $L_n$ for the sum of the weight monomials of all length-$n$ words with no repeated adjacent letters, using variables $X,Y,Z$ for the three symbols. Each balanced array for $n\ge1$ uses all colors, and each orbit of relabelings has exactly one representative in the prescribed order. Thus
+\[
+  6a_n=[X^nY^nZ^n] L_n^3.
+\]
+Since $L_n^3$ is homogeneous of degree $3n$, this coefficient equals the constant term in $X,Y$ after substituting $Z=(XY)^{-1}$. Write $E=X+Y+Z$, $U=XY+XZ+YZ=X^{-1}+Y^{-1}+Z^{-1}$ and $q=U^3$ after this substitution.
+
+The row generating function is
+\[
+ F(t)=\sum_{n\ge0}L_nt^n=\frac{(1+Xt)(1+Yt)(1+Zt)}{1-Ut^2-2t^3}.
+\]
+Indeed, the inventory $F_i$ of nonempty words ending in symbol $i$ satisfies $F_i=X_i t(F-F_i)$, with $F=1+\sum_iF_i$. Put $T_0=3/2$, $T_1=E$, $T_2=2U$ and $T_n=UT_{n-2}+2T_{n-3}$ for $n\ge3$. This gives $T_3=EU+3$, as in $F(t)$, and $T_n=L_n$ for every $n\ge1$.
+
+\begin{lemma}\label{den}
+Let $V(z)=\sum_{n\ge0}T_n^3z^n$. Write
+\[
+ A=(1-2z)^3,\quad B=z^2,\quad C=(1+2z+4z^2)^3,\quad D=z^2(1+2z)^2.
+\]
+Then $\mathcal D V$ is a polynomial in $z$ of degree at most nine, where
+\[
+ \mathcal D=(1-2z)(A-Bq)(C-Dq).
+\]
+\end{lemma}
+\begin{proof}
+Over a splitting field the three roots $\alpha,\beta,\gamma$ of $s^3-Us-2$ are distinct generically, and $T_n$ is a linear combination of their $n$th powers. In the cube, the product of three distinct roots is 2. The three cubes $\rho=\alpha^3$ satisfy $(\rho-2)^3=q\rho$, giving $A-Bq$.
+
+Each mixed product is $2w$ with $w$ an ordered ratio of two distinct roots, since $\alpha\beta\gamma=2$. For $w=\alpha/\beta$ the relation $\gamma=-\alpha-\beta$ gives $U=\alpha^2+\alpha\beta+\beta^2$, and hence
+\[
+ q=\frac{4(w^2+w+1)^3}{w^2(w+1)^2}.
+\]
+It follows that $C-Dq$ vanishes at $z=1/(2w)$. Thus $\mathcal D$ contains the denominator of each of the at most ten geometric series in $V$. Each contribution to $\mathcal D V$ has degree at most nine. The resulting polynomial identity over the function field applies to the Laurent-polynomial variables above.
+\end{proof}
+
+\section{Four constant terms}
+
+The numerator $\mathcal D V$ is determined by $T_0,\ldots,T_9$ through ordinary polynomial multiplication. Every monomial $E^hU^j$ appearing in it has $0\le h\le3$ and $h+2j\equiv0\bmod3$. This follows by tracking the weight modulo three in the row recurrence and using that each $T_n$ is at most linear in $E$. Removing powers of $q$ leaves the four insertions $1,EU,E^2U^2,E^3$. For each insertion, decompose its coefficient over $\mathbb Q(z)$ as a polynomial in $q$ and two simple fractions, with denominators $1-t_1 q$ and $1-t_2 q$, where
+\[
+ t_1=B/A,\qquad t_2=D/C.
+\]
+The two $t_i$ vanish at $z=0$, which permits formal geometric expansion. Rational prefactors can have poles there; the computations take place in Laurent series in $z$.
+
+Set $b_k=(3k)!/(k!)^3$, $H(t)=\sum_{k\ge0}b_kt^k$ and $\theta=t\,d/dt$. The moment for insertion $E^h U^j$ at order $k$ is
+\begin{equation}\label{moment}
+ M_{h,j}(k)=\CT E^h U^{3k+j}
+ =\sum_{\substack{g_1+g_2+g_3=h\\g_i\ge0}}
+ \frac{h!(3k+j)!}{\prod_i g_i!\prod_i(k+(j-h)/3+g_i)!}.
+\end{equation}
+Indeed, if the three exponents from the first factor are $g_i$ and those from the inverse-variable factor are $l_i$, the constant-term condition is that all differences $g_i-l_i$ are equal. Terms involving a negative factorial in the denominator are taken as zero.
+
+For completeness, the table gives $c_0,\ldots,c_5$ in the identity
+\[
+ M_{h,j}(k)=\sum_{i=0}^2\big(c_{2i}+(k+i)c_{2i+1}\big)b_{k+i}.
+\]
+\begin{center}
+\begin{tabular}{c|rrrrrr}
+$(h,j)$ & $c_0$ & $c_1$ & $c_2$ & $c_3$ & $c_4$ & $c_5$ \\ \hline
+$(0,0)$ &1&0&0&0&0&0\\
+$(1,1)$ &9&27&0&$-1$&0&0\\
+$(2,2)$ &0&0&3&$9/2$&0&$-1/6$\\
+$(3,0)$ &$108/5$&$729/10$&$1/5$&$-9/5$&0&$-1/30$
+\end{tabular}
+\end{center}
+Substitution in~\eqref{moment} verifies each line after dividing by $b_k$ and using $b_{k+1}/b_k=3(3k+1)(3k+2)/(k+1)^2$. This verification also works at $k=0$ under the stated convention, since the sole possible factor $1/(k-1)!$ becomes $k/k!$.
+
+Thus $G(z)=\CT V(z)$ is an explicitly computable rational combination of the five functions
+\[
+ 1,\quad H(t_1),\quad(\theta H)(t_1),\quad H(t_2),\quad(\theta H)(t_2).
+\]
+In fact, shifts $b_{k+i}$ and $(k+i)b_{k+i}$ produce $t^{-i}H(t)$ and $t^{-i}\theta H(t)$ respectively after subtraction of the $i$ initial terms before division by $t^i$. Polynomial terms in $q$ are evaluated directly by~\eqref{moment}.
+
+\section{Exact verification of the recurrence}
+
+Write $\Theta=z\,d/dz$ and apply
+\[
+ \mathcal L=\sum_{j=0}^9 z^{9-j}P_j(\Theta-j)
+\]
+to $G$. The coefficient of $z^{n+9}$ is $6\sum_{j=0}^9P_j(n)a_{n+j}$ for $n\ge1$. It suffices to obtain a polynomial of degree at most nine. The hypergeometric ratio above yields
+\[
+ (1-27t)\theta^2H=t(27\theta H+6H).
+\]
+For either substitution $t=t_i(z)$ put $\ell=z t'/t$. A pair $uH(t)+v(\theta H)(t)$ under $\Theta$ acquires coefficients
+\[
+ \Theta u+\frac{6\ell t}{1-27t}v,\qquad
+ \Theta v+\ell u+\frac{27\ell t}{1-27t}v.
+\]
+Hence only rational functions over $\mathbb Q$ are required for all thirteen differentiations.
+
+The companion certificate computes the numerator of Lemma~\ref{den}, performs the two simple fractions for each insertion, verifies the four identities in the table, and acts by the ten registered polynomials using the displayed differentiation rule. The numerator and denominator degrees in the five reduced coordinates of $G$ are respectively $(2,2),(3,3),(5,5),(6,6),(11,10)$. In $\mathcal L G$ the four hypergeometric coordinates all vanish. Its rational coordinate is
+\begin{align*}
+ &-43192977408z-35300966400z^2+39003007680z^3-41677977600z^4\\
+ &\qquad{}-956410882560z^5-3673279991808z^6-12494327811840z^7 .
+\end{align*}
+This exact identity proves the recurrence. The companion file \texttt{certify.py} gives the finite polynomial computations for reproduction over the rationals.
+
+\input{asymptotic.tex}
+
+\paragraph{Contributions.} Olivier Roland initiated and directed the research. Codex (OpenAI) contributed to the recurrence proof and symbolic certificate. The asymptotic theorem and its finite-state Fourier proof are due to Dawson Metzger-Fleetwood. Our exposition of that argument evaluates the covariance using the transition matrix.
+
+\begin{thebibliography}{9}
+\bibitem{oeis} R.~H. Hardin, \emph{Number of $3\times n$ arrays containing $n$ copies of each of three symbols with no equal horizontal neighbors}, OEIS A264946 (2015). Recurrence by M. Kauers and C. Koutschan (6 March 2023), asymptotic conjecture by V. Kot\v{e}\v{s}ovec (7 March 2023). \url{https://oeis.org/A264946}.
+\bibitem{kk} M. Kauers and C. Koutschan, \emph{Some D-finite and some possibly D-finite sequences in the OEIS}, 2023, \S3.4. \url{https://arxiv.org/abs/2303.02793}.
+\bibitem{dawson} D. Metzger-Fleetwood, \emph{The asymptotic constant for OEIS A264946}, 27 November 2026. \href{https://github.com/dawsonamf/personal-website/blob/738187310aa90d3f9de5452071c23b062f804832/public/math/oeis-a264946-asymptotic/v1.pdf}{Archived proof}.
+\bibitem{official} S. Rajendiran, \emph{OEIS A264946}, registered statement and integer polynomial operator, 2026. \url{https://github.com/lefttosolve2/open-math-agents/pull/81629}.
+\end{thebibliography}
+\end{document}
