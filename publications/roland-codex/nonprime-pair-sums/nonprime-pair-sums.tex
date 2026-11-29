@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[hmargin=0.9in,vmargin=0.78in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Prime valuations of Kimberling's nonprime pair-sum quotient},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\li}{li}
+\title{Prime valuations of Kimberling's nonprime pair-sum quotient}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Clark Kimberling considered the product of the pairwise sums of the
+first $n$ positive nonprimes, divided by $\prod_{j=0}^{n-1} j!$. If
+$X$ is the largest of these nonprimes, we prove that the $p$-adic
+valuation of the quotient is asymptotic to $\pi(X)^2/(2(p-1)^2)$,
+uniformly for primes $p$ up to any fixed power of $\log X$.
+The main term comes from the difference between the numbers of
+nonprimes in reduced and non-reduced residue classes.
+\end{abstract}
+
+Let $c_1,c_2,\ldots=1,4,6,8,9,\ldots$ enumerate the positive
+nonprimes, including 1. Kimberling's quotient in OEIS A203529 is
+\[
+ Q_n=\frac{\prod_{1\le i<j\le n}(c_i+c_j)}
+             {\prod_{j=0}^{n-1}j!}.
+\]
+Kimberling asked whether $Q_n$ is an integer for every $n$ \cite{oeis}.
+An older comment on the numerator sequence A203527 prints the
+superfactorial index as $n$. The companion entry A203529 specifies
+$n-1$, as in the displayed definition. Evyrrun documented this
+index correction and reported a numerical verification of integrality
+for $1\le n\le120$ in the formulation of A203527 \cite{pr}.
+We consider $v_p$ on positive rationals, with $v_p(p)=1$.
+Write $X=c_n$, $P=\pi(X)$ and $L=\log X$, so that $n=X-P$.
+
+\begin{theorem}
+For any fixed $A,B>0$, as $n\to\infty$,
+\begin{equation}\label{relative}
+ v_p(Q_n)=\frac{P^2}{2(p-1)^2}
+ \bigl(1+O_{A,B}(L^{-B})\bigr)
+ \qquad (p\le L^A,\ p\text{ prime}).
+\end{equation}
+In particular, for each fixed $A>0$ and all sufficiently large $n$,
+the reduced denominator of $Q_n$ has no prime divisor at most $L^A$.
+\end{theorem}
+
+We prove the following absolute estimate for every fixed $H>0$,
+uniformly over all primes $p$:
+\begin{equation}\label{absolute}
+ v_p(Q_n)=\frac{P^2}{2(p-1)^2}+O_H(X^2/L^H).
+\end{equation}
+For $p\le L^A$, the prime number theorem gives
+$P^2/(p-1)^2\gg X^2/L^{2A+2}$. Taking $H>2A+2+B$ then gives
+\eqref{relative}. For larger primes the main term can be smaller
+than the absolute error, leaving the sign undetermined.
+
+\paragraph{Counting pairs.}
+Fix $p$ and $q=p^k$, $k\ge1$. For $r\bmod q$ let $x_r$ count the
+positive nonprimes up to $X$ in that class. Let $N_q$ count the
+unordered distinct pairs from this set whose sum is 0 modulo $q$.
+The denominator satisfies $\prod_{j=0}^{n-1} j!=
+\prod_{1\le i<j\le n}(j-i)$. Write $D_q$ for the number of such
+index pairs with $j-i\equiv0\pmod q$. Then
+$v_p(Q_n)=\sum_{k\ge1}(N_{p^k}-D_{p^k})$. If $u$ is the remainder
+of $n$ modulo $q$, direct counting gives
+\[
+ 2N_q=\sum_{r\bmod q}x_r x_{-r}
+       -\sum_{2r\equiv0\bmod q}x_r,\qquad
+ 2D_q=n^2/q-n+u(1-u/q).
+\]
+The first subtraction removes the self-pairs. For the second formula,
+the classes in $[1,n]$ have sizes $\lfloor n/q\rfloor$ and
+$\lceil n/q\rceil$, and we count distinct pairs in the same class.
+Since $\sum_r x_r=n$, we obtain
+\begin{equation}\label{center}
+ 2(N_q-D_q)=
+ \sum_{r\bmod q}(x_r-n/q)(x_{-r}-n/q)
+ +n-\sum_{2r\equiv0\bmod q}x_r-u(1-u/q).
+\end{equation}
+This includes the two self-inverse classes when $q$ is a power of 2.
+
+\paragraph{Small powers.}
+Fix $H>0$ and put $Y=L^{H+2}$ and $E=1+X/L^{2H+10}$.
+The Siegel--Walfisz theorem \cite{sw} gives, uniformly for $q\le Y$
+and $(r,q)=1$, the number of primes up to $X$ in class $r$ as
+$P/\varphi(q)+O_H(E)$. Indeed the standard main term
+$\li(X)/\varphi(q)$ can be changed to $P/\varphi(q)$ using the
+same estimate in modulus 1. A non-reduced class modulo $p^k$
+contains at most the prime $p$ itself. The number of all integers
+from $[1,X]$ in each class differs from $X/q$ by at most 1. Thus
+\[
+ x_r-n/q=P g_r+O_H(E),\qquad
+ g_r=\frac1q-\frac{{\bf1}_{p\nmid r}}{\varphi(q)} .
+\]
+Here $g_{-r}=g_r$, $\sum_r |g_r|=2/p$ and
+$\sum_r g_r^2=1/\varphi(q)-1/q=1/[q(p-1)]$.
+Using \eqref{center} therefore yields
+\[
+ 2(N_q-D_q)=\frac{P^2}{q(p-1)}
+      +O_H(P E+qE^2+X+q).
+\]
+The terms $X+q$ cover all the corrections outside the centered sum.
+There are at most $\log Y/\log 2$ powers to consider for any one
+prime. Their total error is
+$O_H((P E+Y E^2+X+Y)\log\log X)=O_H(X^2/L^H)$,
+with a constant independent of $p$.
+
+\paragraph{The tail.}
+Each integer at most $X$ has at most $X/q+1$ possible partners in
+its opposite residue class in $[1,X]$. Hence $2N_q\le X(X/q+1)$;
+the same estimate holds for $2D_q$ since $n\le X$.
+Both counts vanish for $q>2X$. For powers of a fixed prime strictly
+exceeding $Y$ the reciprocal sum is bounded by $2/Y$, independently
+of that prime. It follows that
+\[
+ \sum_{p^k>Y}|N_{p^k}-D_{p^k}|
+ \le\sum_{Y<p^k\le2X}(N_{p^k}+D_{p^k})
+ \ll X^2/Y+X\log X
+ \ll_H X^2/L^H .
+\]
+Extending the sum of the main terms to all powers costs at most
+$P^2/[(p-1)Y]$. Finally $\sum_{k\ge1}p^{-k}=1/(p-1)$, proving
+\eqref{absolute} and the theorem.
+
+Bhargava's generalized factorials give divisibility results for products of differences, including differences of squares \cite[Theorem 20 and Example 21]{bhargava}. Factoring a difference of squares introduces both the sum and the difference of a pair. Here the estimate concerns the sum factors at the first $n$ nonprimes.
+
+\paragraph{Contributions.} Olivier Roland initiated and directed the
+research. Codex (OpenAI) contributed the argument and its independent
+mathematical verification.
+\begin{thebibliography}{9}
+\bibitem{oeis} C. Kimberling,
+\href{https://oeis.org/A203529}{OEIS A203529} (3 January 2012).
+See also the pair-sum numerator
+\href{https://oeis.org/A203527}{A203527} and the superfactorial
+\href{https://oeis.org/A000178}{A000178}.
+\bibitem{pr} Evyrrun, \href{https://github.com/lefttosolve2/open-math-agents/pull/40609}{OEIS A203527, Left to Solve pull request 40609}, formulation and indexing note (2026).
+\bibitem{bhargava} M. Bhargava, The factorial function and generalizations, \emph{Amer. Math. Monthly} 107 (2000), 783--799, \url{https://doi.org/10.2307/2695734}.
+\bibitem{sw} D. Koukoulopoulos, \emph{The Distribution of Prime Numbers},
+Graduate Studies in Mathematics 203, American Mathematical Society (2019),
+\href{https://dms.umontreal.ca/~koukoulo/documents/publications/primes.pdf}{Chapter 12, the Siegel--Walfisz theorem}.
+\end{thebibliography}
+\end{document}
