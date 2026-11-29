@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\hypersetup{pdftitle={Prescribed periods for greedy irreducible polynomial extensions},pdfauthor={Olivier Roland and Codex}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ph}{\Phi_{k+1}}
+\title{Prescribed periods for greedy irreducible polynomial extensions}
+\author{Olivier Roland \and Codex (AI system by OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Starting from an integral polynomial with nonzero constant term, append at each new degree the smallest positive coefficient that leaves the polynomial irreducible over the rationals. For every $k\ge2$ we construct infinitely many disjoint trajectories in which the coefficients appended at multiples of $k$ are $2$ and all other appended coefficients are $1$. This answers Wolfgang's question about families in his classes $C_k$. The proof combines a theorem of Schinzel on polynomials with a large gap, in the form given by Sawin, Shusterman and Stoll, with a uniform exclusion of additional cyclotomic factors. Eventual periodicity for an arbitrary seed remains open.
+\end{abstract}
+
+\section{The family of seeds}
+
+For a polynomial $P\in\Z[x]$ of degree $n$ with $P(0)\ne0$, consider the rule that adjoins $a x^{n+1}$ with the least positive integer $a$ for which $P+a x^{n+1}$ is irreducible in $\Q[x]$. Wolfgang asked whether one can prove that whole families of seeds have an eventual repeating block of $k-1$ ones followed by a two, for $k\ge2$ \cite{mo}. His examples included numerical evidence of the period $[1,2]$ for several seeds. The related OEIS entry A171810, introduced by James G. Merickel in 2009, starts with the particular seed $1$ \cite{oeis,mse}.
+
+Let $S_j(x)=1+x+\cdots+x^{j-1}$ for $j\ge1$, and let $\Phi_j$ be the $j$th cyclotomic polynomial. Fix $k\ge2$ and set
+\[
+ P_n(x)=\sum_{i=0}^n x^i+\sum_{i=1}^{\lfloor n/k\rfloor}x^{ki},
+ \qquad Q_{n,h}(x)=P_n(x)+h\Phi_{k+1}(x).
+\]
+
+\begin{theorem}\label{main}
+For each $k\ge2$, all sufficiently large positive integers $h$ have the following property. There is an $n_0=n_0(k,h)$ such that for every $n\ge n_0$ the polynomial $Q_{n,h}$ has degree $n$, is irreducible over $\Q$, and its greedy successor is $Q_{n+1,h}$. The appended coefficient is $2$ when $k\mid n+1$ and $1$ otherwise. The resulting trajectories have least period $k$ in their appended coefficients and are disjoint for different $h$.
+\end{theorem}
+
+For example, taking $k=2$ gives $Q_{n,h}=1+x+2x^2+x^3+2x^4+\cdots+h(1+x+x^2)$, with the coefficient pattern truncated at degree $n$. The parameter $h$ changes the constant term, which is preserved at every subsequent step. The threshold theorem permits choosing any sufficiently late prefix as the initial seed.
+
+\section{Cyclotomic factors of the gap polynomials}
+
+Write $n=qk+r$ with $0\le r<k$, and put
+\[
+ F_r=S_k+x^{k-1-r},\qquad A=-S_{k+1},\qquad B=(x^k-1)\ph,\qquad D_h=A+hB.
+\]
+Summing the two geometric series gives
+\begin{equation}\label{gap}
+ (x^k-1)Q_{n,h}(x)=x^{n+1}F_r(x)+D_h(x).
+\end{equation}
+The identity holds for each residue class $r$ with the same lower-degree polynomial $D_h$.
+
+\begin{lemma}\label{cyclo}
+For fixed $k$ and every sufficiently large $h$, every root of unity of the right-hand side of \eqref{gap} satisfies $z^k=1$. For each such $h$, the cyclotomic part of \eqref{gap} is exactly $x^k-1$, up to a rational scalar, once $n$ is sufficiently large.
+\end{lemma}
+
+\begin{proof}
+Write $L=\sum_j|[x^j]\ph|$. Take
+\[
+ h>\max\bigl\{(k+1)^2,\;4(k+1)L\bigr\}.
+\]
+If a root of unity $z$ is a zero of \eqref{gap}, then $|F_r(z)|=|A(z)+hB(z)|$. In the ring of integers of $\Q(z)$ put
+\[
+ u_0=|A(z)|^2-|F_r(z)|^2,\qquad
+ u_1=A(z)\overline{B(z)}+\overline{A(z)}B(z),\qquad
+ u_2=|B(z)|^2 .
+\]
+Here conjugation sends $z$ to $z^{-1}$ and commutes with every field embedding. We have $u_0+hu_1+h^2u_2=0$. Each conjugate of $u_0$ has absolute value at most $(k+1)^2$, since $|A|$ and $|F_r|$ are at most $k+1$ on the circle. Each conjugate of $u_1$ has absolute value at most $4(k+1)L$.
+
+An algebraic integer divisible by $h$ whose conjugates all have absolute value less than $h$ vanishes: dividing by $h$ gives an algebraic integer of absolute norm strictly less than $1$. Apply this first to $u_0$ and then to $u_1$. It follows that $u_2=0$, hence $B(z)=0$. If $z$ has exact order $k+1$, then $A(z)=D_h(z)=0$, while
+\[
+ F_r(z)=z^{k-1-r}-z^k\ne0,
+\]
+because $1\le r+1\le k$. Thus $z^k=1$.
+
+It remains to control multiplicities. At a nontrivial $k$th root $z$, full blocks of $k$ consecutive powers sum to zero, so
+\[
+ Q_{qk+r,h}(z)=1+q+\sum_{i=1}^{r}z^i+h\ph(z).
+\]
+This is nonzero when $q+1>k-1+hL$. At $z=1$ the value is positive because $\ph(1)>0$. Since $x^k-1$ has simple zeros, \eqref{gap} now gives precisely the claimed multiplicities.
+\end{proof}
+
+\section{Irreducibility and least coefficients}
+
+We use the large-gap theorem in \cite[Theorem 1.2 and Corollary 1.3]{gap}. Suppose $c,d\in\Z[x]$ have nonzero constant terms. Write $\widetilde c(x)=x^{\deg c}c(x^{-1})$. Assume $\gcd_{\Z[x]}(\widetilde c,d)=1$, $c\ne\pm d$, and the pair $(c,d)$ is non-Capellian: $-d(x)/c(x^{-1})$ is not a $p$th power in $\Q(x)$ for any prime $p$, and $d(x)/c(x^{-1})$ is not four times a fourth power. Then, for all sufficiently large $N$, the non-cyclotomic part of $x^N c(x^{-1})+d(x)$ is irreducible over $\Q$. The corollary includes reciprocal non-cyclotomic factors in its conclusion. Its threshold depends on the fixed pair $(c,d)$.
+
+For each $r$, take $c(x)=x^{k-1}F_r(x^{-1})$ and $d=D_h$. The exponent is $N=n+k$. The constants of $c$ and $D_h$ are nonzero, as $F_r$ has degree $k-1$ and $D_h(0)=-1-h$. For $h>0$ we have $\deg D_h=k+\deg\ph>\deg c$.
+
+We next exclude finitely many $h$, depending only on $k$. The common roots of $A$ and $B$ have exact order $k+1$. Indeed, the roots of $A$ are the nontrivial $(k+1)$st roots of unity and none is a $k$th root. As seen in Lemma~\ref{cyclo}, no $F_r$ vanishes at a primitive $(k+1)$st root. At any root $z$ of $F_r$, the equation $A(z)+hB(z)=0$ therefore excludes at most one value of $h$. There are finitely many $r$ and $z$, and each $F_r$ is primitive, since its coefficients include a $1$. This proves $\gcd_{\Z[x]}(F_r,D_h)=1$ for all remaining $h$.
+
+The polynomial $\ph$ divides both $A$ and $B$ simply. As $B/\ph=x^k-1$ does not vanish at a primitive $(k+1)$st root, at most one further value of $h$ can yield $\ph^2\mid D_h$. For all other $h$ the rational function $D_h(x)/c(x^{-1})$ has valuation $1$ at $\ph$. A sign or a nonzero rational scalar does not change this valuation. This rules out all the exceptional powers in the large-gap theorem.
+
+For each remaining sufficiently large $h$, apply that theorem to the finitely many residue classes and take the maximum of their thresholds. Lemma~\ref{cyclo} and \eqref{gap} show that the entire quotient $Q_{n,h}$ is irreducible for every sufficiently large $n$.
+
+Finally, at a degree $n=qk$ where the prescribed coefficient is $2$, the alternative extension with coefficient $1$ is $Q_{qk,h}-x^{qk}$. Before perturbation we have the exact identity
+\[
+ P_{qk}(x)-x^{qk}=S_{k+1}(x)\frac{x^{qk}-1}{x^k-1}.
+\]
+The quotient on the right is a polynomial. Adding $h\ph$ retains the factor $\ph$, a proper factor once $qk>\deg\ph$. At every other new degree the coefficient $1$ already gives an irreducible polynomial. This proves the greedy assertion. Each block contains a single $2$, so $k$ is its least period. All polynomials in the trajectory for $h$ have constant term $1+h$, which proves disjointness. \hfill$\square$
+
+\paragraph{Contributions.} Olivier Roland initiated and directed the research. Codex, an AI system by OpenAI, contributed as co-discoverer and developed and checked the proof.
+
+\begin{thebibliography}{9}
+\bibitem{mo} Wolfgang, \emph{Do the coefficients of these irreducible polynomials always become periodic?}, MathOverflow, 2013. \url{https://mathoverflow.net/q/149560}.
+\bibitem{mse} Wolfgang, question 560383 and answers by Jair Taylor and Ewan Delanoy, Mathematics Stack Exchange, 2013. \url{https://math.stackexchange.com/q/560383}.
+\bibitem{oeis} J. G. Merickel, entry A171810, \emph{The On-Line Encyclopedia of Integer Sequences}, 2009. \url{https://oeis.org/A171810}.
+\bibitem{gap} W. Sawin, M. Shusterman and M. Stoll, \emph{Irreducibility of polynomials with a large gap}, Acta Arith. \textbf{192} (2020), 111--139. \href{https://doi.org/10.4064/aa180526-12-6}{doi:10.4064/aa180526-12-6}.
+\end{thebibliography}
+\end{document}
