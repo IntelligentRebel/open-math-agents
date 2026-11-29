@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,amssymb,lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The exact constant for Hardin's arrays with ordered binary windows},pdfauthor={Olivier Roland and Codex (OpenAI)}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{The exact constant for Hardin's arrays with ordered binary windows}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{30 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+R. H. Hardin counted square binary arrays in which successive three-bit windows are nondecreasing along every row and column. We prove V\'aclav Kote\v{s}ovec's conjecture for the diagonal sequence A202454. Its leading constant is $169/\sqrt\pi$. An exact formula counts the arrays by the numbers of zero rows and zero columns in a monotone square subarray.
+\end{abstract}
+
+\section{The counting problem}
+
+For $n\ge1$, let $A(n)$ count the $(n+2)\times(n+2)$ arrays of bits satisfying the following rule. In any row read from left to right, and in any column read from top to bottom, the binary values $4x+2y+z$ of the successive overlapping triples $(x,y,z)$ are nondecreasing. Hardin recorded the rectangular table A202461 and its diagonal A202454 in 2011. Kote\v{s}ovec conjectured in 2026 that $A(n)\sim c\,4^n/\sqrt n$ with $c=95.3480396\ldots$ \cite{hardin,table}.
+\begin{theorem}\label{main}
+As $n\to\infty$,
+\[
+ A(n)\sim \frac{169}{\sqrt\pi}\frac{4^n}{\sqrt n}.
+\]
+\end{theorem}
+The official merged Lean statement asks for the existence of a positive constant. A separate proposed statement also specifies the interval $[95.3480396,95.3480397)$ \cite{official,proposed}. The constant in Theorem~\ref{main} satisfies both conditions. We give a written proof. The cited Lean files are statements of the problem.
+
+\section{The exact count}
+
+Write the side length as $t+3$, so $t=n-1$. Call the first $t$ positions of any row or column its prefix. The local implication for consecutive windows and the corresponding inclusion of row supports occur explicitly in the earlier width-four solution for A202455 by \texttt{jleguina}, and in the shorter proof by \texttt{wezn} (lemmas \texttt{win\_le} and \texttt{step4C\_eq}) \cite{widthfour}. We apply these facts with both side lengths varying and count the two strips bordering a square monotone array. For four successive bits $w,x,y,z$ the comparison
+\[
+ 4w+2x+y\le4x+2y+z
+ \quad\Longleftrightarrow\quad 4w\le2x+y+z
+\]
+holds automatically when $w=0$. For $w=1$ it requires $x=y=z=1$. Consequently a legal word has a nondecreasing prefix. If that prefix contains a one, all entries from its first one onward, including the last three, are ones. If its prefix consists of zeros, the last three entries are arbitrary. Conversely, both kinds of word satisfy every required comparison. This also covers $t=0$, when there are no comparisons.
+
+Let the \emph{core} be the top-left $t\times t$ square. Its entries are weakly increasing from left to right and from top to bottom. For $t\ge1$ put $T=t-1$. A nonzero core has $a$ initial zero rows and $b$ initial zero columns for some $0\le a,b\le T$. After removing them, the remaining upper-right and lower-left entries must both be one, because every remaining row and column is nonzero. The last column and last row are therefore all ones. Deleting them leaves an arbitrary monotone $(T-a)\times(T-b)$ binary rectangle. Conversely each such rectangle gives exactly one core with the prescribed $a,b$. Its monotone boundary is a lattice path, giving
+\[
+  \binom{2T-a-b}{T-a}
+\]
+choices, including one when either remaining dimension is zero.
+
+The last three columns have $t-a$ forced ones in their prefixes, from the nonzero core rows. Each of these three columns admits $a+1$ nondecreasing choices above those ones. The last three rows similarly admit $b+1$ choices each in their first $t$ positions. The bottom-right $3\times3$ block consists of ones since each of those columns already has a one in its prefix. These choices are independent: the rows whose core prefix is zero impose no condition on their last three entries, and the analogous statement holds for the columns. Thus the total contribution of nonzero cores is
+\begin{equation}\label{sum}
+ \sum_{a,b=0}^{T}(a+1)^3(b+1)^3\binom{2T-a-b}{T-a}.
+\end{equation}
+
+When the core is zero, the three rightmost columns and three bottom rows still have nondecreasing prefixes. Suppose $i$ of those columns and $j$ of those rows have zero prefix. Each other prefix has $t$ choices for its first one. A corner entry is free exactly when both its row and its column have zero prefix. Hence the zero core contributes exactly
+\begin{equation}\label{empty}
+ E(t)=\sum_{i,j=0}^{3}\binom3i\binom3j t^{6-i-j}2^{ij}
+ \ \le\ 2^9(t+1)^6.
+\end{equation}
+Together \eqref{sum} and \eqref{empty} give $A(n)$ for $n\ge2$. For $n=1$ the first sum is empty, and \eqref{empty} gives $A(1)=2^9$ with $0^0=1$.
+
+\section{The limit}
+
+For fixed $a,b\ge0$, the ratio of the binomial in \eqref{sum} to $\binom{2T}{T}$ tends to $2^{-a-b}$. Indeed it equals $(T)_a(T)_b/(2T)_{a+b}$, where $(x)_k$ is the falling factorial. For a uniform bound set $s=a+b$. Among binomials with upper index $2T-s$, the central one is largest. Vandermonde's identity gives
+\[
+ \binom{2T}{T}\ge
+ \binom{s}{\lceil s/2\rceil}
+ \binom{2T-s}{\lfloor(2T-s)/2\rfloor},
+ \qquad
+ \frac{\binom{2T-s}{T-a}}{\binom{2T}{T}}
+ \le \frac1{\binom{s}{\lceil s/2\rceil}}
+ \le (s+1)2^{-s}.
+\]
+The last inequality uses the mean of the $s+1$ binomial coefficients in row $s$. Extend the summand by zero when $a>T$ or $b>T$. After multiplication by $(a+1)^3(b+1)^3$, the bound is summable over all pairs of nonnegative integers. Dominated convergence therefore makes the limit of \eqref{sum}, divided by $\binom{2T}{T}$, equal to
+\[
+ \left(\sum_{a\ge0}\frac{(a+1)^3}{2^a}\right)^2
+ =52^2,
+ \qquad
+ \sum_{a\ge0}(a+1)^3z^a=\frac{1+4z+z^2}{(1-z)^4}.
+\]
+By Stirling's formula, $\binom{2T}{T}\sim4^T/\sqrt{\pi T}$. The polynomial bound on $E(t)$ is negligible at this scale. Substituting $T=n-2$ now gives the constant $52^2/(16\sqrt\pi)=169/\sqrt\pi$ as claimed.
+
+Its value is $95.3480396195708\ldots$. For the seven decimals in the proposed statement, one can square the positive endpoints and use $3.1415926535<\pi<3.1415926536$. These rational bounds follow, for example, from Machin's identity $\pi=16\arctan(1/5)-4\arctan(1/239)$ by taking the nine terms of each alternating series through degree $17$ and bounding the remainder by its next term.
+
+\begin{thebibliography}{9}
+\bibitem{hardin} R. H. Hardin, \href{https://oeis.org/A202454}{OEIS A202454} (2011), with the conjecture of V. Kote\v{s}ovec dated 16 February 2026.
+\bibitem{table} R. H. Hardin, \href{https://oeis.org/A202461}{OEIS A202461}, rectangular array counts (2011).
+\bibitem{widthfour} \texttt{jleguina}, \href{https://github.com/lefttosolve2/open-math-agents/pull/25063}{proof of the fixed-width recurrence and generating function for A202455}, and \texttt{wezn}, \href{https://github.com/lefttosolve2/open-math-agents/pull/66680}{shorter proof of A202455}, Left to Solve (2026).
+\bibitem{official} Left to Solve, \href{https://github.com/lefttosolve2/open-math-agents/pull/82919}{merged statement PR 82919}, 29 November 2026.
+\bibitem{proposed} Left to Solve, \href{https://github.com/lefttosolve2/open-math-agents/pull/94447}{proposed statement PR 94447}, 29 November 2026.
+\end{thebibliography}
+\noindent\small Olivier Roland initiated and directed the research. Codex (OpenAI) contributed the proof and mathematical verification.
+\end{document}
