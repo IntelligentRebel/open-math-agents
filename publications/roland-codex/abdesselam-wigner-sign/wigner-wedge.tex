@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,xurl}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\six}[2]{\begin{Bmatrix} #1 \\ #2 \end{Bmatrix}}
+\title{An explicit sign region for Abdesselam's family of Wigner \(6j\) symbols}
+\author{Olivier Roland and Codex (OpenAI)}
+\date{29 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Abdesselam asked whether the Wigner symbol with top row \((k,k,k)\) and bottom row \((m/2,m/2,m/2)\) can vanish for integers \(m\ge k\ge2\) other than \((k,m)=(2,3)\). We prove that its sign is \((-1)^k\) whenever \((3k-2)m(m+2)\le4k^2(k+1)\). The bound follows by specializing the exact single-edge recurrence and applying Cauchy--Schwarz to its two off-diagonal coefficients. The limiting slope of the region is \(2/\sqrt3\). We quantify its extension into the region where the tetrahedron with edge lengths \(j+1/2\) has positive volume.
+\end{abstract}
+
+\section{The sign criterion}
+Write \(b=m/2\) and \(W(k,m)=\six{k&k&k}{b&b&b}\), in the usual Wigner phase convention. Abdesselam posed the nonvanishing question on MathOverflow with the assistance of Van der Jeugt and later stated it as Conjecture~3 in \cite{abd}; the exceptional symbol \(W(2,3)\) vanishes \cite{mo}. The Racah formula writes \(W(k,m)\) as a positive factor times
+\begin{equation}\label{sum}
+ \sum_{j=0}^{k}(-1)^{k+m+j}\binom{k+m+j+1}{3k+1}\binom{k}{j}^{3},
+\end{equation}
+with a binomial coefficient equal to zero when its lower argument exceeds its upper argument.
+\begin{theorem}\label{th}
+For integers \(m\ge k\ge2\),
+\[
+ (3k-2)m(m+2)\le4k^2(k+1)
+ \quad\Longrightarrow\quad (-1)^k W(k,m)>0 .
+\]
+In particular, the upper integer endpoint supplied by the criterion is
+\[
+ \left\lfloor T(k)\right\rfloor,\qquad
+ T(k)=\sqrt{1+\frac{4k^2(k+1)}{3k-2}}-1 .
+\]
+\end{theorem}
+
+Schulten and Gordon derived the exact three-term recurrence for one moving angular momentum \cite{sg}. Luscombe and Luban used adjacent-value ratios to evaluate Wigner symbols \cite{ll}. The backward sign comparison below is the constant-ratio comparison with ratio bound one, as given explicitly in Lewis \cite[Appendix E.3, (298)--(299)]{lewis}. We specialize the coefficients and verify its hypothesis on an entire integer interval.
+
+\begin{proof}
+Set \(A=k(k+1)\), \(M=m(m+2)\), and assume the displayed inequality of the theorem. Then
+\[
+ M\le \frac{4k^2(k+1)}{3k-2}\le 2A
+\]
+because \(k\ge2\). In particular \(m<2k\). Holding \(k,b\) fixed, write
+\[
+ w_t=\six{t&k&k}{b&b&b},\qquad
+ R_t=\sqrt{((2k+1)^2-t^2)((m+1)^2-t^2)}.
+\]
+The triangle conditions give the range \(0\le t\le m\) in integer steps. With \(X=t(t+1)\), the single-edge recurrence is
+\begin{equation}\label{rec}
+ tR_t w_{t-1}+(2t+1)(2A-X)w_t+(t+1)R_{t+1}w_{t+1}=0
+ \qquad(1\le t\le m),
+\end{equation}
+where the last coefficient vanishes at \(t=m\). For the substitution in \cite[(34.5.11)--(34.5.13)]{dlmf}, take \(j_1=t\), \(j_2=j_3=k\) and \(l_1=l_2=l_3=b\). The function called \(E(t)\) there becomes \(t^2R_t\), and the diagonal bracket is \(X(X-2A)\). Dividing by \(X\) gives \eqref{rec}.
+
+At the endpoint \(t=m\), triangle \((t,b,b)\) is saturated. In the Racah formula the largest of the four lower summation bounds is \(m+2k\), and the smallest of the three upper bounds is also \(m+2k\). Indeed, the lower bounds are \(m+2k,2m,k+m,k+m\), and the upper bounds are \(2m+k,2m+k,m+2k\). Since \(k\le m<2k\), all factorials in the one remaining term have nonnegative arguments, and its sign is \((-1)^{m+2k}=(-1)^m\). Thus \((-1)^m w_m>0\). This proves the theorem already if \(m=k\).
+
+For \(k+1\le t\le m\), Cauchy--Schwarz with weights \(t/(2t+1)\) and \((t+1)/(2t+1)\) gives
+\begin{equation}\label{cs}
+ \frac{tR_t+(t+1)R_{t+1}}{2t+1}
+ \le \sqrt{(4A-X)(M-X)} .
+\end{equation}
+Indeed, the weighted average of \(t^2,(t+1)^2\) equals \(X+1\), and \((2k+1)^2=4A+1\), \((m+1)^2=M+1\). Here \(X<M\le2A\), so \(2A-X>0\). Squaring to compare it with the last radical gives the difference
+\[
+ (2A-X)^2-(4A-X)(M-X)=4A^2-(4A-X)M .
+\]
+This is increasing in \(X\). At \(t=k+1\), it is nonnegative exactly when
+\(M\le4A^2/((k+1)(3k-2))\), the stated hypothesis. Combining with \eqref{cs} proves
+\[
+ c_t:=(2t+1)(2A-X)\ \ge\ a_t+a_{t+1},\qquad a_t:=tR_t .
+\]
+
+Put \(v_t=(-1)^t w_t\) and set \(v_{m+1}=0\). We have \(v_m>0\) and \(a_{m+1}=0\). The recurrence becomes \(a_t v_{t-1}=c_t v_t-a_{t+1}v_{t+1}\). Whenever \(0\le v_{t+1}\le v_t\) with \(v_t>0\), the right side is at least \(a_t v_t\). Since \(a_t>0\) for \(k+1\le t\le m\), backward induction gives \(v_k\ge v_m>0\).
+\end{proof}
+
+\section{Comparison with the tetrahedral boundary}
+In the semiclassical tetrahedron with edge lengths \(j+1/2\), one face is equilateral of side \(k+1/2\); each edge from its apex has length \((m+1)/2\). Its squared height is
+\[
+ h^2=\frac{3(m+1)^2-(2k+1)^2}{12}.
+\]
+Thus the positive-volume condition is \(m>C(k):=(2k+1)/\sqrt3-1\). This geometry gives the familiar limiting slope of the transition; the proof of Theorem~\ref{th} uses the exact discrete recurrence. Schulten and Gordon also analyze the semiclassical approximation in a separate paper \cite{sg-asym}.
+
+\begin{corollary}
+The set of integers \(k\ge2\) for which the interval \((C(k),T(k)]\) contains an integer has natural density \(2/(3\sqrt3)\). For all sufficiently large such \(k\), Theorem~\ref{th} supplies a sign at a positive-volume lattice point.
+\end{corollary}
+\begin{proof}
+Expansion gives \(T(k)=2k/\sqrt3+5/(3\sqrt3)-1+O(k^{-1})\). Hence the interval length tends to \(L=2/(3\sqrt3)\), strictly between zero and one. Since \(2/\sqrt3\) is irrational, the fractional parts of \(C(k)\) are equidistributed. For any sufficiently small \(\varepsilon>0\) and all sufficiently large \(k\), the interval contains the next integer whenever \(\{C(k)\}>1-L+\varepsilon\), and cannot contain it when \(\{C(k)\}<1-L-\varepsilon\). Equidistribution and \(\varepsilon\downarrow0\) give the density. Finally \(C(k)>k\) for all sufficiently large \(k\).
+\end{proof}
+
+For \((k,m)=(33,38)\), the two sides of the theorem's arithmetic test are \(147440\le148104\) and \(h^2=37/6>0\), so \(W(33,38)<0\). Abdesselam's modulo-three test from \cite{mo} is inconclusive there because \(\binom{72}{67}=13991544\) is divisible by three. A direct comparison of consecutive absolute terms of \eqref{sum} also succeeds in this example. In fact, for \(d=m-k\) with \(1\le d\le k\), the ratio of the absolute term at \(j+1\) to that at \(j\) is
+\[
+ \frac{k+m+j+2}{m+j+1-2k}\left(\frac{k-j}{j+1}\right)^3
+ \qquad(k-d\le j<k).
+\]
+It decreases with \(j\); at the first nonzero term it equals \((3k+2)d^3/(k+1-d)^3\). In the example this is \(12625/24389<1\).
+
+At \((65,75)\) the arithmetic test reads \(1114575\le1115400\). Here \(h^2=167/12>0\), \(\binom{141}{131}\equiv0\pmod3\), and the initial absolute-term ratio is \(197000/175616>1\). Thus neither of the two preceding sufficient tests gives the sign there, whereas Theorem~\ref{th} gives \(W(65,75)<0\). These individual parameters are inside the finite numerical plot in \cite{mo}. The theorem gives a uniform region and leaves the conjecture for arbitrary \(k,m\) open.
+
+A separate comparison concerns the \emph{node above} the target, since the recurrence needs dominance only down to \(t=k+1\). In the Racah chain of Lewis \cite[(6), (7), (87), (293)]{lewis}, tetrahedral symmetry puts \(w_t\) in the form \(\six{k&b&b}{b&k&t}\). The offsets vanish. In units of \(a=k+1/2\), set \(\beta=(m+1)/(2a)\), \(x=1/(2\beta)\), and \(q_t=(t+1/2)/a\). The positive-branch turning equation in these units is
+\[
+ x-\frac{q_*^2}{4\beta}
+ =\sqrt{(1-q_*^2/4)(1-q_*^2/(4\beta^2))}.
+\]
+Squaring and cancelling gives \(q_*^2=4(1-x^2)\). The sufficient side condition of Proposition~3.31 in \cite{lewis} requires the node to lie beyond this turn. For \((k,m)=(944,1090)\), the margin \(4k^2(k+1)-(3k-2)m(m+2)\) is \(1680\), while at \(t=945\)
+\[
+ q_*^2-q_t^2
+ =4\left(1-\left(\frac{1889}{2182}\right)^2\right)
+        -\left(\frac{1891}{1889}\right)^2
+ =\frac{781202}{4247304688201}>0.
+\]
+Consequently that side condition does not supply dominance at the last required row in this example. The exact coefficient comparison \eqref{cs} does, and Theorem~\ref{th} gives \(W(944,1090)>0\).
+
+\section*{Contributions}
+Olivier Roland initiated and directed the research. Codex (OpenAI) contributed as AI co-discoverer, derived the arithmetic criterion and carried out the mathematical and computational checks.
+
+\begin{thebibliography}{9}
+\bibitem{mo} A. Abdesselam, \emph{Conjectural nonvanishing of some combinatorial sums (6j symbols)}, MathOverflow, 2018, \url{https://mathoverflow.net/q/304251}.
+\bibitem{abd} A. Abdesselam, \emph{An algebraic independence result related to a conjecture of Dixmier on binary form invariants}, Research in the Mathematical Sciences \textbf{6} (2019), article 26, Conjecture~3, \url{https://arxiv.org/abs/1903.11147}.
+\bibitem{sg} K. Schulten and R. G. Gordon, \emph{Exact recursive evaluation of \(3j\)- and \(6j\)-coefficients for quantum-mechanical coupling of angular momenta}, Journal of Mathematical Physics \textbf{16} (1975), 1961--1970, \url{https://doi.org/10.1063/1.522426}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \S34.5(iii), recurrence relations, \url{https://dlmf.nist.gov/34.5.E11}.
+\bibitem{ll} J. H. Luscombe and M. Luban, \emph{Simplified recursive algorithm for Wigner \(3j\) and \(6j\) symbols}, Physical Review E \textbf{57} (1998), 7274--7277, \url{https://doi.org/10.1103/PhysRevE.57.7274}.
+\bibitem{lewis} A. Lewis, \emph{Semiclassical asymptotics of Wigner \(3j\) and \(6j\) symbols at growing rank: phase horizons and turning connections}, 2026, Appendix~E.3, \url{https://hexagonmath.org/pdf/2611.00725v1}.
+\bibitem{sg-asym} K. Schulten and R. G. Gordon, \emph{Semiclassical approximations to \(3j\)- and \(6j\)-coefficients for quantum-mechanical coupling of angular momenta}, Journal of Mathematical Physics \textbf{16} (1975), 1971--1988, \url{https://doi.org/10.1063/1.522427}.
+\end{thebibliography}
+\end{document}
